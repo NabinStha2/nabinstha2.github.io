@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:my_portfolio/screens/projects/project_title_page.dart';
 
 import '../wrapper.dart';
+import 'project_list_page.dart';
 
 class ProjectScreen extends StatefulWidget {
   const ProjectScreen({super.key});
@@ -20,6 +21,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
     super.didChangeDependencies();
     mainPages = [
       const ProjectTitlePage(),
+      const ProjectListPage(),
     ];
   }
 

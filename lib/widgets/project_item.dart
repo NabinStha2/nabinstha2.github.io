@@ -17,6 +17,7 @@ class ProjectItemData {
     required this.primaryColor,
     required this.category,
     this.designer,
+    this.heroTag,
     this.projectAssets = const [],
     this.imageSize,
     this.technologyUsed,
@@ -38,6 +39,7 @@ class ProjectItemData {
   final Color appLogoColor;
   final String image;
   final String coverUrl;
+  final String? heroTag;
   final String category;
   final List<String> projectAssets;
   final String portfolioDescription;

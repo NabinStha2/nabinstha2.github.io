@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
 import 'package:my_portfolio/screens/home/home_screen.dart';
+import 'package:my_portfolio/screens/project_details/project_details_screen.dart';
 import 'package:my_portfolio/screens/projects/project_screen.dart';
+import 'package:my_portfolio/widgets/project_item.dart';
 
 import 'route_transitions.dart';
 
@@ -13,15 +15,15 @@ class RouteGenerator {
         return _buildRoute(const HomeScreen(), settings: settings);
       case Routes.projects:
         return _buildRoute(const ProjectScreen(), settings: settings);
-      // case Routes.projectDetails:
-      //   return _buildRoute(
-      //     ProjectDetailsView(
-      //       project: arguments as ShowcaseProject,
-      //     ),
-      //     settings: RouteSettings(
-      //       name: '${settings.name}/${arguments.title}',
-      //     ),
-      //   );
+      case Routes.projectDetails:
+        return _buildRoute(
+          ProjectDetailsScreen(
+            project: arguments as ProjectItemData,
+          ),
+          settings: RouteSettings(
+            name: '${settings.name}/${arguments.title}',
+          ),
+        );
       // case Routes.experience:
       //   return _buildRoute(const ExperienceView(), settings: settings);
       // case Routes.certificates:

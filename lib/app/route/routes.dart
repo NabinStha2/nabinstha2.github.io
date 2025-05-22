@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
+import 'package:my_portfolio/screens/experience/experience_screen.dart';
 import 'package:my_portfolio/screens/home/home_screen.dart';
 import 'package:my_portfolio/screens/project_details/project_details_screen.dart';
 import 'package:my_portfolio/screens/projects/project_screen.dart';
@@ -24,8 +25,8 @@ class RouteGenerator {
             name: '${settings.name}/${arguments.title}',
           ),
         );
-      // case Routes.experience:
-      //   return _buildRoute(const ExperienceView(), settings: settings);
+      case Routes.experience:
+        return _buildRoute(const ExperienceScreen(), settings: settings);
       // case Routes.certificates:
       //   return _buildRoute(const CertificatesView(), settings: settings);
       // case Routes.about:

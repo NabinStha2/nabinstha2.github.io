@@ -92,8 +92,7 @@ class ProjectData extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-        child: Row(
+    return Row(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -129,7 +128,7 @@ class ProjectData extends StatelessWidget {
           ],
         ),
       ],
-    ));
+    );
   }
 }
 

@@ -352,56 +352,44 @@ class Data {
 //   ),
 // ];
 
-// static List<ExperienceData> experienceData = [
-//   ExperienceData(
-//     company: StringConst.COMPANY_5,
-//     position: StringConst.POSITION_5,
-//     companyUrl: StringConst.COMPANY_5_URL,
-//     roles: [
-//       StringConst.COMPANY_5_ROLE_1,
-//       StringConst.COMPANY_5_ROLE_2,
-//       StringConst.COMPANY_5_ROLE_3,
-//     ],
-//     location: StringConst.LOCATION_5,
-//     duration: StringConst.DURATION_5,
-//   ),
-//   ExperienceData(
-//     company: StringConst.COMPANY_4,
-//     position: StringConst.POSITION_4,
-//     companyUrl: StringConst.COMPANY_4_URL,
-//     roles: [
-//       StringConst.COMPANY_4_ROLE_1,
-//       StringConst.COMPANY_4_ROLE_2,
-//       StringConst.COMPANY_4_ROLE_3,
-//     ],
-//     location: StringConst.LOCATION_4,
-//     duration: StringConst.DURATION_4,
-//   ),
-//   ExperienceData(
-//     company: StringConst.COMPANY_3,
-//     position: StringConst.POSITION_3,
-//     companyUrl: StringConst.COMPANY_3_URL,
-//     roles: [
-//       StringConst.COMPANY_3_ROLE_1,
-//       StringConst.COMPANY_3_ROLE_2,
-//       StringConst.COMPANY_3_ROLE_3,
-//     ],
-//     location: StringConst.LOCATION_3,
-//     duration: StringConst.DURATION_3,
-//   ),
-//   ExperienceData(
-//     company: StringConst.COMPANY_2,
-//     position: StringConst.POSITION_2,
-//     companyUrl: StringConst.COMPANY_2_URL,
-//     roles: [
-//       StringConst.COMPANY_2_ROLE_1,
-//       StringConst.COMPANY_2_ROLE_2,
-//       StringConst.COMPANY_2_ROLE_3,
-//     ],
-//     location: StringConst.LOCATION_2,
-//     duration: StringConst.DURATION_2,
-//   ),
-// ];
+  static List<ExperienceData> experienceData = [
+    ExperienceData(
+      company: StringConst.COMPANY_4,
+      position: StringConst.POSITION_4,
+      companyUrl: StringConst.COMPANY_4_URL,
+      roles: [
+        StringConst.COMPANY_4_ROLE_1,
+        StringConst.COMPANY_4_ROLE_2,
+        StringConst.COMPANY_4_ROLE_3,
+      ],
+      location: StringConst.LOCATION_4,
+      duration: StringConst.DURATION_4,
+    ),
+    ExperienceData(
+      company: StringConst.COMPANY_3,
+      position: StringConst.POSITION_3,
+      companyUrl: StringConst.COMPANY_3_URL,
+      roles: [
+        StringConst.COMPANY_3_ROLE_1,
+        StringConst.COMPANY_3_ROLE_2,
+        StringConst.COMPANY_3_ROLE_3,
+      ],
+      location: StringConst.LOCATION_3,
+      duration: StringConst.DURATION_3,
+    ),
+    ExperienceData(
+      company: StringConst.COMPANY_2,
+      position: StringConst.POSITION_2,
+      companyUrl: StringConst.COMPANY_2_URL,
+      roles: [
+        StringConst.COMPANY_2_ROLE_1,
+        StringConst.COMPANY_2_ROLE_2,
+        StringConst.COMPANY_2_ROLE_3,
+      ],
+      location: StringConst.LOCATION_2,
+      duration: StringConst.DURATION_2,
+    ),
+  ];
 }
 
 class Projects {

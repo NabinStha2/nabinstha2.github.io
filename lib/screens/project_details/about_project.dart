@@ -7,12 +7,12 @@ List<String> titles = [
 
 class Aboutproject extends StatefulWidget {
   const Aboutproject({
-    Key? key,
+    super.key,
     required this.controller,
     required this.projectDataController,
     required this.projectData,
     required this.width,
-  }) : super(key: key);
+  });
 
   final AnimationController controller;
   final AnimationController projectDataController;
@@ -276,7 +276,7 @@ class ProjectData extends StatelessWidget {
       fontSize: 15,
     );
 
-    return Container(
+    return SizedBox(
       width: width,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

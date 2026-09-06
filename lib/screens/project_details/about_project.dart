@@ -1,8 +1,8 @@
 part of 'project_details_screen.dart';
 
 List<String> titles = [
-  StringConst.PLATFORM,
-  StringConst.TECHNOLOGY_USED,
+  StringConst.platform,
+  StringConst.technologyUsed,
 ];
 
 class Aboutproject extends StatefulWidget {
@@ -88,7 +88,7 @@ class _AboutprojectState extends State<Aboutproject> {
       children: [
         AnimatedTextSlideBoxTransition(
           controller: widget.controller,
-          text: StringConst.ABOUT_PROJECT,
+          text: StringConst.aboutProject,
           coverColor: AppColors.white,
           textStyle: textTheme.bodyLarge?.copyWith(
             fontSize: s48,
@@ -116,20 +116,20 @@ class _AboutprojectState extends State<Aboutproject> {
               ProjectData(
                 controller: widget.projectDataController,
                 width: widthOfProjectItem,
-                title: StringConst.PLATFORM,
+                title: StringConst.platform,
                 subtitle: widget.projectData.platform,
               ),
               ProjectData(
                 controller: widget.projectDataController,
                 width: widthOfProjectItem,
-                title: StringConst.CATEGORY,
+                title: StringConst.category,
                 subtitle: widget.projectData.category,
               ),
               ProjectData(
                 controller: widget.projectDataController,
                 width: widthOfProjectItem,
-                title: StringConst.AUTHOR,
-                subtitle: StringConst.DEV_NAME,
+                title: StringConst.author,
+                subtitle: StringConst.developerName,
               ),
             ],
           ),
@@ -140,7 +140,7 @@ class _AboutprojectState extends State<Aboutproject> {
         widget.projectData.designer != null
             ? ProjectData(
                 controller: widget.projectDataController,
-                title: StringConst.DESIGNER,
+                title: StringConst.designer,
                 subtitle: widget.projectData.designer!,
               )
             : const SizedBox.shrink(),
@@ -150,7 +150,7 @@ class _AboutprojectState extends State<Aboutproject> {
         widget.projectData.technologyUsed != null
             ? ProjectData(
                 controller: widget.projectDataController,
-                title: StringConst.TECHNOLOGY_USED,
+                title: StringConst.technologyUsed,
                 subtitle: widget.projectData.technologyUsed!,
               )
             : const SizedBox.shrink(),
@@ -167,7 +167,7 @@ class _AboutprojectState extends State<Aboutproject> {
                     width: targetWidth,
                     height: initialWidth,
                     child: AnimatedBubbleButton(
-                      title: StringConst.LAUNCH_APP,
+                      title: StringConst.launchApp,
                       color: AppColors.grey100,
                       imageColor: AppColors.black,
                       startBorderRadius: borderRadius,
@@ -196,7 +196,7 @@ class _AboutprojectState extends State<Aboutproject> {
                     width: targetWidth,
                     height: initialWidth,
                     child: AnimatedBubbleButton(
-                      title: StringConst.SOURCE_CODE,
+                      title: StringConst.sourceCode,
                       color: AppColors.grey100,
                       imageColor: AppColors.black,
                       startBorderRadius: borderRadius,

@@ -1,5 +1,5 @@
 name: my_portfolio
-description: "A new Flutter project."
+description: "Portfolio of Nabin Shrestha, Software Engineer and Flutter Developer."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -97,6 +97,7 @@ flutter:
     - assets/images/projects/otp_package/
     - assets/images/projects/roam/
     - assets/images/projects/outfitr/
+    - pdf/Resume.pdf
 
     # An image asset can refer to one or more resolution-specific "variants", see
     # https://flutter.dev/assets-and-images/#resolution-aware

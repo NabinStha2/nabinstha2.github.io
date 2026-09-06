@@ -208,7 +208,7 @@ class _AnimatedFooterState extends State<AnimatedFooter>
                         ),
                         Center(
                           child: AnimatedPositionedText(
-                            text: StringConst.WORK_TOGETHER,
+                            text: StringConst.workTogether,
                             textAlign: TextAlign.center,
                             textStyle: titleStyle,
                             controller: CurvedAnimation(
@@ -223,7 +223,7 @@ class _AnimatedFooterState extends State<AnimatedFooter>
                   const Spacer(),
                   verticalSpaceMassive,
                   AnimatedBubbleButton(
-                    title: StringConst.SAY_HELLO.toUpperCase(),
+                    title: StringConst.sayHello.toUpperCase(),
                     onTap: () {
                       // Navigator.pushNamed(context, ContactPage.contactPageRoute);
                     },
@@ -259,7 +259,7 @@ class _AnimatedFooterState extends State<AnimatedFooter>
 }
 
 class SimpleFooterSm extends StatelessWidget {
-  const SimpleFooterSm({Key? key}) : super(key: key);
+  const SimpleFooterSm({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -310,7 +310,7 @@ class SimpleFooterSm extends StatelessWidget {
 }
 
 class SimpleFooterLg extends StatelessWidget {
-  const SimpleFooterLg({Key? key}) : super(key: key);
+  const SimpleFooterLg({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -31,10 +31,10 @@ class _ContactScreenState extends State<ContactScreen>
   bool _emailHasError = false;
   bool _subjectHasError = false;
   bool _messageHasError = false;
-  TextEditingController _nameController = TextEditingController();
-  TextEditingController _emailController = TextEditingController();
-  TextEditingController _subjectController = TextEditingController();
-  TextEditingController _messageController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _subjectController = TextEditingController();
+  final TextEditingController _messageController = TextEditingController();
 
   @override
   void didChangeDependencies() {

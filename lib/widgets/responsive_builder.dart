@@ -22,13 +22,14 @@ class ResponsiveBuilder extends StatelessWidget {
   )? desktopBuilder;
 
   static bool isMobile(BuildContext context) =>
-      MediaQuery.of(context).size.width < 650;
+      MediaQuery.sizeOf(context).width < 768;
 
   static bool isTablet(BuildContext context) =>
-      MediaQuery.of(context).size.width >= 650;
+      MediaQuery.sizeOf(context).width >= 768 &&
+      MediaQuery.sizeOf(context).width < 1024;
 
   static bool isDesktop(BuildContext context) =>
-      MediaQuery.of(context).size.width >= 1100;
+      MediaQuery.sizeOf(context).width >= 1024;
 
   static bool isPortait(BuildContext context) =>
       Orientation.portrait == MediaQuery.of(context).orientation;
@@ -81,11 +82,13 @@ class ResponsiveBuilder extends StatelessWidget {
       dynamic mobileSize,
       dynamic tabletSize,
       dynamic desktopSize}) {
-    return isMobile(context)
-        ? mobileSize
-        : isTablet(context)
-            ? tabletSize ?? mobileSize
-            : desktopSize;
+    if (isDesktop(context)) {
+      return desktopSize ?? tabletSize ?? mobileSize;
+    }
+    if (isTablet(context)) {
+      return tabletSize ?? mobileSize;
+    }
+    return mobileSize;
   }
 
   @override

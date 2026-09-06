@@ -1,12 +1,12 @@
 {
-    "name": "my_portfolio",
-    "short_name": "my_portfolio",
+    "name": "Nabin Shrestha — Software Engineer | Flutter Developer",
+    "short_name": "Nabin Shrestha",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F4F4EF",
+    "theme_color": "#F4F4EF",
+    "description": "Portfolio of Nabin Shrestha, Software Engineer and Flutter Developer.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

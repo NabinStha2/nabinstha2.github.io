@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
-import 'package:my_portfolio/screens/experience/experience_screen.dart';
+import 'package:my_portfolio/app/data/model/portfolio_models.dart';
 import 'package:my_portfolio/screens/home/home_screen.dart';
 import 'package:my_portfolio/screens/project_details/project_details_screen.dart';
-import 'package:my_portfolio/screens/projects/project_screen.dart';
 import 'package:my_portfolio/widgets/project_item.dart';
 
 import 'route_transitions.dart';
@@ -14,28 +13,43 @@ class RouteGenerator {
     switch (settings.name) {
       case Routes.home:
         return _buildRoute(const HomeScreen(), settings: settings);
+      case Routes.about:
+        return _sectionRoute(PortfolioSection.about, settings);
+      case Routes.experience:
+        return _sectionRoute(PortfolioSection.experience, settings);
+      case Routes.skills:
+        return _sectionRoute(PortfolioSection.skills, settings);
       case Routes.projects:
-        return _buildRoute(const ProjectScreen(), settings: settings);
+        return _sectionRoute(PortfolioSection.projects, settings);
+      case Routes.education:
+        return _sectionRoute(PortfolioSection.education, settings);
+      case Routes.contact:
+        return _sectionRoute(PortfolioSection.contact, settings);
       case Routes.projectDetails:
+        if (arguments is! ProjectItemData) {
+          return _buildRoute(const ErrorView(), settings: settings);
+        }
         return _buildRoute(
           ProjectDetailsScreen(
-            project: arguments as ProjectItemData,
+            project: arguments,
           ),
           settings: RouteSettings(
             name: '${settings.name}/${arguments.title}',
           ),
         );
-      case Routes.experience:
-        return _buildRoute(const ExperienceScreen(), settings: settings);
-      // case Routes.certificates:
-      //   return _buildRoute(const CertificatesView(), settings: settings);
-      // case Routes.about:
-      //   return _buildRoute(const AboutView(), settings: settings);
-      // case Routes.contact:
-      //   return _buildRoute(const ContactMeView(), settings: settings);
       default:
         return _buildRoute(const ErrorView(), settings: settings);
     }
+  }
+
+  static PageRouteBuilder _sectionRoute(
+    PortfolioSection section,
+    RouteSettings settings,
+  ) {
+    return _buildRoute(
+      HomeScreen(initialSection: section),
+      settings: settings,
+    );
   }
 
   static PageRouteBuilder _buildRoute(Widget child, {RouteSettings? settings}) {
@@ -48,12 +62,13 @@ class RouteGenerator {
 
 class Routes {
   static const home = "/";
-  static const certificates = "/certificates";
-  static const projects = "/projects";
-  static const experience = "/experience";
-  static const projectDetails = "/project_details";
   static const about = "/about";
-  static const contact = "/contact_me";
+  static const experience = "/experience";
+  static const skills = "/skills";
+  static const projects = "/projects";
+  static const education = "/education";
+  static const contact = "/contact";
+  static const projectDetails = "/project_details";
 }
 
 class ErrorView extends StatelessWidget {

@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:my_portfolio/app/extensions/color_ex.dart';
 
 class AppColors {
-  static final Color kPrimary = '#F4F4EF'.toColor();
-  static final Color kSecondary = '#C7D3B6'.toColor();
-  static final Color kPrimaryMedium = '#fdffa5'.toColor();
-  static final Color kCoffee = '#6f4e37'.toColor();
+  static const Color kPrimary = Color(0xFFF4F4EF);
+  static const Color kSecondary = Color(0xFFC7D3B6);
+  static const Color kPrimaryMedium = Color(0xFFFDFFA5);
+  static const Color kCoffee = Color(0xFF6F4E37);
   static const Color kTransparent = Colors.transparent;
   static const Color kTeal = Colors.teal;
   static final Color kTeal200 = Colors.teal.shade200;

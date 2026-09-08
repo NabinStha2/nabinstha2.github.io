@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../widgets/project_links.dart';
+import '../../widgets/project_screenshots.dart';
 import '../../app/configs/colors.dart';
 import '../../app/configs/data.dart';
 import '../../app/route/routes.dart';
@@ -145,49 +147,72 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                             height: 1.7,
                           ),
                         ),
+                        if (widget.project.playStoreUrl.isNotEmpty ||
+                            widget.project.gitHubUrl.isNotEmpty) ...[
+                          const SizedBox(height: 18),
+                          ProjectLinks(project: widget.project),
+                        ],
                       ],
                     ),
                   ),
                 ],
               );
-              final preview = SizedBox(
-                width: wide ? 240 : constraints.maxWidth,
-                height: wide ? 170 : 120,
-                child: Stack(
-                  alignment: Alignment.centerRight,
-                  children: [
-                    // Neutral artwork from the original assets; no project
-                    // screenshot has been supplied for these projects.
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 350),
-                      width: _hovered ? 230 : 150,
-                      height: 120,
-                      color: AppColors.kSecondary,
-                    ),
-                    Image.asset(
-                      'assets/images/circle.png',
-                      width: 125,
-                      height: 125,
-                      excludeFromSemantics: true,
-                    ),
-                    Align(
-                      alignment: Alignment.bottomLeft,
-                      child: AnimatedBubbleButton(
-                        title: 'VIEW PROJECT',
-                        color: AppColors.grey100,
-                        imageColor: AppColors.kBlack,
-                        targetWidth: 190,
-                        hovering: _hovered,
-                        titleStyle: const TextStyle(
-                          color: AppColors.kBlack,
-                          fontSize: 13,
-                        ),
-                        onTap: _open,
+              final preview = widget.project.projectAssets.isNotEmpty
+                  ? SizedBox(
+                      width: wide ? 260 : constraints.maxWidth,
+                      child: Column(
+                        children: [
+                          ProjectScreenshots(
+                              project: widget.project, height: 230),
+                          const SizedBox(height: 16),
+                          TextButton.icon(
+                            onPressed: _open,
+                            icon: const Icon(Icons.arrow_forward),
+                            label: const Text('View project'),
+                            style: TextButton.styleFrom(
+                                foregroundColor: AppColors.kBlack),
+                          ),
+                        ],
                       ),
-                    ),
-                  ],
-                ),
-              );
+                    )
+                  : SizedBox(
+                      width: wide ? 240 : constraints.maxWidth,
+                      height: wide ? 170 : 120,
+                      child: Stack(
+                        alignment: Alignment.centerRight,
+                        children: [
+                          // Neutral artwork from the original assets; no project
+                          // screenshot has been supplied for these projects.
+                          AnimatedContainer(
+                            duration: const Duration(milliseconds: 350),
+                            width: _hovered ? 230 : 150,
+                            height: 120,
+                            color: AppColors.kSecondary,
+                          ),
+                          Image.asset(
+                            'assets/images/circle.png',
+                            width: 125,
+                            height: 125,
+                            excludeFromSemantics: true,
+                          ),
+                          Align(
+                            alignment: Alignment.bottomLeft,
+                            child: AnimatedBubbleButton(
+                              title: 'VIEW PROJECT',
+                              color: AppColors.grey100,
+                              imageColor: AppColors.kBlack,
+                              targetWidth: 190,
+                              hovering: _hovered,
+                              titleStyle: const TextStyle(
+                                color: AppColors.kBlack,
+                                fontSize: 13,
+                              ),
+                              onTap: _open,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
               return wide
                   ? Row(
                       children: [

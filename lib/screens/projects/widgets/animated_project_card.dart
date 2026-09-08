@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../../app/configs/colors.dart';
 import '../../../app/route/routes.dart';
 import '../../../widgets/project_item.dart';
+import '../../../widgets/project_links.dart';
+import '../../../widgets/project_screenshots.dart';
 
 class AnimatedProjectCard extends AnimatedWidget {
   const AnimatedProjectCard({
@@ -82,6 +84,10 @@ class AnimatedProjectCard extends AnimatedWidget {
                         ),
                       ),
                       const SizedBox(height: 18),
+                      if (project.projectAssets.isNotEmpty) ...[
+                        ProjectScreenshots(project: project, height: 190),
+                        const SizedBox(height: 18),
+                      ],
                       Expanded(
                         child: Text(
                           project.portfolioDescription,
@@ -96,6 +102,10 @@ class AnimatedProjectCard extends AnimatedWidget {
                         ),
                       ),
                       const SizedBox(height: 20),
+                      ProjectLinks(project: project, onDark: true),
+                      if (project.playStoreUrl.isNotEmpty ||
+                          project.gitHubUrl.isNotEmpty)
+                        const SizedBox(height: 12),
                       const Row(
                         children: [
                           Expanded(

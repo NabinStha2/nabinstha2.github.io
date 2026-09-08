@@ -58,7 +58,8 @@ abstract final class PortfolioData {
   static const skillGroups = <PortfolioSkillGroup>[
     PortfolioSkillGroup(
       name: 'Mobile',
-      skills: ['Flutter', 'Dart', 'Kotlin', 'Android'],
+      // Jetpack Compose confirmed directly by Nabin alongside the resume.
+      skills: ['Flutter', 'Dart', 'Kotlin', 'Jetpack Compose', 'Android'],
     ),
     PortfolioSkillGroup(
       name: 'Backend',
@@ -92,8 +93,19 @@ abstract final class PortfolioData {
   static const projects = <PortfolioProject>[
     PortfolioProject(
       name: 'Mero Padhai',
+      screenshots: [
+        'assets/images/store/meropadhai_1.jpg',
+        'assets/images/store/meropadhai_2.jpg'
+      ],
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.meropadhai.clinchtech&hl=en_AU&pli=1',
       description:
-          'An online schooling application providing educational services to students in Nepal.',
+          'A digital learning platform bringing curriculum-based study resources to school and college students in Nepal.',
+      features: [
+        'Video lessons and multimedia presentations',
+        'Chapter-wise notes, questions, and quizzes',
+        'Academic and examination preparation resources'
+      ],
       verifiedTechnologies: ['Flutter'],
     ),
     PortfolioProject(
@@ -107,17 +119,40 @@ abstract final class PortfolioData {
     ),
     PortfolioProject(
       name: 'Enirman',
+      screenshots: [
+        'assets/images/store/enirman_1.png',
+        'assets/images/store/enirman_2.png'
+      ],
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman&hl=en_AU',
       description:
-          'A software application designed to simplify the home-building process.',
+          'A home-construction platform connecting clients, architects, and builders through shared project updates and communication.',
+      features: [
+        'Construction progress and daily site updates',
+        'Visibility into financial milestones and material deliveries',
+        'Feedback and collaboration between project stakeholders'
+      ],
     ),
     PortfolioProject(
       name: 'Krishi Connect',
+      screenshots: [
+        'assets/images/store/krishi_connect_1.png',
+        'assets/images/store/krishi_connect_2.png'
+      ],
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.theyetilabs.krishiconnect&hl=en_AU',
       description:
-          'A location-focused solution supporting connections between farmers, companies, and communities.',
+          'An agricultural platform connecting farmers, agrovet businesses, and consumers with nearby farms, resources, and markets.',
+      features: [
+        'Farmer and business profiles',
+        'Agricultural product marketplace',
+        'Location-based discovery of nearby farms'
+      ],
       verifiedTechnologies: ['Google Maps'],
     ),
     PortfolioProject(
       name: 'Rojgar',
+      githubUrl: 'https://github.com/NabinStha2/Rojgar',
       description: 'A web-based job marketplace for clients and freelancers.',
       features: [
         'Job posting and bidding',
@@ -128,14 +163,30 @@ abstract final class PortfolioData {
     ),
     PortfolioProject(
       name: 'Nepal EDU',
+      screenshots: [
+        'assets/images/store/nepal_edu_1.jpg',
+        'assets/images/store/nepal_edu_2.jpg'
+      ],
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.yetilabs.nepaledu&hl=en_AU',
       description:
           'An online learning platform providing educational resources, including videos and textbooks.',
+      features: [
+        'Recorded lessons covering school syllabuses',
+        'Textbooks and supplementary study materials',
+        'Digital access to educational resources'
+      ],
     ),
     PortfolioProject(
       name: 'Moments',
+      githubUrl: 'https://github.com/NabinStha2/Moments',
       description:
           'A social networking application for sharing photos, statuses, comments, and likes.',
-      features: ['Real-time chat'],
+      features: [
+        'Photo and status sharing',
+        'Comments and likes',
+        'Real-time chat'
+      ],
       verifiedTechnologies: ['Socket.IO'],
     ),
     PortfolioProject(
@@ -146,8 +197,52 @@ abstract final class PortfolioData {
     ),
     PortfolioProject(
       name: 'Everest Gateway',
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.clinchtech.everestbuzz&hl=en_GB',
+      screenshots: [
+        'assets/images/store/everest_gateway_1.png',
+        'assets/images/store/everest_gateway_2.png',
+      ],
       description:
           'Travel and tourism software for Everest-region treks, tours, and itineraries.',
+    ),
+    // Additional projects confirmed by Nabin; product features come from the
+    // linked Google Play listings, not claims of sole feature ownership.
+    PortfolioProject(
+      name: 'Bhumi Sewa',
+      screenshots: [
+        'assets/images/store/bhumi_sewa_1.png',
+        'assets/images/store/bhumi_sewa_2.png'
+      ],
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.theyetilabs.bhumiSewa&hl=en_AU',
+      description:
+          'A sustainability app helping people understand their carbon footprint and support environmental offset projects.',
+      features: [
+        'Estimate emissions from travel, food, energy, and waste',
+        'Explore environmental offset initiatives',
+        'Set emissions-reduction goals and track progress'
+      ],
+      // TODO: Confirm the implementation technologies and personal contribution.
+    ),
+    PortfolioProject(
+      name: 'Enirman Engineer',
+      screenshots: [
+        'assets/images/store/enirman_engineer_1.jpg',
+        'assets/images/store/enirman_engineer_2.jpg'
+      ],
+      playStoreUrl:
+          'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman.site.engineer&hl=en_AU',
+      description:
+          'A construction-management app for engineers to coordinate site activities, project milestones, materials, and reporting.',
+      features: [
+        'Site switching and architectural plan viewing',
+        'Milestone and task management',
+        'Team attendance and department chat',
+        'Petty cash, receipts, and material orders',
+        'Daily progress reports'
+      ],
+      // TODO: Confirm the implementation technologies and personal contribution.
     ),
   ];
 }

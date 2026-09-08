@@ -80,10 +80,16 @@ class PortfolioProject {
     required this.description,
     this.features = const [],
     this.verifiedTechnologies = const [],
+    this.playStoreUrl,
+    this.githubUrl,
+    this.screenshots = const [],
   });
 
   final String name;
   final String description;
   final List<String> features;
   final List<String> verifiedTechnologies;
+  final String? playStoreUrl;
+  final String? githubUrl;
+  final List<String> screenshots;
 }

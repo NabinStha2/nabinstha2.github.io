@@ -35,7 +35,7 @@ class _ProjectListPageState extends State<ProjectListPage> {
                 ? 360.0
                 : 380.0;
         final scale = MediaQuery.textScalerOf(context).scale(1);
-        final cardHeight = 450.0 * scale.clamp(1, 2.5);
+        final cardHeight = 450.0 * scale.clamp(1, 2.5) + 208;
         final sectionHeight = cardHeight + 260;
         return ScrollReveal(
           builder: (context, controller) => SizedBox(

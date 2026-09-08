@@ -46,32 +46,11 @@ class Aboutproject extends StatelessWidget {
               ),
           ],
         ),
-        if (projectData.isLive || projectData.isPublic) ...[
+        if (projectData.playStoreUrl.isNotEmpty ||
+            projectData.gitHubUrl.isNotEmpty ||
+            projectData.webUrl.isNotEmpty) ...[
           const SizedBox(height: 40),
-          Wrap(
-            spacing: 20,
-            runSpacing: 20,
-            children: [
-              if (projectData.isLive && projectData.webUrl.isNotEmpty)
-                CustomButton(
-                  label: 'Launch App',
-                  icon: Icons.open_in_new,
-                  onPressed: () => PortfolioActions.open(
-                    context,
-                    Uri.parse(projectData.webUrl),
-                  ),
-                ),
-              if (projectData.isPublic && projectData.gitHubUrl.isNotEmpty)
-                CustomButton(
-                  label: 'Source Code',
-                  icon: Icons.code,
-                  onPressed: () => PortfolioActions.open(
-                    context,
-                    Uri.parse(projectData.gitHubUrl),
-                  ),
-                ),
-            ],
-          ),
+          ProjectLinks(project: projectData),
         ],
       ],
     );

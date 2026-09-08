@@ -5,6 +5,7 @@ import '../../app/route/routes.dart';
 import '../../utils/portfolio_actions.dart';
 import '../../widgets/animated_text_slide_box_transition.dart';
 import '../../widgets/custom_button.dart';
+import 'developer_visual.dart';
 
 class IntroductionPage extends StatefulWidget {
   const IntroductionPage({super.key, required this.onTapSeeMyWorks});
@@ -21,7 +22,6 @@ class _IntroductionPageState extends State<IntroductionPage>
     vsync: this,
     duration: const Duration(milliseconds: 1800),
   )..forward();
-  bool _hovered = false;
 
   @override
   void dispose() {
@@ -115,9 +115,12 @@ class _IntroductionPageState extends State<IntroductionPage>
                             size: desktop ? 22 : 19, bold: true),
                         _line('- Software Engineer / Flutter Developer',
                             size: desktop ? 18 : 15),
-                        _line('- Building mobile applications with Flutter',
+                        _line(
+                            '- Cross-platform mobile apps with Flutter / Dart',
                             size: desktop ? 17 : 15),
-                        _line('- Android / Kotlin · Java / Spring Boot',
+                        _line('- Native Android with Kotlin / Jetpack Compose',
+                            size: desktop ? 17 : 15),
+                        _line('- Backend APIs with Java / Spring Boot',
                             size: desktop ? 17 : 15),
                         _line('- Sydney, Australia', size: desktop ? 17 : 15),
                         const SizedBox(height: 26),
@@ -145,61 +148,19 @@ class _IntroductionPageState extends State<IntroductionPage>
                         ),
                       ],
                     );
-                    final portraitWidth = desktop
-                        ? (constraints.maxWidth * 0.28).clamp(240.0, 340.0)
-                        : constraints.maxWidth.clamp(0.0, 310.0);
-                    final portrait = MouseRegion(
-                      onEnter: (_) => setState(() => _hovered = true),
-                      onExit: (_) => setState(() => _hovered = false),
-                      child: SizedBox(
-                        width: portraitWidth,
-                        height: portraitWidth * 1.3,
-                        child: Stack(
-                          children: [
-                            AnimatedPositioned(
-                              duration: const Duration(milliseconds: 300),
-                              left: _hovered ? 20 : 0,
-                              top: _hovered ? 20 : 0,
-                              width: portraitWidth - 20,
-                              height: portraitWidth * 1.3 - 20,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(width: 3),
-                                  boxShadow: const [
-                                    BoxShadow(
-                                      color: AppColors.kSecondary,
-                                      blurRadius: 18,
-                                      blurStyle: BlurStyle.outer,
-                                      spreadRadius: 2,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            Positioned.fill(
-                              left: 20,
-                              top: 20,
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(12),
-                                child: Image.asset(
-                                  'assets/images/picture.jpeg',
-                                  fit: BoxFit.cover,
-                                  alignment: Alignment.topCenter,
-                                  semanticLabel: 'Nabin Shrestha',
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                    final visualWidth = desktop
+                        ? (constraints.maxWidth * 0.32).clamp(280.0, 380.0)
+                        : constraints.maxWidth.clamp(0.0, 380.0);
+                    final visual = SizedBox(
+                      width: visualWidth,
+                      child: DeveloperVisual(animation: _controller),
                     );
                     return desktop
                         ? Row(
                             children: [
                               Expanded(child: copy),
                               const SizedBox(width: 55),
-                              portrait,
+                              visual,
                             ],
                           )
                         : Column(
@@ -207,7 +168,7 @@ class _IntroductionPageState extends State<IntroductionPage>
                             children: [
                               copy,
                               const SizedBox(height: 50),
-                              Center(child: portrait),
+                              Center(child: visual),
                             ],
                           );
                   },

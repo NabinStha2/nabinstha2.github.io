@@ -29,6 +29,17 @@ void main() {
   testWidgets('Home and menu survive repeated desktop/mobile resizing',
       (tester) async {
     await tester.pumpWidget(const MyPortfolio());
+    expect(find.text('developer.stack'), findsOneWidget);
+    expect(find.text('Flutter · Dart'), findsOneWidget);
+    expect(find.text('Kotlin · Jetpack Compose'), findsOneWidget);
+    expect(find.text('Java · Spring Boot'), findsOneWidget);
+    expect(
+        find.byWidgetPredicate((widget) =>
+            widget is Image &&
+            widget.image is AssetImage &&
+            (widget.image as AssetImage).assetName ==
+                'assets/images/picture.jpeg'),
+        findsNothing);
     for (final width in [1440.0, 1024.0, 768.0, 390.0, 320.0]) {
       await resize(tester, Size(width, 900));
       expect(tester.takeException(), isNull, reason: 'Home at $width');

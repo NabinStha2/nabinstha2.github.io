@@ -133,6 +133,8 @@ abstract final class Data {
     'Moments': 'Social networking',
     'GIS-Based Land Registration System': 'Academic project',
     'Everest Gateway': 'Travel and tourism',
+    'Bhumi Sewa': 'Sustainability',
+    'Enirman Engineer': 'Construction management',
   };
 
   // The original project widgets consume ProjectItemData. Adapt the resume
@@ -150,14 +152,21 @@ abstract final class Data {
               ? 'iOS / Android'
               : project.name == 'Rojgar'
                   ? 'Web'
-                  : '',
+                  : project.playStoreUrl != null
+                      ? 'Android'
+                      : '',
           technologyUsed: project.verifiedTechnologies.isEmpty
               ? null
               : project.verifiedTechnologies.join(' · '),
-          // TODO: Add verified screenshots and product/repository links.
+          projectAssets: project.screenshots,
+          // Neutral artwork is retained for projects without verified imagery.
           image: 'assets/images/circle.png',
           coverUrl: 'assets/images/circle.png',
-          hasBeenReleased: false,
+          playStoreUrl: project.playStoreUrl ?? '',
+          isOnPlayStore: project.playStoreUrl != null,
+          gitHubUrl: project.githubUrl ?? '',
+          isPublic: project.githubUrl != null,
+          hasBeenReleased: project.playStoreUrl != null,
         ),
       )
       .toList();

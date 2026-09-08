@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../app/configs/colors.dart';
 import '../../app/route/routes.dart';
-import '../../utils/portfolio_actions.dart';
 import '../../widgets/animated_text_slide_box_transition.dart';
-import '../../widgets/custom_button.dart';
+import '../../widgets/project_links.dart';
+import '../../widgets/project_screenshots.dart';
 import '../../widgets/portfolio_widgets.dart';
 import '../../widgets/project_item.dart';
 import '../../widgets/scroll_reveal.dart';
@@ -99,6 +99,22 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
                     ],
                   ),
                   const SizedBox(height: 30),
+                  if (widget.project.projectAssets.isNotEmpty) ...[
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 800),
+                      child: ProjectScreenshots(
+                        project: widget.project,
+                        height: size.width < 768 ? 300 : 440,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    const Text(
+                        'Google Play previews · Select an image to enlarge',
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(color: AppColors.grey700, fontSize: 12)),
+                    const SizedBox(height: 16),
+                  ],
                   IconButton(
                     tooltip: 'About this project',
                     onPressed: () => Scrollable.ensureVisible(

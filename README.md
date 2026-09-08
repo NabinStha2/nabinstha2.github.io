@@ -46,14 +46,20 @@ PDF on web without web-only Dart imports.
 
 ## Content still needed
 
-Validation: the web release and five widget tests pass. Analysis reports 125
+Previous validation: the web release and five widget tests passed. No tests
+were added or run for the subsequent project-link update, as requested.
+Analysis reports 125
 legacy warnings/style notices and no errors. Android debug validation stops
 before app compilation because Gradle 7.6.3 cannot run with the installed Java
 25 (`Unsupported class file major version 69`); align the Android Java/Gradle
 toolchain before retrying that build.
 
-- Verified project screenshots, repository URLs, and store/live links. Neutral
-  artwork is used until these are provided; no project links are guessed.
+- Verified project screenshots and any remaining repository/store links. Nine
+  user-supplied destinations are connected across cards and detail pages; 1Sys,
+  and the GIS academic project remain unchanged without links.
+  The seven linked Play Store apps now use locally bundled official listing
+  images. Neutral artwork is retained for other projects; no images are guessed.
+  See [image sources](assets/images/store/SOURCES.md).
 - Confirm technologies for projects without explicit resume evidence.
 - Correct the supplied PDF's embedded email hyperlink: its visible email is
   `nabinstha246@gmail.com`, but its mailto points elsewhere. The website uses
@@ -63,3 +69,17 @@ toolchain before retrying that build.
 
 Unused sample project images remain on disk but are excluded from the asset
 bundle. No analytics or external form service is configured.
+
+## Project content sources
+
+The resume remains the source for professional contributions. Product descriptions
+and features were supplemented from the supplied Google Play listings for
+[Mero Padhai](https://play.google.com/store/apps/details?id=com.meropadhai.clinchtech),
+[Enirman](https://play.google.com/store/apps/details?id=com.theyetilabs.enirman),
+[Krishi Connect](https://play.google.com/store/apps/details?id=com.theyetilabs.krishiconnect),
+[Nepal EDU](https://play.google.com/store/apps/details?id=com.yetilabs.nepaledu),
+[Bhumi Sewa](https://play.google.com/store/apps/details?id=com.theyetilabs.bhumiSewa), and
+[Enirman Engineer](https://play.google.com/store/apps/details?id=com.theyetilabs.enirman.site.engineer).
+These describe the products, not claims that Nabin implemented every listed feature.
+The Rojgar and Moments repository URLs were supplied by Nabin; their contents
+could not be fetched during this update, so no additional technologies were inferred.

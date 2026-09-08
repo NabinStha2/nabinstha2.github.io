@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -17,6 +17,8 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Nabin Shrestha">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Portfolio of Nabin Shrestha, a Software Engineer and Flutter Developer based in Sydney, Australia.">
   <meta name="theme-color" content="#F4F4EF">
@@ -31,12 +33,39 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
 
   <title>Nabin Shrestha — Software Engineer | Flutter Developer</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    body { margin: 0; background: #f4f4ef; }
+    #portfolio-loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 24px; text-align: center; color: #171717; font: 14px monospace; }
+    #portfolio-loading .monogram { font: 72px Georgia, serif; }
+    #portfolio-loading .progress { width: 120px; height: 3px; margin: auto; background: #c6d3b6; overflow: hidden; }
+    #portfolio-loading .progress::after { content: ''; display: block; width: 40px; height: 100%; background: #171717; animation: loading 1.4s ease-in-out infinite alternate; }
+    @keyframes loading { to { transform: translateX(80px); } }
+    @media (prefers-reduced-motion: reduce) { #portfolio-loading .progress::after { animation: none; width: 100%; } }
+    noscript { position: fixed; inset: 0; padding: 32px; background: #f4f4ef; font: 18px/1.7 sans-serif; }
+    noscript a { color: inherit; }
+  </style>
 </head>
 <body>
+  <div id="portfolio-loading" role="status" aria-label="Loading Nabin Shrestha's portfolio">
+    <div class="monogram" aria-hidden="true">NS</div>
+    <div class="progress" aria-hidden="true"></div>
+    <div>Loading portfolio…</div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('portfolio-loading')?.remove();
+    }, { once: true });
+  </script>
+  <noscript>
+    <h1>Nabin Shrestha</h1>
+    <p>Software Engineer / Flutter Developer · Sydney, Australia</p>
+    <p>Enable JavaScript to explore this portfolio, or <a href="assets/pdf/Resume.pdf">read my resume</a>.</p>
+    <a href="mailto:nabinstha246@gmail.com">Contact me</a>
+  </noscript>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

@@ -14,10 +14,7 @@ class MyPortfolio extends StatelessWidget {
       scrollBehavior: AppScrollBehavior(),
       debugShowCheckedModeBanner: false,
       theme: context.theme(),
-      initialRoute: initialRoute,
       onGenerateRoute: RouteGenerator.generateRoute,
     );
   }
-
-  String get initialRoute => Routes.home;
 }

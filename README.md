@@ -1,16 +1,65 @@
-# my_portfolio
+# Nabin Shrestha — Portfolio
 
-A new Flutter project.
+Flutter portfolio preserving the original sage/cream palette, animated text
+reveals, full-screen navigation, page transitions, project gallery, and footer.
+Professional content comes from `pdf/Resume.pdf`.
 
-## Getting Started
+## Run in a browser
 
-This project is a starting point for a Flutter application.
+```sh
+flutter pub get
+flutter run -d chrome
+```
 
-A few resources to get you started if this is your first Flutter project:
+Chrome must be installed. Alternatively, run
+`flutter run -d web-server --web-port 8080` and open the printed URL.
+Android SDK, Android licenses, Xcode, and CocoaPods are not needed for web.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Validate and build
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+```sh
+flutter analyze
+flutter test
+flutter build web
+```
+
+Serve `build/web` using a static web host. Configure unknown paths to serve
+`index.html` so refreshes and direct project links work. For subdirectory hosting,
+build with `--base-href /your-subdirectory/`. If the local icon-subsetting process
+is killed, try `flutter build web --no-tree-shake-icons` (larger icon fonts).
+
+## Structure
+
+- `lib/app/configs/portfolio_data.dart`: verified profile and portfolio content.
+- `lib/app/data/model/portfolio_models.dart`: typed content models.
+- `lib/app/configs/data.dart`: compatibility data for original project widgets.
+- `lib/app/route/routes.dart`: named pages and direct project-detail links.
+- `lib/screens/wrapper.dart`: shared animated navigation shell.
+- `lib/screens/`: home, projects, details, experience, and content sections.
+- `lib/widgets/`: original-style controls, titles, and scroll reveals.
+- `lib/utils/portfolio_actions.dart`: contact links and web resume opening.
+- `test/widget_test.dart`: responsive layout and navigation regression tests.
+
+The interface adapts to desktop, tablet, mobile, and short landscape screens.
+Scroll reveals honor reduced-motion settings. The resume opens from its bundled
+PDF on web without web-only Dart imports.
+
+## Content still needed
+
+Validation: the web release and five widget tests pass. Analysis reports 125
+legacy warnings/style notices and no errors. Android debug validation stops
+before app compilation because Gradle 7.6.3 cannot run with the installed Java
+25 (`Unsupported class file major version 69`); align the Android Java/Gradle
+toolchain before retrying that build.
+
+- Verified project screenshots, repository URLs, and store/live links. Neutral
+  artwork is used until these are provided; no project links are guessed.
+- Confirm technologies for projects without explicit resume evidence.
+- Correct the supplied PDF's embedded email hyperlink: its visible email is
+  `nabinstha246@gmail.com`, but its mailto points elsewhere. The website uses
+  the visible email; the original PDF is preserved.
+- Update the education end date when applicable; it currently follows the resume.
+- Replace retained Flutter PNG install/touch icons with approved branding.
+
+Unused sample project images remain on disk but are excluded from the asset
+bundle. No analytics or external form service is configured.

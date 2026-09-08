@@ -1,5 +1,6 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:my_portfolio/app/configs/colors.dart';
+import 'portfolio_data.dart';
 import 'package:my_portfolio/screens/home/socials.dart';
 import 'package:my_portfolio/widgets/project_item.dart';
 
@@ -95,151 +96,71 @@ abstract final class Data {
     SocialData(
       name: 'GitHub',
       iconData: FontAwesomeIcons.github,
-      url: 'https://github.com/NabinStha2',
+      url: PortfolioData.profile.githubUrl,
     ),
     SocialData(
       name: 'LinkedIn',
       iconData: FontAwesomeIcons.linkedin,
-      url: 'https://linkedin.com/in/nabin-shrestha-80016022a',
+      url: PortfolioData.profile.linkedInUrl,
     ),
   ];
 
-  static const mobileTechnologies = <String>[
-    'Flutter',
-    'Dart',
-    'Kotlin',
-    'Android',
-  ];
+  static final mobileTechnologies = PortfolioData.skillGroups.first.skills;
+  static final otherTechnologies = PortfolioData.skillGroups
+      .skip(1)
+      .expand((group) => group.skills)
+      .toList();
 
-  static const otherTechnologies = <String>[
-    'Java',
-    'Spring Boot',
-    'JDBC',
-    'Node.js',
-    'Firebase',
-    'REST APIs',
-    'MySQL',
-    'MongoDB',
-    'Git',
-    'GitHub',
-    'Python',
-  ];
+  static final experienceData = PortfolioData.experiences
+      .map(
+        (experience) => ExperienceData(
+          company: experience.company,
+          position: experience.role,
+          duration: experience.period,
+          location: '',
+          roles: experience.responsibilities,
+        ),
+      )
+      .toList();
 
-  static final experienceData = <ExperienceData>[
-    ExperienceData(
-      company: 'MeroPadhai / Clinch Tech',
-      position: 'Senior Flutter Developer',
-      duration: 'Apr 2022 – Aug 2024',
-      location: 'Location not specified',
-      roles: const [
-        'Built and deployed Flutter applications for iOS and Android, including payment integration.',
-        'Integrated REST APIs, push notifications, and real-time updates.',
-        'Implemented complex functionality with BLoC architecture and native Java/Kotlin knowledge.',
-      ],
-    ),
-    ExperienceData(
-      company: 'Envision Nepal',
-      position: 'Flutter Developer — Freelancing',
-      duration: 'Oct 2022 – Dec 2023',
-      location: 'Location not specified',
-      roles: const [
-        'Implemented user interfaces and reusable custom Flutter widgets.',
-        'Contributed to code reviews, debugging, and performance optimisation.',
-      ],
-    ),
-    ExperienceData(
-      company: 'Black Tech',
-      position: 'Flutter Developer Intern',
-      duration: 'Jan 2022 – Mar 2022',
-      location: 'Location not specified',
-      roles: const [
-        'Developed Flutter applications in a team alongside senior engineers.',
-        'Implemented interfaces, animations, and responsive layouts.',
-      ],
-    ),
-  ];
+  static const _categories = {
+    'Mero Padhai': 'Education',
+    '1Sys': 'Laundry management',
+    'Enirman': 'Home building',
+    'Krishi Connect': 'Agriculture and community',
+    'Rojgar': 'Job marketplace',
+    'Nepal EDU': 'Education',
+    'Moments': 'Social networking',
+    'GIS-Based Land Registration System': 'Academic project',
+    'Everest Gateway': 'Travel and tourism',
+  };
 
-  static final recentWorks = <ProjectItemData>[
-    _project(
-      title: 'Mero Padhai',
-      category: 'Education',
-      platform: 'iOS / Android',
-      description:
-          'An online schooling application providing educational services to students in Nepal.',
-      technology: 'Flutter',
-    ),
-    _project(
-      title: '1Sys',
-      category: 'Laundry management',
-      description:
-          'A platform for finding laundries, comparing services and prices, placing orders, tracking progress, and receiving delivery.',
-    ),
-    _project(
-      title: 'Enirman',
-      category: 'Home building',
-      description:
-          'A software application designed to simplify the home-building process.',
-    ),
-    _project(
-      title: 'Krishi Connect',
-      category: 'Agriculture and community',
-      description:
-          'A location-focused solution supporting farmers, companies, and communities.',
-      technology: 'Google Maps',
-    ),
-    _project(
-      title: 'Rojgar',
-      category: 'Job marketplace',
-      platform: 'Web',
-      description:
-          'A web-based job marketplace with posting, bidding, collaboration, payments, ratings, reviews, and profiles.',
-    ),
-    _project(
-      title: 'Nepal EDU',
-      category: 'Education',
-      description:
-          'An online learning platform providing educational videos and textbooks.',
-    ),
-    _project(
-      title: 'Moments',
-      category: 'Social networking',
-      description:
-          'A social networking application with photo sharing, posts, comments, likes, and real-time chat.',
-      technology: 'Socket.IO',
-    ),
-    _project(
-      title: 'GIS-Based Land Registration System',
-      category: 'Academic project',
-      description:
-          'A land registration project involving mapping, polygon and geospatial functionality, area representation, and land transfer.',
-    ),
-    _project(
-      title: 'Everest Gateway',
-      category: 'Travel and tourism',
-      description:
-          'Travel software for Everest-region treks, tours, and itineraries.',
-    ),
-  ];
+  // The original project widgets consume ProjectItemData. Adapt the resume
+  // source here rather than maintaining a second set of portfolio content.
+  static final projects = PortfolioData.projects
+      .map(
+        (project) => ProjectItemData(
+          title: project.name,
+          subtitle: project.description,
+          portfolioDescription: project.description,
+          features: project.features,
+          primaryColor: AppColors.kSecondary,
+          category: _categories[project.name] ?? '',
+          platform: project.name == 'Mero Padhai'
+              ? 'iOS / Android'
+              : project.name == 'Rojgar'
+                  ? 'Web'
+                  : '',
+          technologyUsed: project.verifiedTechnologies.isEmpty
+              ? null
+              : project.verifiedTechnologies.join(' · '),
+          // TODO: Add verified screenshots and product/repository links.
+          image: 'assets/images/circle.png',
+          coverUrl: 'assets/images/circle.png',
+          hasBeenReleased: false,
+        ),
+      )
+      .toList();
 
-  static final projects = recentWorks;
-
-  static ProjectItemData _project({
-    required String title,
-    required String category,
-    required String description,
-    String platform = 'Platform not specified',
-    String? technology,
-  }) {
-    return ProjectItemData(
-      title: title,
-      subtitle: description,
-      platform: platform,
-      primaryColor: AppColors.kSecondary,
-      image: 'assets/images/circle.png',
-      coverUrl: 'assets/images/circle.png',
-      portfolioDescription: description,
-      category: category,
-      technologyUsed: technology,
-    );
-  }
+  static final recentWorks = projects;
 }

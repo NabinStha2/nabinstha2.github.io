@@ -1,8 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:my_portfolio/app/extensions/extensions.dart';
-
-import '../../../app/configs/dimensions.dart';
-import '../../../app/configs/icons.dart';
 
 class ProjectScrollIcons extends StatelessWidget {
   const ProjectScrollIcons({
@@ -14,46 +10,34 @@ class ProjectScrollIcons extends StatelessWidget {
   final ScrollController scrollController;
   final double cardWidth;
 
+  void _move(double direction) {
+    if (!scrollController.hasClients) return;
+    final position = scrollController.position;
+    scrollController.animateTo(
+      (position.pixels + cardWidth * direction)
+          .clamp(position.minScrollExtent, position.maxScrollExtent),
+      duration: const Duration(milliseconds: 500),
+      curve: Curves.easeInOut,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: context.symmetricPadding(
-        h: s40,
-        v: s20,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
+        children: [
           IconButton(
-            onPressed: () {
-              double currentOffset = scrollController.offset;
-              double minOffset = scrollController.position.minScrollExtent;
-              if (currentOffset >= minOffset) {
-                double previousScroll = currentOffset - cardWidth;
-                scrollController.animateTo(
-                  previousScroll < minOffset ? s0 : previousScroll,
-                  duration: duration500,
-                  curve: Curves.easeInOut,
-                );
-              }
-            },
-            icon: const Icon(kiArrowBack),
+            tooltip: 'Previous projects',
+            onPressed: () => _move(-1),
+            icon: const Icon(Icons.arrow_back),
           ),
-          horizontalSpaceMassive,
+          const SizedBox(width: 36),
           IconButton(
-            onPressed: () {
-              double currentOffset = scrollController.offset;
-              double maxOffset = scrollController.position.maxScrollExtent;
-              if (currentOffset <= maxOffset) {
-                double nextScroll = currentOffset + cardWidth;
-                scrollController.animateTo(
-                  nextScroll > maxOffset ? maxOffset : nextScroll,
-                  duration: duration500,
-                  curve: Curves.easeInOut,
-                );
-              }
-            },
-            icon: const Icon(kiArrowNext),
+            tooltip: 'Next projects',
+            onPressed: () => _move(1),
+            icon: const Icon(Icons.arrow_forward),
           ),
         ],
       ),

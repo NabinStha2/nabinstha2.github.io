@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:my_portfolio/widgets/responsive_builder.dart';
-
 import '../app/configs/colors.dart';
-import '../app/configs/dimensions.dart';
 
+/// Outlined action with the original offset sage shadow.
 class CustomButton extends StatefulWidget {
   const CustomButton({
     super.key,
     required this.label,
-    this.bgColor = AppColors.kWhite,
+    this.bgColor = AppColors.kPrimary,
     this.foregroundColor = AppColors.kBlack,
     this.shadowColor,
     required this.onPressed,
@@ -27,118 +25,49 @@ class CustomButton extends StatefulWidget {
 }
 
 class _CustomButtonState extends State<CustomButton> {
-  bool _isHovered = false;
+  bool _hovered = false;
+  bool _focused = false;
 
   @override
   Widget build(BuildContext context) {
-    final labelStyle = ResponsiveBuilder.getSize(
-      context: context,
-      mobileSize: Theme.of(context).textTheme.bodySmall,
-      tabletSize: Theme.of(context).textTheme.bodyMedium,
-      desktopSize: Theme.of(context).textTheme.bodyLarge,
-    );
-    return GestureDetector(
-      onTap: widget.onPressed,
-      child: MouseRegion(
-        onHover: (PointerEvent event) {
-          setState(() {
-            _isHovered = true;
-          });
-        },
-        onExit: (PointerEvent event) {
-          setState(() {
-            _isHovered = false;
-          });
-        },
-        child: Stack(
-          fit: StackFit.loose,
-          alignment: Alignment.topLeft,
-          children: <Widget>[
-            AnimatedPositioned(
-              left: _isHovered ? s8 : s0,
-              bottom: _isHovered ? s8 : s0,
-              duration: const Duration(milliseconds: d300),
-              child: Container(
-                padding: EdgeInsets.symmetric(
-                  vertical: ResponsiveBuilder.getSize(
-                    context: context,
-                    mobileSize: s6,
-                    tabletSize: s6,
-                    desktopSize: s14,
-                  ),
-                  horizontal: ResponsiveBuilder.getSize(
-                    context: context,
-                    mobileSize: s24,
-                    tabletSize: s24,
-                    desktopSize: s42,
-                  ),
-                ),
-                decoration: BoxDecoration(
-                  color: widget.shadowColor ?? AppColors.kSecondary,
-                  border: Border.all(
-                    color: widget.shadowColor ?? AppColors.kSecondary,
-                  ),
-                ),
-                child: Center(
-                  child: Row(
-                    children: <Widget>[
-                      Text(
-                        widget.label.toUpperCase(),
-                        style: labelStyle?.copyWith(
-                          color: widget.shadowColor ?? AppColors.kSecondary,
-                        ),
-                      ),
-                      customSpace(w: _isHovered ? s10 : s5),
-                      Icon(
-                        widget.icon,
-                        color: widget.shadowColor ?? AppColors.kSecondary,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+    final active = _hovered || _focused;
+    return Padding(
+      padding: const EdgeInsets.only(right: 8, bottom: 8),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: widget.shadowColor ?? AppColors.kSecondary,
+              offset: active ? Offset.zero : const Offset(6, 6),
             ),
-            Container(
-              margin: const EdgeInsets.only(left: s8, bottom: s8),
-              padding: EdgeInsets.symmetric(
-                vertical: ResponsiveBuilder.getSize(
-                  context: context,
-                  mobileSize: s6,
-                  tabletSize: s6,
-                  desktopSize: s14,
-                ),
-                horizontal: ResponsiveBuilder.getSize(
-                  context: context,
-                  mobileSize: s24,
-                  tabletSize: s24,
-                  desktopSize: s42,
-                ),
-              ),
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: widget.foregroundColor,
-                ),
-              ),
-              child: Center(
-                child: Row(
-                  children: [
-                    Text(
-                      widget.label.toUpperCase(),
-                      style: labelStyle,
-                    ),
-                    AnimatedContainer(
-                      width: _isHovered ? s10 : s5,
-                      duration: const Duration(milliseconds: d300),
-                      curve: Curves.easeInOut,
-                    ),
-                    Icon(
-                      widget.icon,
-                    ),
-                  ],
-                ),
-              ),
-            )
           ],
+        ),
+        child: OutlinedButton(
+          onPressed: widget.onPressed,
+          onHover: (value) => setState(() => _hovered = value),
+          onFocusChange: (value) => setState(() => _focused = value),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: widget.foregroundColor,
+            backgroundColor: widget.bgColor,
+            side: BorderSide(color: widget.foregroundColor),
+            shape: const RoundedRectangleBorder(),
+            minimumSize: const Size(0, 48),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+            textStyle: const TextStyle(
+              fontFamily: 'CascadiaCode',
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Flexible(child: Text(widget.label.toUpperCase())),
+              const SizedBox(width: 12),
+              Icon(widget.icon, size: 18),
+            ],
+          ),
         ),
       ),
     );

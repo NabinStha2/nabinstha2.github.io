@@ -84,19 +84,6 @@ flutter:
   assets:
     - assets/images/
     - assets/svg/
-    - assets/fonts/
-    - assets/images/projects/
-    - assets/images/projects/aerium-v1/
-    - assets/images/projects/aerium-v2/
-    - assets/images/projects/disneyplus/
-    - assets/images/projects/drop/
-    - assets/images/projects/flutter_catalog/
-    - assets/images/projects/foodybite/
-    - assets/images/projects/login_catalog/
-    - assets/images/projects/nimbus/
-    - assets/images/projects/otp_package/
-    - assets/images/projects/roam/
-    - assets/images/projects/outfitr/
     - pdf/Resume.pdf
 
     # An image asset can refer to one or more resolution-specific "variants", see
@@ -134,10 +121,15 @@ flutter:
     - family: CascadiaCode
       fonts:
         - asset: assets/fonts/cascadia/CascadiaCode-Bold.ttf
+          weight: 700
         - asset: assets/fonts/cascadia/CascadiaCode-ExtraLight.ttf
+          weight: 200
         - asset: assets/fonts/cascadia/CascadiaCode-Light.ttf
+          weight: 300
         - asset: assets/fonts/cascadia/CascadiaCode-Regular.ttf
+          weight: 400
         - asset: assets/fonts/cascadia/CascadiaCode-SemiBold.ttf
+          weight: 600
 
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages

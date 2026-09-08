@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:my_portfolio/screens/projects/project_title_page.dart';
 
 import '../wrapper.dart';
+import '../home/animated_footer.dart';
 import 'project_list_page.dart';
 
 class ProjectScreen extends StatefulWidget {
@@ -22,6 +23,7 @@ class _ProjectScreenState extends State<ProjectScreen> {
     mainPages = [
       const ProjectTitlePage(),
       const ProjectListPage(),
+      const AnimatedFooter(),
     ];
   }
 

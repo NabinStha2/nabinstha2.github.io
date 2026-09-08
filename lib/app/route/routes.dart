@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:my_portfolio/app/configs/data.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
 import 'package:my_portfolio/app/data/model/portfolio_models.dart';
 import 'package:my_portfolio/screens/home/home_screen.dart';
+import 'package:my_portfolio/screens/home/portfolio_sections.dart';
+import 'package:my_portfolio/screens/experience/experience_screen.dart';
+import 'package:my_portfolio/screens/projects/project_screen.dart';
 import 'package:my_portfolio/screens/project_details/project_details_screen.dart';
 import 'package:my_portfolio/widgets/project_item.dart';
 
@@ -10,17 +14,31 @@ import 'route_transitions.dart';
 class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     final arguments = settings.arguments;
+    final uri = Uri.tryParse(settings.name ?? Routes.home);
+    if (uri != null &&
+        uri.pathSegments.length == 2 &&
+        uri.pathSegments.first == 'project_details') {
+      for (final project in Data.projects) {
+        if (project.title == uri.pathSegments.last) {
+          return _buildRoute(
+            ProjectDetailsScreen(project: project),
+            settings: settings,
+          );
+        }
+      }
+      return _buildRoute(const ErrorView(), settings: settings);
+    }
     switch (settings.name) {
       case Routes.home:
         return _buildRoute(const HomeScreen(), settings: settings);
       case Routes.about:
         return _sectionRoute(PortfolioSection.about, settings);
       case Routes.experience:
-        return _sectionRoute(PortfolioSection.experience, settings);
+        return _buildRoute(const ExperienceScreen(), settings: settings);
       case Routes.skills:
         return _sectionRoute(PortfolioSection.skills, settings);
       case Routes.projects:
-        return _sectionRoute(PortfolioSection.projects, settings);
+        return _buildRoute(const ProjectScreen(), settings: settings);
       case Routes.education:
         return _sectionRoute(PortfolioSection.education, settings);
       case Routes.contact:
@@ -34,7 +52,7 @@ class RouteGenerator {
             project: arguments,
           ),
           settings: RouteSettings(
-            name: '${settings.name}/${arguments.title}',
+            name: '${settings.name}/${Uri.encodeComponent(arguments.title)}',
           ),
         );
       default:
@@ -47,7 +65,7 @@ class RouteGenerator {
     RouteSettings settings,
   ) {
     return _buildRoute(
-      HomeScreen(initialSection: section),
+      PortfolioContentScreen(section: section),
       settings: settings,
     );
   }

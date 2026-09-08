@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:my_portfolio/app/configs/colors.dart';
+import '../app/configs/colors.dart';
+import 'animated_text_slide_box_transition.dart';
+import 'scroll_reveal.dart';
 
+/// Content framing follows the original numbered, open-layout sections.
 class PortfolioSectionFrame extends StatelessWidget {
   const PortfolioSectionFrame({
     required this.eyebrow,
     required this.title,
     required this.child,
     this.description,
-    this.backgroundColor,
     super.key,
   });
 
@@ -15,16 +17,14 @@ class PortfolioSectionFrame extends StatelessWidget {
   final String title;
   final String? description;
   final Widget child;
-  final Color? backgroundColor;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      color: backgroundColor,
+    final width = MediaQuery.sizeOf(context).width;
+    return Padding(
       padding: EdgeInsets.symmetric(
-        horizontal: _horizontalPadding(MediaQuery.sizeOf(context).width),
-        vertical: MediaQuery.sizeOf(context).width < 768 ? 72 : 104,
+        horizontal: width < 768 ? 24 : width * 0.1,
+        vertical: width < 768 ? 60 : 90,
       ),
       child: Center(
         child: ConstrainedBox(
@@ -32,42 +32,38 @@ class PortfolioSectionFrame extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                eyebrow.toUpperCase(),
-                style: const TextStyle(
-                  color: AppColors.grey600,
-                  fontFamily: 'CascadiaCode',
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 1.8,
-                ),
-              ),
-              const SizedBox(height: 12),
-              Text(
-                title,
-                style: TextStyle(
-                  fontFamily: 'Poppins',
-                  fontSize: MediaQuery.sizeOf(context).width < 768 ? 34 : 48,
-                  height: 1.12,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (description != null) ...[
-                const SizedBox(height: 16),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 760),
-                  child: Text(
-                    description!,
-                    style: const TextStyle(
-                      color: AppColors.grey700,
-                      fontFamily: 'Poppins',
-                      fontSize: 16,
-                      height: 1.75,
+              ScrollReveal(
+                builder: (context, controller) => Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      eyebrow.toUpperCase(),
+                      style: const TextStyle(
+                        color: AppColors.grey600,
+                        fontSize: 12,
+                        letterSpacing: 2,
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 20),
+                    AnimatedTextSlideBoxTransition(
+                      controller: controller,
+                      text: title,
+                      coverColor: AppColors.kPrimary,
+                      textStyle: TextStyle(
+                        fontFamily: 'CascadiaCode',
+                        fontSize: width < 768 ? 28 : 42,
+                        fontWeight: FontWeight.w600,
+                        height: 1.35,
+                      ),
+                    ),
+                    if (description != null) ...[
+                      const SizedBox(height: 26),
+                      Text(description!, style: portfolioBodyStyle),
+                    ],
+                  ],
                 ),
-              ],
-              const SizedBox(height: 44),
+              ),
+              const SizedBox(height: 54),
               child,
             ],
           ),
@@ -75,161 +71,139 @@ class PortfolioSectionFrame extends StatelessWidget {
       ),
     );
   }
-
-  static double _horizontalPadding(double width) {
-    if (width >= 1440) return 80;
-    if (width >= 1024) return 56;
-    if (width >= 768) return 40;
-    return 20;
-  }
 }
 
-class PortfolioActionButton extends StatelessWidget {
-  const PortfolioActionButton({
+const portfolioBodyStyle = TextStyle(
+  fontFamily: 'CascadiaCode',
+  fontSize: 16,
+  color: AppColors.grey700,
+  height: 1.8,
+  fontWeight: FontWeight.w400,
+);
+
+class PortfolioEntry extends StatelessWidget {
+  const PortfolioEntry({
+    super.key,
+    required this.number,
     required this.label,
-    required this.onPressed,
-    this.icon,
-    this.filled = true,
-    super.key,
+    required this.title,
+    required this.body,
+    this.subtitle,
   });
 
+  final int number;
   final String label;
-  final VoidCallback onPressed;
-  final IconData? icon;
-  final bool filled;
+  final String title;
+  final String? subtitle;
+  final Widget body;
 
   @override
   Widget build(BuildContext context) {
-    final child = Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (icon != null) ...[
-          Icon(icon, size: 18),
-          const SizedBox(width: 10),
-        ],
-        Flexible(
-          child: Text(
-            label,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-              fontFamily: 'Poppins',
-              fontWeight: FontWeight.w600,
-            ),
-          ),
-        ),
-      ],
-    );
-
-    final style = ButtonStyle(
-      padding: const WidgetStatePropertyAll(
-        EdgeInsets.symmetric(horizontal: 22, vertical: 18),
-      ),
-      shape: WidgetStatePropertyAll(
-        RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
-      mouseCursor: const WidgetStatePropertyAll(SystemMouseCursors.click),
-      foregroundColor: const WidgetStatePropertyAll(AppColors.kBlack),
-      backgroundColor: filled
-          ? const WidgetStatePropertyAll(AppColors.kSecondary)
-          : const WidgetStatePropertyAll(Colors.transparent),
-      side: filled
-          ? null
-          : const WidgetStatePropertyAll(
-              BorderSide(color: AppColors.kBlack, width: 1.2),
-            ),
-      overlayColor: WidgetStatePropertyAll(
-        AppColors.kBlack.withValues(alpha: 0.07),
-      ),
-    );
-
-    return filled
-        ? ElevatedButton(onPressed: onPressed, style: style, child: child)
-        : OutlinedButton(onPressed: onPressed, style: style, child: child);
-  }
-}
-
-class PortfolioCard extends StatefulWidget {
-  const PortfolioCard({
-    required this.child,
-    this.color = AppColors.kWhite,
-    this.onTap,
-    this.padding = const EdgeInsets.all(28),
-    super.key,
-  });
-
-  final Widget child;
-  final Color color;
-  final VoidCallback? onTap;
-  final EdgeInsetsGeometry padding;
-
-  @override
-  State<PortfolioCard> createState() => _PortfolioCardState();
-}
-
-class _PortfolioCardState extends State<PortfolioCard> {
-  bool _hovered = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor:
-          widget.onTap == null ? MouseCursor.defer : SystemMouseCursors.click,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
-        transform: Matrix4.translationValues(0, _hovered ? -4 : 0, 0),
-        decoration: BoxDecoration(
-          color: widget.color,
-          borderRadius: BorderRadius.circular(22),
-          border: Border.all(color: AppColors.kBlack12),
-          boxShadow: [
-            BoxShadow(
-              color: AppColors.kBlack.withValues(
-                alpha: _hovered ? 0.09 : 0.04,
+    return ScrollReveal(
+      builder: (context, controller) => LayoutBuilder(
+        builder: (context, constraints) {
+          final wide = constraints.maxWidth >= 850;
+          final meta = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '/${number.toString().padLeft(2, '0')}',
+                style: const TextStyle(fontSize: 12, letterSpacing: 2),
               ),
-              blurRadius: _hovered ? 24 : 12,
-              offset: Offset(0, _hovered ? 12 : 6),
+              const SizedBox(height: 14),
+              Text(
+                label.toUpperCase(),
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppColors.grey600,
+                  height: 1.8,
+                ),
+              ),
+            ],
+          );
+          final content = Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              AnimatedTextSlideBoxTransition(
+                controller: controller,
+                text: title,
+                coverColor: AppColors.kPrimary,
+                textStyle: TextStyle(
+                  fontFamily: 'CascadiaCode',
+                  fontSize: wide ? 30 : 23,
+                  fontWeight: FontWeight.w600,
+                  height: 1.4,
+                ),
+              ),
+              if (subtitle != null) ...[
+                const SizedBox(height: 14),
+                Text(subtitle!, style: portfolioBodyStyle),
+              ],
+              const SizedBox(height: 26),
+              FadeTransition(
+                opacity: controller.drive(
+                  CurveTween(curve: const Interval(0.45, 1)),
+                ),
+                child: body,
+              ),
+            ],
+          );
+          return Container(
+            width: double.infinity,
+            padding: const EdgeInsets.only(top: 32, bottom: 48),
+            decoration: const BoxDecoration(
+              border: Border(top: BorderSide(color: AppColors.kBlack12)),
             ),
-          ],
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: widget.onTap,
-            borderRadius: BorderRadius.circular(22),
-            mouseCursor: widget.onTap == null
-                ? SystemMouseCursors.basic
-                : SystemMouseCursors.click,
-            child: Padding(padding: widget.padding, child: widget.child),
-          ),
-        ),
+            child: wide
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(width: constraints.maxWidth * 0.23, child: meta),
+                      const SizedBox(width: 38),
+                      Expanded(child: content),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      meta,
+                      const SizedBox(height: 22),
+                      content,
+                    ],
+                  ),
+          );
+        },
       ),
     );
   }
 }
 
-class PortfolioChip extends StatelessWidget {
-  const PortfolioChip(this.label, {super.key});
+class PortfolioBulletList extends StatelessWidget {
+  const PortfolioBulletList(this.items, {super.key});
 
-  final String label;
+  final List<String> items;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-      decoration: BoxDecoration(
-        color: AppColors.kSecondary.withValues(alpha: 0.55),
-        borderRadius: BorderRadius.circular(30),
-      ),
-      child: Text(
-        label,
-        style: const TextStyle(
-          fontFamily: 'Poppins',
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final item in items)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Padding(
+                  padding: EdgeInsets.only(top: 8),
+                  child: Icon(Icons.play_arrow_outlined, size: 13),
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: Text(item, style: portfolioBodyStyle)),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

@@ -6,7 +6,7 @@ import 'package:my_portfolio/app/extensions/extensions.dart';
 import '../app/configs/colors.dart';
 
 class AnimatedBubbleButton extends StatefulWidget {
-  AnimatedBubbleButton({
+  const AnimatedBubbleButton({
     super.key,
     this.child,
     this.title = '',
@@ -45,13 +45,13 @@ class AnimatedBubbleButton extends StatefulWidget {
   final Offset targetOffset;
   final GestureTapCallback? onTap;
   final BorderRadiusGeometry? endBorderRadius;
-  bool? hovering;
+  final bool? hovering;
   // prevents button from animating on mouse enter and exit
-  bool controlsOwnAnimation;
+  final bool controlsOwnAnimation;
   final AnimationController? controller;
 
   @override
-  _AnimatedBubbleButtonState createState() => _AnimatedBubbleButtonState();
+  State<AnimatedBubbleButton> createState() => _AnimatedBubbleButtonState();
 }
 
 class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
@@ -72,16 +72,13 @@ class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
         Tween<Offset>(
           begin: widget.startOffset,
           end: widget.targetOffset,
-        ).animate(CurvedAnimation(parent: _controller, curve: widget.curve))
-      ..addListener(() {
-        setState(() {});
-      });
+        ).animate(CurvedAnimation(parent: _controller, curve: widget.curve));
     super.initState();
   }
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (widget.controller == null) _controller.dispose();
     super.dispose();
   }
 
@@ -151,10 +148,12 @@ class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            Text(
-                              widget.title,
-                              textAlign: TextAlign.center,
-                              style: widget.titleStyle ?? buttonStyle,
+                            Flexible(
+                              child: Text(
+                                widget.title,
+                                textAlign: TextAlign.center,
+                                style: widget.titleStyle ?? buttonStyle,
+                              ),
                             ),
                             horizontalSpaceSmall,
                             Icon(

@@ -8,18 +8,12 @@ class ResponsiveBuilder extends StatelessWidget {
     super.key,
   });
 
-  final Widget Function(
-    BuildContext context,
-    BoxConstraints constraints,
-  ) mobileBuilder;
-  final Widget Function(
-    BuildContext context,
-    BoxConstraints constraints,
-  )? tabletBuilder;
-  final Widget Function(
-    BuildContext context,
-    BoxConstraints constraints,
-  )? desktopBuilder;
+  final Widget Function(BuildContext context, BoxConstraints constraints)
+  mobileBuilder;
+  final Widget Function(BuildContext context, BoxConstraints constraints)?
+  tabletBuilder;
+  final Widget Function(BuildContext context, BoxConstraints constraints)?
+  desktopBuilder;
 
   static bool isMobile(BuildContext context) =>
       MediaQuery.sizeOf(context).width < 768;
@@ -41,7 +35,7 @@ class ResponsiveBuilder extends StatelessWidget {
   // static bool get isMobile => kWidth < 600;
   // static bool get isTablet => kWidth >= 600;
 
-  static responsiveMargin({
+  static EdgeInsets responsiveMargin({
     required BuildContext context,
     double mblLeft = kMobilePhonePadding,
     double mblRight = kMobilePhonePadding,
@@ -53,13 +47,14 @@ class ResponsiveBuilder extends StatelessWidget {
     double tabBottom = 0,
   }) {
     return EdgeInsets.only(
-        left: isMobile(context) ? mblLeft : tabLeft,
-        top: isMobile(context) ? mblTop : tabTop,
-        right: isMobile(context) ? mblRight : tabRight,
-        bottom: isMobile(context) ? mblBottom : tabBottom);
+      left: isMobile(context) ? mblLeft : tabLeft,
+      top: isMobile(context) ? mblTop : tabTop,
+      right: isMobile(context) ? mblRight : tabRight,
+      bottom: isMobile(context) ? mblBottom : tabBottom,
+    );
   }
 
-  static responsivePadding({
+  static EdgeInsets responsivePadding({
     required BuildContext context,
     double mblLeft = kMobilePhonePadding,
     double mblRight = kMobilePhonePadding,
@@ -71,17 +66,19 @@ class ResponsiveBuilder extends StatelessWidget {
     double tabBottom = 0,
   }) {
     return EdgeInsets.only(
-        left: isMobile(context) ? mblLeft : tabLeft,
-        top: isMobile(context) ? mblTop : tabTop,
-        right: isMobile(context) ? mblRight : tabRight,
-        bottom: isMobile(context) ? mblBottom : tabBottom);
+      left: isMobile(context) ? mblLeft : tabLeft,
+      top: isMobile(context) ? mblTop : tabTop,
+      right: isMobile(context) ? mblRight : tabRight,
+      bottom: isMobile(context) ? mblBottom : tabBottom,
+    );
   }
 
-  static dynamic getSize(
-      {required BuildContext context,
-      dynamic mobileSize,
-      dynamic tabletSize,
-      dynamic desktopSize}) {
+  static dynamic getSize({
+    required BuildContext context,
+    dynamic mobileSize,
+    dynamic tabletSize,
+    dynamic desktopSize,
+  }) {
     if (isDesktop(context)) {
       return desktopSize ?? tabletSize ?? mobileSize;
     }

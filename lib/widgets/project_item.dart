@@ -21,6 +21,7 @@ class ProjectItemData {
     this.projectAssets = const [],
     this.imageSize,
     this.technologyUsed,
+    this.verifiedTechnologies = const [],
     this.features = const [],
     this.engineeringNotes = const [],
     this.isPublic = false,
@@ -58,6 +59,7 @@ class ProjectItemData {
   final bool isLive;
   final String webUrl;
   final String? technologyUsed;
+  final List<String> verifiedTechnologies;
   final List<String> features;
   final List<String> engineeringNotes;
 }
@@ -115,10 +117,7 @@ class ProjectData extends StatelessWidget {
                 curve: curve,
               ),
               horizontalSpaceTiny,
-              Text(
-                projectNumber,
-                style: projectNumberStyle,
-              ),
+              Text(projectNumber, style: projectNumberStyle),
             ],
           ),
         ),
@@ -237,10 +236,7 @@ class _ProjectItemLgState extends State<ProjectItemLg>
 
   @override
   void initState() {
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
 
     super.initState();
   }
@@ -271,7 +267,8 @@ class _ProjectItemLgState extends State<ProjectItemLg>
     // defaults to 80% of the height of the [subheight]
     double containerHeight = widget.coloredContainerHeight ?? (subheight * 0.8);
     // defaults to 25% of the width of the screen on large screens
-    double containerWidth = widget.coloredContainerWidth ??
+    double containerWidth =
+        widget.coloredContainerWidth ??
         ResponsiveBuilder.getSize(
           context: context,
           mobileSize: context.screenWidth * 0.33,
@@ -291,18 +288,21 @@ class _ProjectItemLgState extends State<ProjectItemLg>
       tabletSize: projectItemWidth / 3,
       desktopSize: projectItemWidth / 4,
     );
-    Animation<double> _animation = Tween<double>(
-      begin: ResponsiveBuilder.getSize(
-        context: context,
-        mobileSize: -imageWidth * 2.2,
-        tabletSize: -imageWidth * 2.2,
-        desktopSize: -imageWidth * 1.8,
-      ),
-      end: 0.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.fastOutSlowIn))
-      ..addListener(() {
-        setState(() {});
-      });
+    Animation<double> _animation =
+        Tween<double>(
+            begin: ResponsiveBuilder.getSize(
+              context: context,
+              mobileSize: -imageWidth * 2.2,
+              tabletSize: -imageWidth * 2.2,
+              desktopSize: -imageWidth * 1.8,
+            ),
+            end: 0.0,
+          ).animate(
+            CurvedAnimation(parent: _controller, curve: Curves.fastOutSlowIn),
+          )
+          ..addListener(() {
+            setState(() {});
+          });
     double buttonWidth = ResponsiveBuilder.getSize(
       context: context,
       mobileSize: startWidthOfButtonMd,
@@ -327,14 +327,16 @@ class _ProjectItemLgState extends State<ProjectItemLg>
       fontWeight: FontWeight.w500,
     );
     // textStyle for the current number or position of project in the list
-    TextStyle? defaultNumberStyle = widget.projectNumberStyle ??
+    TextStyle? defaultNumberStyle =
+        widget.projectNumberStyle ??
         context.bodySmall.copyWith(
           fontSize: _isHovering ? s20 : s16,
           color: AppColors.grey550,
           fontWeight: _isHovering ? FontWeight.w400 : FontWeight.w300,
         );
     // textStyle for the title or name of the project
-    TextStyle? defaultTitleStyle = widget.titleStyle ??
+    TextStyle? defaultTitleStyle =
+        widget.titleStyle ??
         context.bodySmall.copyWith(
           color: AppColors.black,
           fontSize: ResponsiveBuilder.getSize(
@@ -345,7 +347,8 @@ class _ProjectItemLgState extends State<ProjectItemLg>
           ),
         );
     // textStyle for the subtitle (describing project platform) of the project
-    TextStyle? defaultSubtitleStyle = widget.subtitleStyle ??
+    TextStyle? defaultSubtitleStyle =
+        widget.subtitleStyle ??
         context.bodyMedium.copyWith(
           color: AppColors.grey700,
           fontSize: 13,
@@ -382,7 +385,8 @@ class _ProjectItemLgState extends State<ProjectItemLg>
                           ? context.screenWidth * 0.18
                           : context.screenWidth * 0.16,
                       leadingMargin: EdgeInsets.only(
-                        top: (defaultTitleStyle.fontSize! -
+                        top:
+                            (defaultTitleStyle.fontSize! -
                                 defaultNumberStyle.fontSize!) /
                             2.5,
                         // computes margin dynamically based on the title and defaultNumber Size
@@ -439,8 +443,9 @@ class _ProjectItemLgState extends State<ProjectItemLg>
                 controlsOwnAnimation: false,
                 height: buttonWidth,
                 targetWidth: buttonTargetWidth,
-                startBorderRadius:
-                    const BorderRadius.all(Radius.circular(100.0)),
+                startBorderRadius: const BorderRadius.all(
+                  Radius.circular(100.0),
+                ),
                 title: "VIEW PROJECT",
                 color: AppColors.grey100,
                 titleStyle: buttonStyle,
@@ -504,10 +509,7 @@ class _ProjectItemSmState extends State<ProjectItemSm>
 
   @override
   void initState() {
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
     super.initState();
   }
 
@@ -550,20 +552,20 @@ class _ProjectItemSmState extends State<ProjectItemSm>
       fontWeight: FontWeight.w500,
     );
     // textStyle for the current number or position of project in the list
-    TextStyle? defaultNumberStyle = widget.projectNumberStyle ??
+    TextStyle? defaultNumberStyle =
+        widget.projectNumberStyle ??
         context.bodySmall.copyWith(
           fontSize: _isHovering ? s18 : s16,
           color: AppColors.grey550,
           fontWeight: _isHovering ? FontWeight.w400 : FontWeight.w300,
         );
     // textStyle for the title or name of the project
-    TextStyle? defaultTitleStyle = widget.titleStyle ??
-        context.bodySmall.copyWith(
-          color: AppColors.black,
-          fontSize: 26,
-        );
+    TextStyle? defaultTitleStyle =
+        widget.titleStyle ??
+        context.bodySmall.copyWith(color: AppColors.black, fontSize: 26);
     // textStyle for the subtitle (describing project platform) of the project
-    TextStyle? defaultSubtitleStyle = widget.subtitleStyle ??
+    TextStyle? defaultSubtitleStyle =
+        widget.subtitleStyle ??
         context.bodyLarge.copyWith(
           color: AppColors.grey700,
           fontSize: 12,
@@ -579,7 +581,8 @@ class _ProjectItemSmState extends State<ProjectItemSm>
         child: Column(
           children: [
             SizedBox(
-              height: heightOfProjectImageCover +
+              height:
+                  heightOfProjectImageCover +
                   (heightOfColoredContainer - positionOfColoredContainer),
               child: Stack(
                 children: [
@@ -618,7 +621,8 @@ class _ProjectItemSmState extends State<ProjectItemSm>
                   projectNumber: widget.projectNumber,
                   indicatorWidth: context.screenWidth * 0.12,
                   leadingMargin: EdgeInsets.only(
-                    top: (defaultTitleStyle.fontSize! -
+                    top:
+                        (defaultTitleStyle.fontSize! -
                             defaultNumberStyle.fontSize!) /
                         2.5,
                     right: s8,
@@ -648,8 +652,9 @@ class _ProjectItemSmState extends State<ProjectItemSm>
                   height: startWidthOfButtonSm,
                   targetWidth: targetWidthSm,
                   controlsOwnAnimation: false,
-                  startBorderRadius:
-                      const BorderRadius.all(Radius.circular(100.0)),
+                  startBorderRadius: const BorderRadius.all(
+                    Radius.circular(100.0),
+                  ),
                   title: "VIEW PROJECT",
                   color: AppColors.grey100,
                   titleStyle: buttonStyle,

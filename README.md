@@ -9,11 +9,15 @@ and Java backend development. It includes selected work and a concise employment
 summary. Desktop navigation provides direct access to work, experience, contact,
 and the resume; the original animated full-screen menu remains available.
 
-The project gallery supports filters and a direct project selector. Detail pages
-include product features, verified implementation notes where available,
-official store imagery, source/store links, and project-sharing/contact actions.
+The project explorer supports full-text search, source and evidence-based
+technology filters, a direct project selector, and a gallery/grid switch.
+Detail pages include product features, verified implementation notes where
+available, official store imagery, source/store links, and project-sharing/contact
+actions.
 
 ## Run in a browser
+
+Use Flutter 3.41 or newer with Dart 3.11 or newer.
 
 ```sh
 flutter pub get
@@ -102,7 +106,7 @@ PDF on web without web-only Dart imports.
 
 Previous validation: the web release and five widget tests passed. No tests
 were added or run for the subsequent project-link update, as requested.
-Repository-wide analysis reports 124
+Before the dependency upgrade, repository-wide analysis reported 124
 legacy warnings/style notices and no errors. Android debug validation stops
 before app compilation because Gradle 7.6.3 cannot run with the installed Java
 25 (`Unsupported class file major version 69`); align the Android Java/Gradle
@@ -114,6 +118,24 @@ also compiles without Gradle; this checks native isolation but is not a passing
 APK build. Local Chrome checks cover navigation/back, project filters, metadata,
 unknown routes, mobile menus and the HTML profile at 320–1440px. No unit or
 widget tests were added or run for this update.
+
+## Dependency upgrade — 10 September 2026
+
+Dependencies and the lockfile now use the newest releases resolvable with the
+installed Flutter 3.41.4 / Dart 3.11.1 SDK, including major updates to BLoC,
+GetIt, Font Awesome, animate_do and flutter_lints. Font Awesome social buttons
+use the new `FaIconData` / `FaIcon` API. Flutter's native-safe
+`flutter_web_plugins/url_strategy.dart` replaces the discontinued `url_strategy`.
+
+`animations` remains at 2.2.0 and `url_launcher_android` at 6.3.30 because
+their [newer](https://pub.dev/packages/animations/changelog)
+[releases](https://pub.dev/packages/url_launcher_android/changelog) require
+Flutter 3.44 / Dart 3.12. Seven other transitive packages remain SDK-pinned.
+No dependency overrides or shared Flutter SDK changes were made.
+
+Dependency resolution succeeds and static analysis has no errors; 123 existing
+warnings/style notices remain. No tests, browser checks or builds were run for
+this dependency-only update. The successful builds documented above predate it.
 
 ## Content still needed
 

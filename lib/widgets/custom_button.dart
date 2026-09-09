@@ -10,15 +10,20 @@ class CustomButton extends StatefulWidget {
     this.foregroundColor = AppColors.kBlack,
     this.shadowColor,
     required this.onPressed,
-    required this.icon,
-  });
+    this.icon,
+    this.iconWidget,
+  }) : assert(
+         (icon == null) != (iconWidget == null),
+         'Provide either icon or iconWidget.',
+       );
 
   final String label;
   final Color bgColor;
   final Color foregroundColor;
   final Color? shadowColor;
   final VoidCallback onPressed;
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
 
   @override
   State<CustomButton> createState() => _CustomButtonState();
@@ -65,7 +70,10 @@ class _CustomButtonState extends State<CustomButton> {
             children: [
               Flexible(child: Text(widget.label.toUpperCase())),
               const SizedBox(width: 12),
-              Icon(widget.icon, size: 18),
+              IconTheme.merge(
+                data: const IconThemeData(size: 18),
+                child: widget.iconWidget ?? Icon(widget.icon),
+              ),
             ],
           ),
         ),

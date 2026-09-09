@@ -15,6 +15,7 @@ class AnimatedProjectCard extends AnimatedWidget {
     required this.project,
     this.index = 0,
     this.width = 360,
+    this.naturalHeight = false,
   }) : super(listenable: animation);
 
   final Animation<double> animation;
@@ -24,9 +25,21 @@ class AnimatedProjectCard extends AnimatedWidget {
   final int index;
   final double width;
   final ProjectItemData project;
+  final bool naturalHeight;
 
   @override
   Widget build(BuildContext context) {
+    final description = Text(
+      project.portfolioDescription,
+      maxLines: naturalHeight ? null : 8,
+      overflow: naturalHeight ? TextOverflow.visible : TextOverflow.ellipsis,
+      style: const TextStyle(
+        color: AppColors.kWhite,
+        fontSize: 14,
+        height: 1.7,
+        fontWeight: FontWeight.w400,
+      ),
+    );
     final value = MediaQuery.disableAnimationsOf(context)
         ? 1.0
         : Curves.easeOutCubic.transform(animation.value);
@@ -64,6 +77,9 @@ class AnimatedProjectCard extends AnimatedWidget {
                     ),
                   ),
                   Column(
+                    mainAxisSize: naturalHeight
+                        ? MainAxisSize.min
+                        : MainAxisSize.max,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
@@ -84,23 +100,41 @@ class AnimatedProjectCard extends AnimatedWidget {
                         ),
                       ),
                       const SizedBox(height: 18),
+                      Text(
+                        [
+                          project.category,
+                          project.platform,
+                        ].where((value) => value.isNotEmpty).join(' · '),
+                        style: const TextStyle(
+                          color: AppColors.kSecondary,
+                          fontSize: 12,
+                          height: 1.6,
+                        ),
+                      ),
+                      const SizedBox(height: 18),
                       if (project.projectAssets.isNotEmpty) ...[
                         ProjectScreenshots(project: project, height: 190),
                         const SizedBox(height: 18),
                       ],
-                      Expanded(
-                        child: Text(
-                          project.portfolioDescription,
-                          maxLines: 8,
-                          overflow: TextOverflow.ellipsis,
+                      if (naturalHeight)
+                        description
+                      else
+                        Expanded(child: description),
+                      if (project.verifiedTechnologies.isNotEmpty) ...[
+                        const SizedBox(height: 18),
+                        Text(
+                          project.verifiedTechnologies.join(' · '),
+                          maxLines: naturalHeight ? null : 3,
+                          overflow: naturalHeight
+                              ? TextOverflow.visible
+                              : TextOverflow.ellipsis,
                           style: const TextStyle(
-                            color: AppColors.kWhite,
-                            fontSize: 14,
-                            height: 1.7,
-                            fontWeight: FontWeight.w400,
+                            color: AppColors.kSecondary,
+                            fontSize: 12,
+                            height: 1.6,
                           ),
                         ),
-                      ),
+                      ],
                       const SizedBox(height: 20),
                       ProjectLinks(project: project, onDark: true),
                       if (project.playStoreUrl.isNotEmpty ||
@@ -117,8 +151,10 @@ class AnimatedProjectCard extends AnimatedWidget {
                               ),
                             ),
                           ),
-                          Icon(Icons.arrow_forward,
-                              color: AppColors.kSecondary),
+                          Icon(
+                            Icons.arrow_forward,
+                            color: AppColors.kSecondary,
+                          ),
                         ],
                       ),
                     ],

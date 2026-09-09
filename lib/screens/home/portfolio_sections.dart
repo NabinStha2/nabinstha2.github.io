@@ -138,33 +138,44 @@ class ContactSection extends StatelessWidget {
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SelectableText(PortfolioData.profile.email,
-                    style: portfolioBodyStyle),
+                SelectableText(
+                  PortfolioData.profile.email,
+                  style: portfolioBodyStyle,
+                ),
                 const SizedBox(height: 12),
-                Wrap(spacing: 12, runSpacing: 8, children: [
-                  TextButton.icon(
-                    onPressed: () => PortfolioActions.email(context),
-                    icon: const Icon(Icons.mail_outline),
-                    label: const Text('Email me'),
-                  ),
-                  TextButton.icon(
-                    onPressed: () => PortfolioActions.copy(
-                        context, PortfolioData.profile.email,
-                        label: 'Email address'),
-                    icon: const Icon(Icons.copy_outlined),
-                    label: const Text('Copy email'),
-                  ),
-                ]),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    TextButton.icon(
+                      onPressed: () => PortfolioActions.email(context),
+                      icon: const Icon(Icons.mail_outline),
+                      label: const Text('Email me'),
+                    ),
+                    TextButton.icon(
+                      onPressed: () => PortfolioActions.copy(
+                        context,
+                        PortfolioData.profile.email,
+                        label: 'Email address',
+                      ),
+                      icon: const Icon(Icons.copy_outlined),
+                      label: const Text('Copy email'),
+                    ),
+                  ],
+                ),
                 const SizedBox(height: 12),
                 TextButton(
                   onPressed: () => PortfolioActions.open(
-                      context,
-                      Uri(
-                          scheme: 'tel',
-                          path:
-                              PortfolioData.profile.phone.replaceAll(' ', ''))),
-                  child: Text(PortfolioData.profile.phone,
-                      style: portfolioBodyStyle),
+                    context,
+                    Uri(
+                      scheme: 'tel',
+                      path: PortfolioData.profile.phone.replaceAll(' ', ''),
+                    ),
+                  ),
+                  child: Text(
+                    PortfolioData.profile.phone,
+                    style: portfolioBodyStyle,
+                  ),
                 ),
               ],
             ),
@@ -175,7 +186,7 @@ class ContactSection extends StatelessWidget {
             children: [
               CustomButton(
                 label: 'LinkedIn',
-                icon: FontAwesomeIcons.linkedinIn,
+                iconWidget: const FaIcon(FontAwesomeIcons.linkedinIn),
                 onPressed: () => PortfolioActions.open(
                   context,
                   Uri.parse(PortfolioData.profile.linkedInUrl),
@@ -183,7 +194,7 @@ class ContactSection extends StatelessWidget {
               ),
               CustomButton(
                 label: 'GitHub',
-                icon: FontAwesomeIcons.github,
+                iconWidget: const FaIcon(FontAwesomeIcons.github),
                 onPressed: () => PortfolioActions.open(
                   context,
                   Uri.parse(PortfolioData.profile.githubUrl),

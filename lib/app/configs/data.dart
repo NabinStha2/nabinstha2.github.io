@@ -147,15 +147,16 @@ abstract final class Data {
           portfolioDescription: project.description,
           features: project.features,
           engineeringNotes: project.engineeringNotes,
+          verifiedTechnologies: project.verifiedTechnologies,
           primaryColor: AppColors.kSecondary,
           category: _categories[project.name] ?? '',
           platform: project.name == 'Mero Padhai'
               ? 'iOS / Android'
               : project.name == 'Rojgar'
-                  ? 'Web'
-                  : project.playStoreUrl != null
-                      ? 'Android'
-                      : '',
+              ? 'Web'
+              : project.playStoreUrl != null
+              ? 'Android'
+              : '',
           technologyUsed: project.verifiedTechnologies.isEmpty
               ? null
               : project.verifiedTechnologies.join(' · '),

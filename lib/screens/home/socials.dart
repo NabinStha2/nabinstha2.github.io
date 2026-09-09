@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../../utils/portfolio_actions.dart';
 
 import '../../app/configs/colors.dart';
 import '../../app/configs/dimensions.dart';
 
 class SocialData {
-  final IconData iconData;
+  final FaIconData iconData;
   final String url;
   final String name;
   final Color? color;
@@ -45,25 +46,23 @@ class Socials extends StatelessWidget {
               runSpacing: runSpacing,
               children: _buildSocialIcons(context, socialData),
             )
-          : Column(
-              children: _buildSocialIcons(context, socialData),
-            ),
+          : Column(children: _buildSocialIcons(context, socialData)),
     );
   }
 
   List<Widget> _buildSocialIcons(
-      BuildContext context, List<SocialData> socialData) {
+    BuildContext context,
+    List<SocialData> socialData,
+  ) {
     List<Widget> items = [];
 
     for (int index = 0; index < socialData.length; index++) {
       items.add(
         IconButton(
           tooltip: socialData[index].name,
-          onPressed: () => PortfolioActions.open(
-            context,
-            Uri.parse(socialData[index].url),
-          ),
-          icon: Icon(
+          onPressed: () =>
+              PortfolioActions.open(context, Uri.parse(socialData[index].url)),
+          icon: FaIcon(
             socialData[index].iconData,
             color: socialData[index].color ?? color,
             size: size,

@@ -3,6 +3,7 @@ import '../wrapper.dart';
 import 'animated_footer.dart';
 import 'introduction_page.dart';
 import 'projects_showcase.dart';
+import 'experience_preview.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -42,6 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             IntroductionPage(onTapSeeMyWorks: _showProjects),
             ProjectsShowcase(key: _projectsKey),
+            const ExperiencePreview(),
             const AnimatedFooter(),
           ],
         ),

@@ -84,87 +84,71 @@ class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
 
   @override
   Widget build(BuildContext context) {
-    TextStyle? buttonStyle = context.bodyMedium.copyWith(
-      color: AppColors.accentColor,
-      fontSize: s16,
-      fontWeight: FontWeight.w500,
-    );
-    // return MouseRegion(
-    //   cursor: SystemMouseCursors.click,
-    //   child: Link(
-    //     uri: Uri.parse('https://creativemaybeno.dev'),
-    //     target: LinkTarget.blank,
-    //     builder: (context, followLink) {
-    //       return GestureDetector(
-    //         onTap: followLink,
-    //         child: const Text(
-    //           'my amazing link',
-    //           style: TextStyle(
-    //             decoration: TextDecoration.underline,
-    //             // The default link color according to the HTML living standard.
-    //             // See https://html.spec.whatwg.org/multipage/rendering.html#phrasing-content-3,
-    //             // which defines :link { color: #0000EE; }.
-    //             color: Color(0xff0000ee),
-    //           ),
-    //         ),
-    //       );
-    //     },
-    //   ),
-    // );
+    final buttonStyle = widget.titleStyle ??
+        context.bodyMedium.copyWith(
+          color: AppColors.accentColor,
+          fontSize: s16,
+          fontWeight: FontWeight.w500,
+        );
+    final reducedMotion = MediaQuery.disableAnimationsOf(context);
     return MouseRegion(
       onEnter: widget.controlsOwnAnimation ? (e) => _mouseEnter(true) : null,
       onExit: widget.controlsOwnAnimation ? (e) => _mouseEnter(false) : null,
       child: SlideTransition(
-        position: _offsetAnimation,
+        position: reducedMotion
+            ? const AlwaysStoppedAnimation(Offset.zero)
+            : _offsetAnimation,
         child: InkWell(
+          borderRadius:
+              widget.startBorderRadius.resolve(Directionality.of(context)),
           hoverColor: Colors.transparent,
           onTap: widget.onTap,
           child: SizedBox(
             width: widget.targetWidth,
-            height: widget.height,
-            child: Stack(
-              children: [
-                Positioned(
-                  child: AnimatedContainer(
-                    duration: widget.duration,
-                    width: (widget.hovering ?? _isHovering)
-                        ? widget.targetWidth
-                        : widget.startWidth,
-                    alignment: Alignment.centerLeft,
-                    height: widget.height,
-                    decoration: BoxDecoration(
-                      color: widget.color,
-                      borderRadius: (widget.hovering ?? _isHovering)
-                          ? (widget.endBorderRadius ?? widget.startBorderRadius)
-                          : widget.startBorderRadius,
-                    ),
-                  ),
-                ),
-                Positioned(
-                  top: widget.height / 4,
-                  width: widget.targetWidth,
-                  child: Center(
-                    child: widget.child ??
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                widget.title,
-                                textAlign: TextAlign.center,
-                                style: widget.titleStyle ?? buttonStyle,
-                              ),
-                            ),
-                            horizontalSpaceSmall,
-                            Icon(
-                              kiArrowForward,
-                              color: widget.imageColor,
-                            ),
-                          ],
+            child: LayoutBuilder(
+              builder: (context, constraints) => ConstrainedBox(
+                constraints: BoxConstraints(minHeight: widget.height),
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    Positioned(
+                      left: 0,
+                      top: 0,
+                      bottom: 0,
+                      child: AnimatedContainer(
+                        duration:
+                            reducedMotion ? Duration.zero : widget.duration,
+                        width: (widget.hovering ?? _isHovering)
+                            ? constraints.maxWidth
+                            : widget.startWidth.clamp(0, constraints.maxWidth),
+                        decoration: BoxDecoration(
+                          color: widget.color,
+                          borderRadius: (widget.hovering ?? _isHovering)
+                              ? (widget.endBorderRadius ??
+                                  widget.startBorderRadius)
+                              : widget.startBorderRadius,
                         ),
-                  ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8, vertical: 14),
+                      child: widget.child ??
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                  child: Text(widget.title,
+                                      textAlign: TextAlign.center,
+                                      style: buttonStyle)),
+                              horizontalSpaceSmall,
+                              Icon(kiArrowForward, color: widget.imageColor),
+                            ],
+                          ),
+                    ),
+                  ],
                 ),
-              ],
+              ),
             ),
           ),
         ),

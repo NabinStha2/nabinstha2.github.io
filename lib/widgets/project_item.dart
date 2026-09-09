@@ -22,6 +22,7 @@ class ProjectItemData {
     this.imageSize,
     this.technologyUsed,
     this.features = const [],
+    this.engineeringNotes = const [],
     this.isPublic = false,
     this.isOnPlayStore = false,
     this.isLive = false,
@@ -58,6 +59,7 @@ class ProjectItemData {
   final String webUrl;
   final String? technologyUsed;
   final List<String> features;
+  final List<String> engineeringNotes;
 }
 
 class ProjectData extends StatelessWidget {

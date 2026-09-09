@@ -146,6 +146,7 @@ abstract final class Data {
           subtitle: project.description,
           portfolioDescription: project.description,
           features: project.features,
+          engineeringNotes: project.engineeringNotes,
           primaryColor: AppColors.kSecondary,
           category: _categories[project.name] ?? '',
           platform: project.name == 'Mero Padhai'
@@ -172,4 +173,7 @@ abstract final class Data {
       .toList();
 
   static final recentWorks = projects;
+  static final featuredProjects = PortfolioData.featuredProjectNames
+      .map((name) => projects.firstWhere((project) => project.title == name))
+      .toList(growable: false);
 }

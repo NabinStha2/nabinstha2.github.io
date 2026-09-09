@@ -23,7 +23,7 @@ extension ThemeEx on BuildContext {
       colorScheme: colorScheme(),
       iconTheme: iconTheme(),
       highlightColor: AppColors.kTransparent,
-      focusColor: AppColors.kPrimary,
+      focusColor: AppColors.kSecondary.withValues(alpha: 0.4),
       visualDensity: VisualDensity.adaptivePlatformDensity,
       inputDecorationTheme: inputDecorationTheme(),
     );
@@ -89,8 +89,8 @@ extension ThemeEx on BuildContext {
         fontWeight: bold,
       );
   TextStyle get labelLarge => const TextStyle(
-        fontSize: s26,
-        fontWeight: bold,
+        fontSize: s14,
+        fontWeight: medium,
       );
   TextStyle get bodyLarge => const TextStyle(
         fontSize: s18,
@@ -106,7 +106,7 @@ extension ThemeEx on BuildContext {
       );
 
   TextSelectionThemeData textSelectionTheme() {
-    return TextSelectionThemeData(
+    return const TextSelectionThemeData(
       cursorColor: AppColors.kSecondary,
       selectionColor: AppColors.kSecondary,
       selectionHandleColor: AppColors.kSecondary,
@@ -120,18 +120,19 @@ extension ThemeEx on BuildContext {
   }
 
   ColorScheme colorScheme() {
-    return ColorScheme(
+    return ColorScheme.fromSeed(
+      seedColor: AppColors.kDeepBlack,
       brightness: Brightness.light,
-      primary: AppColors.kPrimary,
+    ).copyWith(
+      primary: AppColors.kDeepBlack,
       onPrimary: AppColors.kPrimary,
       secondary: AppColors.kSecondary,
-      onSecondary: AppColors.kSecondary,
+      onSecondary: AppColors.kDeepBlack,
       error: AppColors.kRed,
       onError: AppColors.kRed100,
-      // background: kWhite,
-      // onBackground: kWhite,
-      surface: AppColors.kGrey100,
-      onSurface: AppColors.kGrey100,
+      surface: AppColors.kPrimary,
+      onSurface: AppColors.kBlack,
+      outline: AppColors.grey600,
     );
   }
 }

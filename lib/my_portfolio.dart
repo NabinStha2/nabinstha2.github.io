@@ -10,7 +10,7 @@ class MyPortfolio extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Nabin Shrestha — Software Engineer | Flutter Developer',
+      title: 'Nabin Shrestha — Software Engineer | Mobile & Backend',
       scrollBehavior: AppScrollBehavior(),
       debugShowCheckedModeBanner: false,
       theme: context.theme(),

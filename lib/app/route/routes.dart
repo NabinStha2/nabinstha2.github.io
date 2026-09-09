@@ -71,9 +71,26 @@ class RouteGenerator {
   }
 
   static PageRouteBuilder _buildRoute(Widget child, {RouteSettings? settings}) {
+    final uri = Uri.tryParse(settings?.name ?? '/');
+    final pageTitle = switch (uri?.path) {
+      Routes.home => 'Software Engineer | Mobile & Backend',
+      Routes.about => 'About',
+      Routes.projects => 'Projects',
+      Routes.experience => 'Experience',
+      Routes.skills => 'Skills',
+      Routes.education => 'Education',
+      Routes.contact => 'Contact',
+      _ => uri?.pathSegments.length == 2 &&
+              uri?.pathSegments.first == 'project_details'
+          ? uri!.pathSegments.last
+          : 'Page not found',
+    };
     return SlideRouteTransition(
       settings: settings,
-      enterWidget: child,
+      enterWidget: Title(
+          title: '$pageTitle — Nabin Shrestha',
+          color: Colors.black,
+          child: child),
     );
   }
 }
@@ -96,12 +113,24 @@ class ErrorView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Error Page'),
+        title: const Text('Page not found'),
       ),
       body: Center(
-        child: Text(
-          "404 - Page Not Found!",
-          style: context.titleLarge,
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('This page could not be found.',
+                  style: context.titleLarge, textAlign: TextAlign.center),
+              const SizedBox(height: 24),
+              OutlinedButton(
+                onPressed: () =>
+                    Navigator.pushReplacementNamed(context, Routes.home),
+                child: const Text('Back to portfolio'),
+              ),
+            ],
+          ),
         ),
       ),
     );

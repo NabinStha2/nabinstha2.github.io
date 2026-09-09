@@ -93,36 +93,39 @@ class _IntroductionPageState extends State<IntroductionPage>
     final desktop = size.width >= 1024;
     final padding = size.width < 768 ? 24.0 : size.width * 0.08;
     return Container(
-      constraints: BoxConstraints(minHeight: size.height),
-      padding: EdgeInsets.fromLTRB(padding, 144, padding, 70),
+      constraints:
+          BoxConstraints(minHeight: desktop ? size.height.clamp(650, 900) : 0),
+      padding: EdgeInsets.fromLTRB(padding, desktop ? 140 : 112, padding, 56),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1280),
           child: Stack(
             children: [
-              Positioned(top: 0, left: 0, child: _circle(100)),
+              Positioned(top: 0, left: 0, child: _circle(60)),
               Positioned(top: 110, right: 0, child: _circle(50)),
               Positioned(bottom: 12, left: 80, child: _circle(38)),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 65),
+                padding: const EdgeInsets.symmetric(vertical: 40),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final copy = Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _line('Hi,', size: desktop ? 60 : 42, bold: true),
-                        _line("- I'm ${PortfolioData.profile.name}!",
-                            size: desktop ? 22 : 19, bold: true),
-                        _line('- Software Engineer / Flutter Developer',
-                            size: desktop ? 18 : 15),
-                        _line(
-                            '- Cross-platform mobile apps with Flutter / Dart',
-                            size: desktop ? 17 : 15),
-                        _line('- Native Android with Kotlin / Jetpack Compose',
-                            size: desktop ? 17 : 15),
-                        _line('- Backend APIs with Java / Spring Boot',
-                            size: desktop ? 17 : 15),
-                        _line('- Sydney, Australia', size: desktop ? 17 : 15),
+                        _line("Hi, I'm", size: 16),
+                        Semantics(
+                          header: true,
+                          child: _line(PortfolioData.profile.name,
+                              size: desktop ? 46 : 34, bold: true),
+                        ),
+                        _line(PortfolioData.profile.role,
+                            size: desktop ? 26 : 22, bold: true),
+                        const SizedBox(height: 8),
+                        _line(PortfolioData.profile.introduction,
+                            size: desktop ? 17 : 16),
+                        const SizedBox(height: 12),
+                        _line('Sydney, Australia · Mobile & backend', size: 13),
+                        _line('Open to software engineering opportunities',
+                            size: 13),
                         const SizedBox(height: 26),
                         Wrap(
                           spacing: 18,

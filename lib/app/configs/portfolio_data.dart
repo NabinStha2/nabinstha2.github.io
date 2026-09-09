@@ -5,16 +5,16 @@ abstract final class PortfolioData {
 
   static const profile = PortfolioProfile(
     name: 'Nabin Shrestha',
-    role: 'Software Engineer / Flutter Developer',
+    role: 'Software Engineer',
     location: 'Kogarah, Sydney, Australia',
     email: 'nabinstha246@gmail.com',
     phone: '+61 452 227 584',
     linkedInUrl: 'https://linkedin.com/in/nabin-shrestha-80016022a',
     githubUrl: 'https://github.com/NabinStha2',
     introduction:
-        'I build thoughtful, reliable mobile applications with Flutter, supported by experience in Android development with Kotlin and backend development with Java and Spring Boot.',
+        'I build cross-platform applications with Flutter, native Android interfaces with Kotlin and Jetpack Compose, and backend APIs with Java and Spring Boot.',
     about:
-        'I am a software engineer and Flutter developer with professional experience building and deploying applications for iOS and Android. My work has included REST API and payment integrations, push notifications, real-time functionality, BLoC architecture, reusable widgets, debugging, and performance optimisation. I also have experience with Kotlin and Java and continue to broaden my software engineering knowledge through postgraduate study in information technology and cybersecurity.',
+        'I am a Sydney-based software engineer with professional experience building and deploying Flutter applications for iOS and Android. My work has included REST API and payment integrations, push notifications, real-time functionality, BLoC architecture, reusable widgets, debugging, and performance optimisation. Beyond Flutter, I work with Kotlin and Jetpack Compose for native Android, and Java and Spring Boot for backend development. My postgraduate study in information technology and cybersecurity broadens how I think about software and the systems around it.',
   );
 
   static const highlights = <String>[
@@ -23,6 +23,10 @@ abstract final class PortfolioData {
     'REST APIs, payments & push notifications',
     'Real-time features, debugging & optimisation',
   ];
+
+  // Curated for accessible product evidence and source code, not a ranking
+  // or a claim of unverified project outcomes.
+  static const featuredProjectNames = ['Mero Padhai', 'Enirman', 'Moments'];
 
   static const experiences = <PortfolioExperience>[
     PortfolioExperience(
@@ -152,6 +156,18 @@ abstract final class PortfolioData {
     ),
     PortfolioProject(
       name: 'Rojgar',
+      // Verified from the public frontend/backend package manifests.
+      verifiedTechnologies: [
+        'JavaScript',
+        'React',
+        'Node.js',
+        'Express',
+        'MongoDB'
+      ],
+      engineeringNotes: [
+        'The repository separates a React web frontend from a Node.js / Express backend.',
+        'The frontend declares Redux for state management and a Khalti checkout integration; the backend declares Mongoose for MongoDB.',
+      ],
       githubUrl: 'https://github.com/NabinStha2/Rojgar',
       description: 'A web-based job marketplace for clients and freelancers.',
       features: [
@@ -187,7 +203,19 @@ abstract final class PortfolioData {
         'Comments and likes',
         'Real-time chat'
       ],
-      verifiedTechnologies: ['Socket.IO'],
+      // Verified from pubspec.yaml and backend/package.json in the linked repo.
+      verifiedTechnologies: [
+        'Flutter',
+        'Dart',
+        'BLoC',
+        'Node.js',
+        'Express',
+        'Socket.IO'
+      ],
+      engineeringNotes: [
+        'The repository pairs a Flutter/Dart client with a Node.js / Express backend.',
+        'BLoC is declared for client state management, with Socket.IO dependencies on both client and server for real-time communication.',
+      ],
     ),
     PortfolioProject(
       name: 'GIS-Based Land Registration System',

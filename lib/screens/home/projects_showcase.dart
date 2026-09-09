@@ -17,7 +17,7 @@ class ProjectsShowcase extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     return Padding(
-      padding: const EdgeInsets.only(top: 112, bottom: 80),
+      padding: const EdgeInsets.only(top: 72, bottom: 64),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -31,7 +31,7 @@ class ProjectsShowcase extends StatelessWidget {
                 children: [
                   AnimatedTextSlideBoxTransition(
                     controller: controller,
-                    text: 'Crafted with love',
+                    text: 'Selected work',
                     coverColor: AppColors.kPrimary,
                     textStyle: TextStyle(
                       fontFamily: 'CascadiaCode',
@@ -41,7 +41,7 @@ class ProjectsShowcase extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   const Text(
-                    'Here is a selection of my project work.',
+                    'Explore the products, interfaces, and real-time features I have worked on.',
                     style: TextStyle(fontSize: 16, height: 1.7),
                   ),
                 ],
@@ -49,9 +49,9 @@ class ProjectsShowcase extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 50),
-          for (var index = 0; index < 3; index++)
+          for (var index = 0; index < Data.featuredProjects.length; index++)
             _ShowcaseRow(
-              project: Data.projects[index],
+              project: Data.featuredProjects[index],
               number: index + 1,
             ),
           const SizedBox(height: 44),
@@ -137,6 +137,12 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                             height: 1.35,
                           ),
                         ),
+                        const SizedBox(height: 14),
+                        Text(widget.project.subtitle,
+                            style: const TextStyle(
+                                fontSize: 15,
+                                height: 1.7,
+                                color: AppColors.grey700)),
                         const SizedBox(height: 14),
                         Text(
                           widget.project.category.toUpperCase(),

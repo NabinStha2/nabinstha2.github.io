@@ -7,6 +7,7 @@ import '../widgets/animated_app_bar.dart';
 import '../widgets/custom_page_transition.dart';
 import '../widgets/logo.dart';
 import '../widgets/menu_button.dart';
+import '../utils/portfolio_actions.dart';
 import 'menu/menu_page.dart';
 
 class Wrapper extends StatefulWidget {
@@ -42,6 +43,11 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
   void _toggleMenu() {
     if (_navigating) return;
     setState(() => _menuOpen = !_menuOpen);
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _menuController.value = _menuOpen ? 1 : 0;
+      _menuButtonController.value = _menuOpen ? 1 : 0;
+      return;
+    }
     if (_menuOpen) {
       _menuController.forward();
       _menuButtonController.forward();
@@ -117,6 +123,34 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
                 leadingWidth: size.width < 768 ? 64 : 100,
                 leading: Logo(onTap: () => _navigate(Routes.home)),
                 actions: [
+                  if (!_menuOpen && size.width >= 1100)
+                    for (final destination in [
+                      (label: 'Work', route: Routes.projects),
+                      (label: 'Experience', route: Routes.experience),
+                      (label: 'Contact', route: Routes.contact),
+                    ])
+                      TextButton(
+                        onPressed: _navigating
+                            ? null
+                            : () => _navigate(destination.route),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.kBlack,
+                          textStyle: const TextStyle(
+                              fontFamily: 'CascadiaCode', fontSize: 13),
+                        ),
+                        child: Text(destination.label),
+                      ),
+                  if (!_menuOpen && size.width >= 768) ...[
+                    const SizedBox(width: 16),
+                    OutlinedButton.icon(
+                      onPressed: () => PortfolioActions.resume(context),
+                      icon: const Icon(Icons.download_outlined, size: 16),
+                      label: const Text('Resume'),
+                      style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.kBlack),
+                    ),
+                    const SizedBox(width: 24),
+                  ],
                   MenuButton(
                     onPressed: _toggleMenu,
                     hasMenuTapped: _menuOpen,

@@ -1,7 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../app/configs/portfolio_data.dart';
+import 'browser_base_stub.dart'
+    if (dart.library.js_interop) 'browser_base_web.dart';
 
 abstract final class PortfolioActions {
   static Future<void> open(BuildContext context, Uri uri) async {
@@ -13,13 +16,39 @@ abstract final class PortfolioActions {
     }
   }
 
-  static void email(BuildContext context) {
-    open(context, Uri(scheme: 'mailto', path: PortfolioData.profile.email));
+  static void email(BuildContext context, {String? subject}) {
+    open(
+        context,
+        Uri(
+            scheme: 'mailto',
+            path: PortfolioData.profile.email,
+            query: subject == null
+                ? null
+                : 'subject=${Uri.encodeComponent(subject)}'));
+  }
+
+  static Future<void> copy(BuildContext context, String value,
+      {required String label}) async {
+    try {
+      await Clipboard.setData(ClipboardData(text: value));
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('$label copied.')));
+      }
+    } catch (_) {
+      if (context.mounted) _showError(context);
+    }
+  }
+
+  static void shareProject(BuildContext context, String title) {
+    final path = 'project_details/${Uri.encodeComponent(title)}';
+    copy(context, deploymentBaseUri.resolve(path).toString(),
+        label: 'Project link');
   }
 
   static void resume(BuildContext context) {
     if (kIsWeb) {
-      open(context, Uri.base.resolve(PortfolioData.resumeAssetPath));
+      open(context, deploymentBaseUri.resolve(PortfolioData.resumeAssetPath));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(

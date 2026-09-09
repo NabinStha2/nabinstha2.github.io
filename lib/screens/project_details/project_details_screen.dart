@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../app/configs/colors.dart';
 import '../../app/route/routes.dart';
+import '../../app/configs/data.dart';
+import '../../utils/portfolio_actions.dart';
 import '../../widgets/animated_text_slide_box_transition.dart';
 import '../../widgets/project_links.dart';
 import '../../widgets/project_screenshots.dart';
@@ -49,6 +51,12 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
           maxLines: 2,
         ),
         actions: [
+          IconButton(
+            tooltip: 'Copy project link',
+            onPressed: () =>
+                PortfolioActions.shareProject(context, widget.project.title),
+            icon: const Icon(Icons.link),
+          ),
           IconButton(
             tooltip: 'Close project',
             onPressed: () {
@@ -99,6 +107,14 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
                     ],
                   ),
                   const SizedBox(height: 30),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 720),
+                    child: Text(widget.project.subtitle,
+                        textAlign: TextAlign.center, style: portfolioBodyStyle),
+                  ),
+                  const SizedBox(height: 24),
+                  ProjectLinks(project: widget.project),
+                  const SizedBox(height: 24),
                   if (widget.project.projectAssets.isNotEmpty) ...[
                     ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 800),
@@ -139,6 +155,42 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
                     ),
                   ),
                 ),
+              ),
+            ),
+            Container(
+              width: double.infinity,
+              color: AppColors.kSecondary,
+              padding: EdgeInsets.symmetric(horizontal: padding, vertical: 40),
+              child: Wrap(
+                spacing: 20,
+                runSpacing: 16,
+                alignment: WrapAlignment.spaceBetween,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => PortfolioActions.email(context,
+                        subject: 'Let’s talk about ${widget.project.title}'),
+                    icon: const Icon(Icons.mail_outline),
+                    label: const Text('Discuss this project'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => Navigator.pushReplacementNamed(
+                        context, Routes.projects),
+                    icon: const Icon(Icons.grid_view_outlined),
+                    label: const Text('All projects'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () {
+                      final index = Data.projects.indexWhere(
+                          (item) => item.title == widget.project.title);
+                      Navigator.pushReplacementNamed(
+                          context, Routes.projectDetails,
+                          arguments: Data
+                              .projects[(index + 1) % Data.projects.length]);
+                    },
+                    icon: const Icon(Icons.arrow_forward),
+                    label: const Text('Next project'),
+                  ),
+                ],
               ),
             ),
           ],

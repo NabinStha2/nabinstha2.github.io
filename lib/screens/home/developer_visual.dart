@@ -77,14 +77,14 @@ class DeveloperVisual extends StatelessWidget {
                       child: Text(
                         '</>',
                         style: TextStyle(
-                          fontSize: 64,
+                          fontSize: 44,
                           height: 1.3,
                           fontWeight: FontWeight.w600,
                           color: AppColors.kSecondary,
                         ),
                       ),
                     ),
-                    SizedBox(height: 24),
+                    SizedBox(height: 12),
                     Text('// Mobile to backend',
                         style: TextStyle(color: AppColors.kSecondary)),
                     SizedBox(height: 16),

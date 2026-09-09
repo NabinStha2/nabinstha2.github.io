@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../utils/portfolio_actions.dart';
+import '../../app/configs/portfolio_data.dart';
 
 import '../../app/configs/colors.dart';
 import '../../app/configs/data.dart';
@@ -84,12 +86,23 @@ class AnimatedFooter extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 32),
+                    const Text('Have a role in mind? Let’s talk.',
+                        textAlign: TextAlign.center,
+                        style:
+                            TextStyle(color: AppColors.kWhite, fontSize: 16)),
+                    const SizedBox(height: 20),
                     AnimatedBubbleButton(
                       title: 'SAY HELLO',
                       targetWidth: 180,
                       onTap: () => Navigator.pushNamed(context, Routes.contact),
                     ),
-                    const SizedBox(height: 60),
+                    const SizedBox(height: 24),
+                    TextButton(
+                      onPressed: () => PortfolioActions.email(context),
+                      child: Text(PortfolioData.profile.email,
+                          style: const TextStyle(color: AppColors.kWhite)),
+                    ),
+                    const SizedBox(height: 24),
                     Socials(socialData: Data.socialData),
                     const SizedBox(height: 28),
                     Text(

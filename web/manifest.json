@@ -1,11 +1,11 @@
 {
-    "name": "Nabin Shrestha — Software Engineer | Flutter Developer",
+    "name": "Nabin Shrestha — Software Engineer | Mobile & Backend",
     "short_name": "Nabin Shrestha",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#F4F4EF",
     "theme_color": "#F4F4EF",
-    "description": "Portfolio of Nabin Shrestha, Software Engineer and Flutter Developer.",
+    "description": "Nabin Shrestha — software engineering with Flutter, native Android, Kotlin, Java and Spring Boot.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

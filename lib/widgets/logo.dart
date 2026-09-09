@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:my_portfolio/app/extensions/extensions.dart';
 import 'package:my_portfolio/widgets/responsive_builder.dart';
 
 import '../app/configs/dimensions.dart';
@@ -22,19 +21,17 @@ class Logo extends StatelessWidget {
       desktopSize: s80,
     );
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        child: Transform.scale(
-          scaleX: 1,
-          child: SvgPicture.asset(
-            kLogo,
-            semanticsLabel: 'Logo SVG',
-            width: size,
-            height: size,
-          ),
-        ).addPadding(edgeInsets: context.padding(l: s10)),
+    return IconButton(
+      tooltip: 'Nabin Shrestha — Home',
+      onPressed: onTap,
+      icon: Padding(
+        padding: const EdgeInsets.only(left: 8),
+        child: SvgPicture.asset(
+          kLogo,
+          excludeFromSemantics: true,
+          width: size,
+          height: size,
+        ),
       ),
     );
   }

@@ -27,7 +27,10 @@ class PortfolioContentScreen extends StatelessWidget {
       page: SingleChildScrollView(
         child: Column(
           children: [
-            AnimatedPageTitle(title: section.label),
+            if (section == PortfolioSection.contact)
+              const SizedBox(height: 100)
+            else
+              AnimatedPageTitle(title: section.label),
             content,
             const AnimatedFooter(),
           ],
@@ -44,12 +47,12 @@ class AboutSection extends StatelessWidget {
   Widget build(BuildContext context) {
     return PortfolioSectionFrame(
       eyebrow: 'About me',
-      title: 'Building useful mobile experiences.',
+      title: 'Mobile development. Broader engineering.',
       description: PortfolioData.profile.about,
       child: const PortfolioEntry(
         number: 1,
         label: 'Focus',
-        title: 'Flutter & software engineering',
+        title: 'What I bring to a team',
         body: PortfolioBulletList(PortfolioData.highlights),
       ),
     );
@@ -124,7 +127,7 @@ class ContactSection extends StatelessWidget {
       eyebrow: 'Contact',
       title: "Let's work together.",
       description:
-          'Get in touch about Flutter, mobile application development, and software engineering.',
+          'I am exploring software engineering opportunities across Flutter, native Android, and Java backend development. Send me an email to discuss a role or my work.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -135,18 +138,34 @@ class ContactSection extends StatelessWidget {
             body: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextButton(
-                  onPressed: () => PortfolioActions.email(context),
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  child: Text(
-                    PortfolioData.profile.email,
-                    style: portfolioBodyStyle.copyWith(
-                      decoration: TextDecoration.underline,
-                    ),
-                  ),
-                ),
+                SelectableText(PortfolioData.profile.email,
+                    style: portfolioBodyStyle),
                 const SizedBox(height: 12),
-                Text(PortfolioData.profile.phone, style: portfolioBodyStyle),
+                Wrap(spacing: 12, runSpacing: 8, children: [
+                  TextButton.icon(
+                    onPressed: () => PortfolioActions.email(context),
+                    icon: const Icon(Icons.mail_outline),
+                    label: const Text('Email me'),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => PortfolioActions.copy(
+                        context, PortfolioData.profile.email,
+                        label: 'Email address'),
+                    icon: const Icon(Icons.copy_outlined),
+                    label: const Text('Copy email'),
+                  ),
+                ]),
+                const SizedBox(height: 12),
+                TextButton(
+                  onPressed: () => PortfolioActions.open(
+                      context,
+                      Uri(
+                          scheme: 'tel',
+                          path:
+                              PortfolioData.profile.phone.replaceAll(' ', ''))),
+                  child: Text(PortfolioData.profile.phone,
+                      style: portfolioBodyStyle),
+                ),
               ],
             ),
           ),

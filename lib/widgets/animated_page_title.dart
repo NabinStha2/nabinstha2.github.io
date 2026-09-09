@@ -35,11 +35,10 @@ class _AnimatedPageTitleState extends State<AnimatedPageTitle>
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
     return Container(
-      constraints: BoxConstraints(minHeight: size.height.clamp(480, 860)),
-      padding: EdgeInsets.fromLTRB(24, 160, 24, size.height < 600 ? 50 : 90),
+      constraints: const BoxConstraints(minHeight: 300),
+      padding: EdgeInsets.fromLTRB(24, size.width < 768 ? 124 : 144, 24, 32),
       child: Column(
         children: [
-          const SizedBox(height: 60),
           AnimatedTextSlideBoxTransition(
             controller: _titleController,
             text: widget.title,
@@ -52,13 +51,13 @@ class _AnimatedPageTitleState extends State<AnimatedPageTitle>
               height: 1.3,
             ),
           ),
-          const SizedBox(height: 70),
+          const SizedBox(height: 28),
           if (!MediaQuery.disableAnimationsOf(context))
             AnimatedSlideBox(
               controller: _stickController,
               isVertical: true,
-              height: 130,
-              width: 6,
+              height: 54,
+              width: 4,
               coverColor: AppColors.kPrimary,
             ),
         ],

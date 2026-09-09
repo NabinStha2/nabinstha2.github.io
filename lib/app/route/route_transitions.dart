@@ -24,6 +24,7 @@ class SlideRouteTransition extends PageRouteBuilder {
                 Animation<double> animation,
                 Animation<double> secondaryAnimation,
                 Widget child) {
+              if (MediaQuery.disableAnimationsOf(context)) return child;
               Offset offset = Offset.zero;
               if (position == SlidePosition.top) {
                 offset = const Offset(0.0, -1.0);

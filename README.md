@@ -4,6 +4,15 @@ Flutter portfolio preserving the original sage/cream palette, animated text
 reveals, full-screen navigation, page transitions, project gallery, and footer.
 Professional content comes from `pdf/Resume.pdf`.
 
+The home page leads with software engineering across Flutter, native Android,
+and Java backend development. It includes selected work and a concise employment
+summary. Desktop navigation provides direct access to work, experience, contact,
+and the resume; the original animated full-screen menu remains available.
+
+The project gallery supports filters and a direct project selector. Detail pages
+include product features, verified implementation notes where available,
+official store imagery, source/store links, and project-sharing/contact actions.
+
 ## Run in a browser
 
 ```sh
@@ -48,7 +57,7 @@ PDF on web without web-only Dart imports.
 
 Previous validation: the web release and five widget tests passed. No tests
 were added or run for the subsequent project-link update, as requested.
-Analysis reports 125
+Repository-wide analysis reports 124
 legacy warnings/style notices and no errors. Android debug validation stops
 before app compilation because Gradle 7.6.3 cannot run with the installed Java
 25 (`Unsupported class file major version 69`); align the Android Java/Gradle
@@ -81,5 +90,23 @@ and features were supplemented from the supplied Google Play listings for
 [Bhumi Sewa](https://play.google.com/store/apps/details?id=com.theyetilabs.bhumiSewa), and
 [Enirman Engineer](https://play.google.com/store/apps/details?id=com.theyetilabs.enirman.site.engineer).
 These describe the products, not claims that Nabin implemented every listed feature.
-The Rojgar and Moments repository URLs were supplied by Nabin; their contents
-could not be fetched during this update, so no additional technologies were inferred.
+The Rojgar and Moments repositories were subsequently verified on 9 September
+2026 using their dependency manifests:
+[Moments Flutter client](https://github.com/NabinStha2/Moments/blob/main/pubspec.yaml),
+[Moments backend](https://github.com/NabinStha2/Moments/blob/main/backend/package.json),
+[Rojgar frontend](https://github.com/NabinStha2/Rojgar/blob/main/frontend/package.json), and
+[Rojgar backend](https://github.com/NabinStha2/Rojgar/blob/main/backend/package.json).
+Implementation notes describe repository structure/dependencies, not a claim of
+sole ownership or measured production outcomes.
+
+## Before sending job applications
+
+- Confirm the current education status and supply an updated resume when needed.
+- Add concise personal-contribution notes for your strongest projects: the
+  problem, what you implemented, an engineering trade-off, and a supported result.
+  Do not add performance numbers without evidence.
+- Consider supplying a public Kotlin/Compose or Spring Boot code sample when
+  available; the portfolio does not invent repositories for those skills.
+- Fix the PDF's embedded email hyperlink noted above.
+- On your final hosting domain, check direct project links, resume download,
+  email actions, mobile navigation, and the configured SPA fallback.

@@ -83,6 +83,7 @@ class PortfolioProject {
     this.playStoreUrl,
     this.githubUrl,
     this.screenshots = const [],
+    this.engineeringNotes = const [],
   });
 
   final String name;
@@ -92,4 +93,5 @@ class PortfolioProject {
   final String? playStoreUrl;
   final String? githubUrl;
   final List<String> screenshots;
+  final List<String> engineeringNotes;
 }

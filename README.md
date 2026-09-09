@@ -29,6 +29,7 @@ Android SDK, Android licenses, Xcode, and CocoaPods are not needed for web.
 ```sh
 flutter analyze
 flutter test
+dart run tool/generate_web_metadata.dart
 flutter build web
 ```
 
@@ -36,6 +37,50 @@ Serve `build/web` using a static web host. Configure unknown paths to serve
 `index.html` so refreshes and direct project links work. For subdirectory hosting,
 build with `--base-href /your-subdirectory/`. If the local icon-subsetting process
 is killed, try `flutter build web --no-tree-shake-icons` (larger icon fonts).
+
+## Motion, accessibility and SEO
+
+The original slide/wipe style is preserved with overlapping 300ms navigation,
+550ms text reveals, steadier menu hover states and a visible current-page state.
+Small screens use shorter travel distances; reduced-motion settings remove
+route/scroll movement. A native-safe browser media-query bridge also responds
+when visitors change their reduced-motion preference while the site is open.
+Gallery arrows disable at the boundaries and support
+left/right keys while focused. Escape closes the menu and image previews.
+
+`web/profile.html` is a public, fast, printable HTML version containing every
+section and verified project link. It works without JavaScript, shares the
+portfolio's cream/sage identity, and is linked from the loader and Flutter
+footer. Its content, ProfilePage/Person structured data, and runtime route
+metadata are generated from `PortfolioData` / `PortfolioMetadata`:
+
+```sh
+dart run tool/generate_web_metadata.dart
+flutter build web
+```
+
+Run the generator after changing portfolio content or metadata and before a
+release build; do not hand-edit `web/profile.html`, `web/portfolio-metadata.js`,
+`web/robots.txt` or the marked metadata block in `web/index.html`.
+
+Set `url` in `tool/site.json` to your **real HTTPS public URL**, ending with `/`
+(include the subdirectory, if any). It is intentionally `null` until confirmed.
+The generator then adds canonical URLs, Open Graph URLs and `web/sitemap.xml`.
+Do not publish a preview/staging URL as the canonical deployment. On subdirectory
+hosting, the host-level `/robots.txt` must reference that sitemap.
+
+Static files (`profile.html`, CSS, JS, PDF, robots and sitemap) must be served
+before the SPA fallback. Unknown paths should ideally receive an actual 404
+status; the Flutter error view sets `noindex`, but does not control HTTP status.
+No domain, analytics IDs, personal metrics or social-preview image is invented.
+
+Flutter's canvas renderer is not equivalent to server-rendered HTML for SEO.
+The lightweight profile supplies real headings/text/links; route descriptions
+update in JavaScript, so social crawlers that do not run JS can still show the
+home metadata for deep links. Per-project social previews require prerendering
+or host-side HTML responses. After deployment, validate structured data, inspect
+the profile URL in Google Search Console, submit the sitemap and review actual
+indexing. Metadata cannot guarantee search rankings.
 
 ## Structure
 
@@ -53,7 +98,7 @@ The interface adapts to desktop, tablet, mobile, and short landscape screens.
 Scroll reveals honor reduced-motion settings. The resume opens from its bundled
 PDF on web without web-only Dart imports.
 
-## Content still needed
+## Validation status
 
 Previous validation: the web release and five widget tests passed. No tests
 were added or run for the subsequent project-link update, as requested.
@@ -62,6 +107,15 @@ legacy warnings/style notices and no errors. Android debug validation stops
 before app compilation because Gradle 7.6.3 cannot run with the installed Java
 25 (`Unsupported class file major version 69`); align the Android Java/Gradle
 toolchain before retrying that build.
+
+The animation/SEO update passes dependency resolution, focused analysis of all
+changed Dart files, and the web release build. The Android Dart debug bundle
+also compiles without Gradle; this checks native isolation but is not a passing
+APK build. Local Chrome checks cover navigation/back, project filters, metadata,
+unknown routes, mobile menus and the HTML profile at 320–1440px. No unit or
+widget tests were added or run for this update.
+
+## Content still needed
 
 - Verified project screenshots and any remaining repository/store links. Nine
   user-supplied destinations are connected across cards and detail pages; 1Sys,

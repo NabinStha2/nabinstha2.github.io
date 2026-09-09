@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/configs/colors.dart';
+import '../../app/configs/motion.dart';
 import '../../app/configs/data.dart';
 import '../../widgets/animated_text_slide_box_transition.dart';
 import '../../widgets/project_item.dart';
@@ -44,11 +45,15 @@ class _ProjectListPageState extends State<ProjectListPage> {
 
   void _jumpTo(int index, double stride) {
     if (!_scrollController.hasClients) return;
+    final target =
+        (index * stride).clamp(0.0, _scrollController.position.maxScrollExtent);
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _scrollController.jumpTo(target);
+      return;
+    }
     _scrollController.animateTo(
-      (index * stride).clamp(0.0, _scrollController.position.maxScrollExtent),
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 450),
+      target,
+      duration: PortfolioMotion.navigation,
       curve: Curves.easeInOutCubic,
     );
   }
@@ -165,7 +170,7 @@ class _ProjectListPageState extends State<ProjectListPage> {
                         position: MediaQuery.disableAnimationsOf(context)
                             ? const AlwaysStoppedAnimation(Offset.zero)
                             : controller.drive(Tween(
-                                    begin: const Offset(0.7, 0),
+                                    begin: Offset(mobile ? 0.08 : 0.3, 0),
                                     end: Offset.zero)
                                 .chain(CurveTween(curve: Curves.easeOutCubic))),
                         child: ListView.builder(
@@ -179,7 +184,8 @@ class _ProjectListPageState extends State<ProjectListPage> {
                             child: AnimatedProjectCard(
                               key: ValueKey(projects[index].title),
                               animation: controller,
-                              startAngle: index.isEven ? 7 : -7,
+                              startAngle: (index.isEven ? 1 : -1) *
+                                  (mobile ? 2.0 : 7.0),
                               endAngle: 0,
                               bgColor: AppColors.kDeepBlack,
                               project: projects[index],

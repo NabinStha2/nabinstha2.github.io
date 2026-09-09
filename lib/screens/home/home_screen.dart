@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../app/configs/motion.dart';
 import '../wrapper.dart';
 import 'animated_footer.dart';
 import 'introduction_page.dart';
@@ -21,9 +22,7 @@ class _HomeScreenState extends State<HomeScreen> {
     if (target == null) return;
     Scrollable.ensureVisible(
       target,
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 650),
+      duration: PortfolioMotion.scroll(context),
       curve: Curves.easeInOutCubic,
     );
   }

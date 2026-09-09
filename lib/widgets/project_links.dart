@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/link.dart';
 
 import '../app/configs/colors.dart';
-import '../utils/portfolio_actions.dart';
 import 'project_item.dart';
 
 /// Shared external destinations for gallery cards, showcases, and details.
@@ -31,21 +31,26 @@ class ProjectLinks extends StatelessWidget {
       runSpacing: 8,
       children: [
         for (final link in links)
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: onDark ? AppColors.kSecondary : AppColors.kBlack,
-              side: BorderSide(
-                color: onDark ? AppColors.grey600 : AppColors.grey700,
+          Link(
+            uri: Uri.parse(link.url),
+            target: LinkTarget.blank,
+            builder: (context, followLink) => OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor:
+                    onDark ? AppColors.kSecondary : AppColors.kBlack,
+                side: BorderSide(
+                  color: onDark ? AppColors.grey600 : AppColors.grey700,
+                ),
+                minimumSize: const Size(0, 44),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                textStyle:
+                    const TextStyle(fontFamily: 'CascadiaCode', fontSize: 12),
               ),
-              minimumSize: const Size(0, 44),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              textStyle:
-                  const TextStyle(fontFamily: 'CascadiaCode', fontSize: 12),
+              onPressed: followLink,
+              icon: Icon(link.icon, size: 16),
+              label: Text(link.label),
             ),
-            onPressed: () =>
-                PortfolioActions.open(context, Uri.parse(link.url)),
-            icon: Icon(link.icon, size: 16),
-            label: Text(link.label),
           ),
       ],
     );

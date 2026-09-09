@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/configs/colors.dart';
+import '../../app/configs/motion.dart';
 import '../../app/configs/portfolio_data.dart';
 import '../../app/route/routes.dart';
 import '../../utils/portfolio_actions.dart';
@@ -20,7 +21,7 @@ class _IntroductionPageState extends State<IntroductionPage>
     with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1800),
+    duration: PortfolioMotion.reveal,
   )..forward();
 
   @override

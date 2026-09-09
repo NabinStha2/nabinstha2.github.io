@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../app/configs/colors.dart';
+import '../app/configs/motion.dart';
 import '../app/configs/text.dart';
 import '../app/route/routes.dart';
 import '../widgets/animated_app_bar.dart';
@@ -23,19 +24,19 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
   static const _sectors = 10;
   late final _menuController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 500),
+    duration: PortfolioMotion.menu,
   );
   late final _menuButtonController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 300),
+    duration: PortfolioMotion.hover,
   );
   late final _loadingController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1000),
+    duration: PortfolioMotion.navigation,
   );
   late final _appBarController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 300),
+    duration: PortfolioMotion.navigation,
   );
   bool _menuOpen = false;
   bool _navigating = false;
@@ -59,7 +60,8 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
 
   Future<void> _navigate(String route) async {
     if (_navigating) return;
-    if (ModalRoute.of(context)?.settings.name == route) {
+    if (Uri.tryParse(ModalRoute.of(context)?.settings.name ?? '/')?.path ==
+        route) {
       if (_menuOpen) _toggleMenu();
       return;
     }
@@ -68,16 +70,19 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
       _menuOpen = false;
     });
     _menuButtonController.reverse();
-    await _menuController.reverse();
-    if (!mounted) return;
+    _menuController.reverse();
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
-    _appBarController.forward();
-    if (!reducedMotion) await _loadingController.forward();
-    if (!mounted) return;
+    if (!reducedMotion) {
+      _appBarController.forward();
+      _loadingController.forward();
+    }
     // Reset the outgoing page once the destination has arrived. It remains
     // usable when the browser or system back button returns to it.
     final destination = Navigator.of(context).pushNamed(route);
-    await Future<void>.delayed(const Duration(milliseconds: 550));
+    // Run the outgoing wipe, menu close, and incoming slide together. There is
+    // no animation queue before navigation, so the destination responds now.
+    await Future<void>.delayed(
+        reducedMotion ? Duration.zero : PortfolioMotion.navigation);
     if (mounted) {
       _loadingController.reset();
       _appBarController.reset();
@@ -98,6 +103,8 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
+    final currentRoute =
+        Uri.tryParse(ModalRoute.of(context)?.settings.name ?? '/')?.path;
     return PopScope(
       canPop: !_menuOpen,
       onPopInvokedWithResult: (didPop, result) {
@@ -135,6 +142,9 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
                             : () => _navigate(destination.route),
                         style: TextButton.styleFrom(
                           foregroundColor: AppColors.kBlack,
+                          backgroundColor: currentRoute == destination.route
+                              ? AppColors.kSecondary
+                              : null,
                           textStyle: const TextStyle(
                               fontFamily: 'CascadiaCode', fontSize: 13),
                         ),
@@ -180,6 +190,7 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
                     child: IgnorePointer(
                       ignoring: !_menuOpen,
                       child: MenuPage(
+                        currentRoute: currentRoute,
                         onMenuItemTapped: (index) =>
                             _navigate(ksMenu[index].route),
                         animation: _menuController,

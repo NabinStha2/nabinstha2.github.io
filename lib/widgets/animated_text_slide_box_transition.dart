@@ -37,11 +37,11 @@ class AnimatedTextSlideBoxTransition extends StatelessWidget {
         builder: (context, child) {
           final value =
               MediaQuery.disableAnimationsOf(context) ? 1.0 : controller.value;
-          final reveal = const Interval(0.6, 1, curve: Curves.easeOutCubic)
+          final reveal = const Interval(0.2, 0.85, curve: Curves.easeOutCubic)
               .transform(value);
-          final grow = const Interval(0, 0.35, curve: Curves.fastOutSlowIn)
+          final grow = const Interval(0, 0.2, curve: Curves.fastOutSlowIn)
               .transform(value);
-          final clear = const Interval(0.35, 0.7, curve: Curves.fastOutSlowIn)
+          final clear = const Interval(0.2, 0.55, curve: Curves.fastOutSlowIn)
               .transform(value);
           return ClipRect(
             child: Stack(
@@ -53,7 +53,7 @@ class AnimatedTextSlideBoxTransition extends StatelessWidget {
                     child: child,
                   ),
                 ),
-                if (value < 0.7)
+                if (value < 0.55)
                   Positioned.fill(
                     child: IgnorePointer(
                       child: LayoutBuilder(

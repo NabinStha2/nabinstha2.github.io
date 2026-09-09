@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:url_launcher/link.dart';
 import '../../utils/portfolio_actions.dart';
 import '../../app/configs/portfolio_data.dart';
 
@@ -114,6 +116,20 @@ class AnimatedFooter extends StatelessWidget {
                         height: 1.7,
                       ),
                     ),
+                    if (kIsWeb) ...[
+                      const SizedBox(height: 12),
+                      Link(
+                        uri: PortfolioActions.textProfileUri,
+                        builder: (context, followLink) => TextButton.icon(
+                          onPressed: followLink,
+                          style: TextButton.styleFrom(
+                            foregroundColor: AppColors.kWhite,
+                          ),
+                          icon: const Icon(Icons.article_outlined, size: 16),
+                          label: const Text('Read lightweight profile'),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),

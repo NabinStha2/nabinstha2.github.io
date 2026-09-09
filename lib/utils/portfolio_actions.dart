@@ -7,6 +7,8 @@ import 'browser_base_stub.dart'
     if (dart.library.js_interop) 'browser_base_web.dart';
 
 abstract final class PortfolioActions {
+  static Uri get textProfileUri => deploymentBaseUri.resolve('profile.html');
+
   static Future<void> open(BuildContext context, Uri uri) async {
     try {
       final opened = await launchUrl(uri, webOnlyWindowName: '_blank');

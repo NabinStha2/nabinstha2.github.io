@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../app/configs/motion.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 /// Starts a finite reveal when content enters the viewport.
@@ -15,7 +16,7 @@ class _ScrollRevealState extends State<ScrollReveal>
     with SingleTickerProviderStateMixin {
   late final _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1100),
+    duration: PortfolioMotion.reveal,
   );
   final _visibilityKey = UniqueKey();
 

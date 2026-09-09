@@ -8,10 +8,12 @@ class MenuPage extends StatefulWidget {
     super.key,
     required this.onMenuItemTapped,
     required this.animation,
+    this.currentRoute,
   });
 
   final ValueChanged<int> onMenuItemTapped;
   final Animation<double> animation;
+  final String? currentRoute;
 
   @override
   State<MenuPage> createState() => _MenuPageState();
@@ -51,6 +53,7 @@ class _MenuPageState extends State<MenuPage> {
                       index: index,
                       height: rowHeight,
                       isHovered: _hoveredIndex == index,
+                      isSelected: widget.currentRoute == ksMenu[index].route,
                       onTap: () => widget.onMenuItemTapped(index),
                     ),
                   ),

@@ -1,0 +1,42 @@
+/* Lightweight companion to the existing cream/sage Flutter design. */
+:root { color-scheme: light; --paper: #f4f4ef; --sage: #c7d3b6; --ink: #1f1e2f; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.5rem; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.8 system-ui, sans-serif; }
+header, main, footer { max-width: 75rem; margin: auto; padding: 1.5rem clamp(1.25rem, 5vw, 4rem); }
+header { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; border-bottom: 1px solid var(--sage); }
+header > a, .eyebrow { font-family: ui-monospace, monospace; }
+nav, .actions { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+a { color: inherit; text-underline-offset: .25em; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 5px; border-radius: 2px; }
+nav a, .actions a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.actions a { border: 1px solid var(--ink); border-radius: 6px; padding: .5rem .9rem; text-decoration: none; }
+.actions a:hover { background: var(--sage); }
+.skip-link { position: absolute; top: .5rem; left: 1rem; padding: .75rem; background: var(--paper); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+section { padding-block: 2.5rem; border-bottom: 1px solid var(--sage); }
+.hero { padding-block: clamp(2.5rem, 7vw, 6rem); }
+h1, h2, h3 { line-height: 1.25; letter-spacing: -.025em; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.5rem, 6vw, 4.75rem); margin-block: .4em; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+h3 { font-size: 1.25rem; }
+p { max-width: 75ch; }
+.lead { font-size: clamp(1.1rem, 2vw, 1.4rem); max-width: 58ch; }
+.eyebrow { font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.25rem; }
+article { padding: 1.5rem; border: 1px solid var(--sage); border-radius: 10px; margin-block: 1rem; }
+.grid article { margin: 0; }
+article h3 { margin-top: 0; }
+li { margin-block: .4rem; }
+ul { padding-left: 1.2rem; }
+footer { padding-block: 2rem; }
+@media print {
+  header, .skip-link, footer, .hero .actions { display: none; }
+  body { background: white; color: black; font-size: 10pt; }
+  main { padding: 0; }
+  section { padding-block: 1rem; }
+  .hero { padding-top: 0; }
+  article { break-inside: avoid; }
+  .grid { display: block; }
+}

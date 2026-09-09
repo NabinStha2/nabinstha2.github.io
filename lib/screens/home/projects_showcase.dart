@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../widgets/project_links.dart';
 import '../../widgets/project_screenshots.dart';
 import '../../app/configs/colors.dart';
+import '../../app/configs/motion.dart';
 import '../../app/configs/data.dart';
 import '../../app/route/routes.dart';
 import '../../widgets/animated_bubble_button.dart';
@@ -91,11 +92,14 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final wide = width >= 1024;
+    final hoverDuration = MediaQuery.disableAnimationsOf(context)
+        ? Duration.zero
+        : PortfolioMotion.hover;
     return MouseRegion(
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 250),
+        duration: hoverDuration,
         width: double.infinity,
         color: _hovered
             ? AppColors.kPrimary
@@ -112,7 +116,7 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                 children: [
                   AnimatedContainer(
                     margin: const EdgeInsets.only(top: 17, right: 12),
-                    duration: const Duration(milliseconds: 300),
+                    duration: hoverDuration,
                     width: wide ? (_hovered ? 90 : 65) : 20,
                     height: 1,
                     color: AppColors.grey600,
@@ -190,7 +194,7 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                           // Neutral artwork from the original assets; no project
                           // screenshot has been supplied for these projects.
                           AnimatedContainer(
-                            duration: const Duration(milliseconds: 350),
+                            duration: hoverDuration,
                             width: _hovered ? 230 : 150,
                             height: 120,
                             color: AppColors.kSecondary,

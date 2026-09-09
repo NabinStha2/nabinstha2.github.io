@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../app/configs/colors.dart';
+import '../app/configs/motion.dart';
 import 'animated_slide_box.dart';
 import 'animated_text_slide_box_transition.dart';
 
@@ -17,11 +18,11 @@ class _AnimatedPageTitleState extends State<AnimatedPageTitle>
     with TickerProviderStateMixin {
   late final _titleController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1400),
+    duration: PortfolioMotion.reveal,
   )..forward();
   late final _stickController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 2200),
+    duration: PortfolioMotion.decoration,
   )..forward();
 
   @override

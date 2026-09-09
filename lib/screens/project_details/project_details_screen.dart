@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../app/configs/colors.dart';
+import '../../app/configs/motion.dart';
 import '../../app/route/routes.dart';
 import '../../app/configs/data.dart';
 import '../../utils/portfolio_actions.dart';
@@ -25,7 +26,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
     with SingleTickerProviderStateMixin {
   late final _titleController = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1400),
+    duration: PortfolioMotion.reveal,
   )..forward();
   final _aboutKey = GlobalKey();
 
@@ -135,7 +136,7 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
                     tooltip: 'About this project',
                     onPressed: () => Scrollable.ensureVisible(
                       _aboutKey.currentContext!,
-                      duration: const Duration(milliseconds: 500),
+                      duration: PortfolioMotion.scroll(context),
                     ),
                     icon: const Icon(Icons.arrow_downward),
                   ),

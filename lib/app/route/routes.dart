@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_portfolio/app/configs/data.dart';
+import 'package:my_portfolio/app/configs/portfolio_metadata.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
 import 'package:my_portfolio/app/data/model/portfolio_models.dart';
 import 'package:my_portfolio/screens/home/home_screen.dart';
@@ -28,7 +29,7 @@ class RouteGenerator {
       }
       return _buildRoute(const ErrorView(), settings: settings);
     }
-    switch (settings.name) {
+    switch (uri?.path) {
       case Routes.home:
         return _buildRoute(const HomeScreen(), settings: settings);
       case Routes.about:
@@ -71,24 +72,10 @@ class RouteGenerator {
   }
 
   static PageRouteBuilder _buildRoute(Widget child, {RouteSettings? settings}) {
-    final uri = Uri.tryParse(settings?.name ?? '/');
-    final pageTitle = switch (uri?.path) {
-      Routes.home => 'Software Engineer | Mobile & Backend',
-      Routes.about => 'About',
-      Routes.projects => 'Projects',
-      Routes.experience => 'Experience',
-      Routes.skills => 'Skills',
-      Routes.education => 'Education',
-      Routes.contact => 'Contact',
-      _ => uri?.pathSegments.length == 2 &&
-              uri?.pathSegments.first == 'project_details'
-          ? uri!.pathSegments.last
-          : 'Page not found',
-    };
     return SlideRouteTransition(
       settings: settings,
       enterWidget: Title(
-          title: '$pageTitle — Nabin Shrestha',
+          title: PortfolioMetadata.pageTitle(settings?.name),
           color: Colors.black,
           child: child),
     );

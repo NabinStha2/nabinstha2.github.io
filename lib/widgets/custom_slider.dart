@@ -10,25 +10,14 @@ class CustomSlider extends AnimatedWidget {
     this.color = AppColors.kBlack,
     this.isForward = true,
     required this.interval,
-  })  : forward = Tween<double>(begin: 0, end: width)
-            .chain(
-              CurveTween(
-                curve: interval,
-              ),
-            )
-            .animate(
-              CurvedAnimation(
-                parent: animation,
-                curve: Curves.easeInOut,
-              ),
-            ),
-        backward = Tween<double>(begin: width, end: 0).animate(
-          CurvedAnimation(
-            parent: animation,
-            curve: Curves.easeInOut,
-          ),
-        ),
-        super(listenable: animation);
+  }) : forward = Tween<double>(begin: 0, end: width)
+           .chain(CurveTween(curve: interval))
+           .animate(animation.drive(CurveTween(curve: Curves.easeInOut))),
+       backward = Tween<double>(
+         begin: width,
+         end: 0,
+       ).animate(animation.drive(CurveTween(curve: Curves.easeInOut))),
+       super(listenable: animation);
   final Animation<double> animation;
   final Interval interval;
   final double width;

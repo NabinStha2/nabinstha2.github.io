@@ -40,10 +40,13 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _scrollController,
         child: Column(
           children: [
-            IntroductionPage(onTapSeeMyWorks: _showProjects),
-            ProjectsShowcase(key: _projectsKey),
-            const ExperiencePreview(),
-            const AnimatedFooter(),
+            // Keep section animations from repainting the whole scroll view.
+            RepaintBoundary(
+              child: IntroductionPage(onTapSeeMyWorks: _showProjects),
+            ),
+            RepaintBoundary(child: ProjectsShowcase(key: _projectsKey)),
+            const RepaintBoundary(child: ExperiencePreview()),
+            const RepaintBoundary(child: AnimatedFooter()),
           ],
         ),
       ),

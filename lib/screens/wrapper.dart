@@ -82,7 +82,8 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
     // Run the outgoing wipe, menu close, and incoming slide together. There is
     // no animation queue before navigation, so the destination responds now.
     await Future<void>.delayed(
-        reducedMotion ? Duration.zero : PortfolioMotion.navigation);
+      reducedMotion ? Duration.zero : PortfolioMotion.navigation,
+    );
     if (mounted) {
       _loadingController.reset();
       _appBarController.reset();
@@ -103,8 +104,9 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.sizeOf(context);
-    final currentRoute =
-        Uri.tryParse(ModalRoute.of(context)?.settings.name ?? '/')?.path;
+    final currentRoute = Uri.tryParse(
+      ModalRoute.of(context)?.settings.name ?? '/',
+    )?.path;
     return PopScope(
       canPop: !_menuOpen,
       onPopInvokedWithResult: (didPop, result) {
@@ -146,7 +148,9 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
                               ? AppColors.kSecondary
                               : null,
                           textStyle: const TextStyle(
-                              fontFamily: 'CascadiaCode', fontSize: 13),
+                            fontFamily: 'CascadiaCode',
+                            fontSize: 13,
+                          ),
                         ),
                         child: Text(destination.label),
                       ),
@@ -157,7 +161,8 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
                       icon: const Icon(Icons.download_outlined, size: 16),
                       label: const Text('Resume'),
                       style: OutlinedButton.styleFrom(
-                          foregroundColor: AppColors.kBlack),
+                        foregroundColor: AppColors.kBlack,
+                      ),
                     ),
                     const SizedBox(width: 24),
                   ],
@@ -189,11 +194,20 @@ class _WrapperState extends State<Wrapper> with TickerProviderStateMixin {
                     excluding: !_menuOpen,
                     child: IgnorePointer(
                       ignoring: !_menuOpen,
-                      child: MenuPage(
-                        currentRoute: currentRoute,
-                        onMenuItemTapped: (index) =>
-                            _navigate(ksMenu[index].route),
+                      child: AnimatedBuilder(
                         animation: _menuController,
+                        builder: (context, child) => Offstage(
+                          offstage: _menuController.isDismissed,
+                          child: child,
+                        ),
+                        child: RepaintBoundary(
+                          child: MenuPage(
+                            currentRoute: currentRoute,
+                            onMenuItemTapped: (index) =>
+                                _navigate(ksMenu[index].route),
+                            animation: _menuController,
+                          ),
+                        ),
                       ),
                     ),
                   ),

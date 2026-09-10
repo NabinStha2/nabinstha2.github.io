@@ -30,27 +30,28 @@ class CustomPageTransition extends AnimatedWidget {
   final Animation<double>? visibleBoxAnimation;
   final Animation<double>? invisibleBoxAnimation;
 
+  // CurveTween evaluates the curve without attaching persistent status
+  // listeners each time this AnimatedWidget builds during a transition.
   Animation<double> get visibleAnimation =>
       visibleBoxAnimation ??
-      Tween<double>(begin: 0, end: height).animate(
-        CurvedAnimation(
-          parent: startController,
-          curve: Interval(
-            slideInterval.begin,
-            slideInterval.end,
-            curve: visibleBoxCurve,
+      startController.drive(
+        Tween<double>(begin: 0, end: height).chain(
+          CurveTween(
+            curve: Interval(
+              slideInterval.begin,
+              slideInterval.end,
+              curve: visibleBoxCurve,
+            ),
           ),
         ),
       );
 
   Animation<double> get invisibleAnimation =>
-      Tween<double>(begin: 0, end: height).animate(
-        CurvedAnimation(
-          parent: startController,
-          curve: Interval(
-            slideInterval.end,
-            1,
-            curve: invisibleBoxCurve,
+      invisibleBoxAnimation ??
+      startController.drive(
+        Tween<double>(begin: 0, end: height).chain(
+          CurveTween(
+            curve: Interval(slideInterval.end, 1, curve: invisibleBoxCurve),
           ),
         ),
       );
@@ -65,17 +66,16 @@ class CustomPageTransition extends AnimatedWidget {
           Container(
             height: visibleAnimation.value,
             width: width,
-            decoration: BoxDecoration(
-              color: boxColor,
-              border: const Border(),
-            ),
+            decoration: BoxDecoration(color: boxColor, border: const Border()),
           ),
           Container(
             height: invisibleAnimation.value,
             decoration: BoxDecoration(
               color: coverColor,
               border: Border.all(
-                  color: coverColor, strokeAlign: BorderSide.strokeAlignInside),
+                color: coverColor,
+                strokeAlign: BorderSide.strokeAlignInside,
+              ),
             ),
             width: width,
           ),

@@ -51,10 +51,7 @@ class PortfolioExperience {
 }
 
 class PortfolioSkillGroup {
-  const PortfolioSkillGroup({
-    required this.name,
-    required this.skills,
-  });
+  const PortfolioSkillGroup({required this.name, required this.skills});
 
   final String name;
   final List<String> skills;
@@ -84,6 +81,8 @@ class PortfolioProject {
     this.githubUrl,
     this.screenshots = const [],
     this.engineeringNotes = const [],
+    this.caseStudy,
+    this.screenshotCaptions = const [],
   });
 
   final String name;
@@ -94,4 +93,41 @@ class PortfolioProject {
   final String? githubUrl;
   final List<String> screenshots;
   final List<String> engineeringNotes;
+  final ProjectCaseStudy? caseStudy;
+  final List<String> screenshotCaptions;
+}
+
+/// Personal contributions and outcomes are optional until confirmed by Nabin.
+/// Empty fields are omitted from the public portfolio.
+class ProjectCaseStudy {
+  const ProjectCaseStudy({
+    required this.focus,
+    required this.purpose,
+    required this.approach,
+    this.contributions = const [],
+    this.technicalChallenge,
+    this.outcome,
+  });
+
+  final String focus;
+  final String purpose;
+  final String approach;
+  final List<String> contributions;
+  final String? technicalChallenge;
+  final String? outcome;
+
+  List<({String title, String? body, List<String> bullets})> get sections => [
+    (title: 'Purpose', body: purpose, bullets: const <String>[]),
+    if (contributions.isNotEmpty)
+      (title: 'My contribution', body: null, bullets: contributions),
+    (title: 'Approach', body: approach, bullets: const <String>[]),
+    if (technicalChallenge != null)
+      (
+        title: 'Technical challenge',
+        body: technicalChallenge,
+        bullets: const <String>[],
+      ),
+    if (outcome != null)
+      (title: 'Outcome', body: outcome, bullets: const <String>[]),
+  ];
 }

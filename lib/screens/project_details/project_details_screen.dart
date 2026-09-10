@@ -10,6 +10,7 @@ import '../../widgets/project_screenshots.dart';
 import '../../widgets/portfolio_widgets.dart';
 import '../../widgets/project_item.dart';
 import '../../widgets/scroll_reveal.dart';
+import 'project_case_study.dart';
 
 part 'about_project.dart';
 
@@ -110,11 +111,33 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
                   const SizedBox(height: 30),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 720),
-                    child: Text(widget.project.subtitle,
-                        textAlign: TextAlign.center, style: portfolioBodyStyle),
+                    child: Text(
+                      widget.project.subtitle,
+                      textAlign: TextAlign.center,
+                      style: portfolioBodyStyle,
+                    ),
                   ),
                   const SizedBox(height: 24),
                   ProjectLinks(project: widget.project),
+                  if (widget.project.caseStudy != null) ...[
+                    const SizedBox(height: 16),
+                    OutlinedButton.icon(
+                      onPressed: () {
+                        final target = _aboutKey.currentContext;
+                        if (target != null) {
+                          Scrollable.ensureVisible(
+                            target,
+                            duration: PortfolioMotion.scroll(context),
+                          );
+                        }
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.kBlack,
+                      ),
+                      icon: const Icon(Icons.article_outlined, size: 18),
+                      label: const Text('Read project walkthrough'),
+                    ),
+                  ],
                   const SizedBox(height: 24),
                   if (widget.project.projectAssets.isNotEmpty) ...[
                     ConstrainedBox(
@@ -122,14 +145,15 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
                       child: ProjectScreenshots(
                         project: widget.project,
                         height: size.width < 768 ? 300 : 440,
+                        showCaptions: true,
                       ),
                     ),
                     const SizedBox(height: 16),
                     const Text(
-                        'Google Play previews · Select an image to enlarge',
-                        textAlign: TextAlign.center,
-                        style:
-                            TextStyle(color: AppColors.grey700, fontSize: 12)),
+                      'Google Play previews · Select an image to enlarge',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: AppColors.grey700, fontSize: 12),
+                    ),
                     const SizedBox(height: 16),
                   ],
                   IconButton(
@@ -168,25 +192,37 @@ class _ProjectDetailsScreenState extends State<ProjectDetailsScreen>
                 alignment: WrapAlignment.spaceBetween,
                 children: [
                   TextButton.icon(
-                    onPressed: () => PortfolioActions.email(context,
-                        subject: 'Let’s talk about ${widget.project.title}'),
+                    onPressed: () => PortfolioActions.email(
+                      context,
+                      subject: 'Let’s talk about ${widget.project.title}',
+                    ),
                     icon: const Icon(Icons.mail_outline),
                     label: const Text('Discuss this project'),
                   ),
                   TextButton.icon(
+                    onPressed: () => PortfolioActions.resume(context),
+                    icon: const Icon(Icons.description_outlined),
+                    label: const Text('Read my resume'),
+                  ),
+                  TextButton.icon(
                     onPressed: () => Navigator.pushReplacementNamed(
-                        context, Routes.projects),
+                      context,
+                      Routes.projects,
+                    ),
                     icon: const Icon(Icons.grid_view_outlined),
                     label: const Text('All projects'),
                   ),
                   TextButton.icon(
                     onPressed: () {
                       final index = Data.projects.indexWhere(
-                          (item) => item.title == widget.project.title);
+                        (item) => item.title == widget.project.title,
+                      );
                       Navigator.pushReplacementNamed(
-                          context, Routes.projectDetails,
-                          arguments: Data
-                              .projects[(index + 1) % Data.projects.length]);
+                        context,
+                        Routes.projectDetails,
+                        arguments:
+                            Data.projects[(index + 1) % Data.projects.length],
+                      );
                     },
                     icon: const Icon(Icons.arrow_forward),
                     label: const Text('Next project'),

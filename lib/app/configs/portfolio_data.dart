@@ -1,7 +1,7 @@
 import 'package:my_portfolio/app/data/model/portfolio_models.dart';
 
 abstract final class PortfolioData {
-  static const resumeAssetPath = 'assets/pdf/Resume.pdf';
+  static const resumeAssetPath = 'assets/pdf/Nabin_Shrestha_Resume.pdf';
 
   static const profile = PortfolioProfile(
     name: 'Nabin Shrestha',
@@ -69,10 +69,7 @@ abstract final class PortfolioData {
       name: 'Backend',
       skills: ['Java', 'Spring Boot', 'JDBC', 'Node.js'],
     ),
-    PortfolioSkillGroup(
-      name: 'Database',
-      skills: ['MySQL', 'MongoDB'],
-    ),
+    PortfolioSkillGroup(name: 'Database', skills: ['MySQL', 'MongoDB']),
     PortfolioSkillGroup(
       name: 'Other',
       skills: ['Firebase', 'REST APIs', 'Git', 'GitHub', 'Python'],
@@ -97,9 +94,22 @@ abstract final class PortfolioData {
   static const projects = <PortfolioProject>[
     PortfolioProject(
       name: 'Mero Padhai',
+      caseStudy: ProjectCaseStudy(
+        focus: 'Cross-platform learning',
+        purpose:
+            'Give students in Nepal access to curriculum-based lessons, study notes and examination preparation resources in one learning platform.',
+        approach:
+            'The Flutter application brings together video lessons, chapter-wise resources and quizzes for school and college study.',
+        // TODO(Nabin): Confirm personal contributions, a technical challenge
+        // and an evidenced outcome before publishing those sections.
+      ),
+      screenshotCaptions: [
+        'Google Play promotional artwork introducing Mero Padhai.',
+        'Learning introduction with a lesson preview and Get Started action.',
+      ],
       screenshots: [
         'assets/images/store/meropadhai_1.jpg',
-        'assets/images/store/meropadhai_2.jpg'
+        'assets/images/store/meropadhai_2.jpg',
       ],
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=com.meropadhai.clinchtech&hl=en_AU&pli=1',
@@ -108,7 +118,7 @@ abstract final class PortfolioData {
       features: [
         'Video lessons and multimedia presentations',
         'Chapter-wise notes, questions, and quizzes',
-        'Academic and examination preparation resources'
+        'Academic and examination preparation resources',
       ],
       verifiedTechnologies: ['Flutter'],
     ),
@@ -123,9 +133,21 @@ abstract final class PortfolioData {
     ),
     PortfolioProject(
       name: 'Enirman',
+      caseStudy: ProjectCaseStudy(
+        focus: 'Construction coordination',
+        purpose:
+            'Give clients, architects and builders a shared view of home-construction progress and project information.',
+        approach:
+            'The product groups milestones, daily site updates, documents and project communication. Its published dashboard preview shows milestone progress and daily construction updates.',
+        // TODO(Nabin): Add your role, implementation decisions and outcome.
+      ),
+      screenshotCaptions: [
+        'Enirman branding shown in its Google Play introduction preview.',
+        'Project dashboard showing milestone progress, documents and daily site updates.',
+      ],
       screenshots: [
         'assets/images/store/enirman_1.png',
-        'assets/images/store/enirman_2.png'
+        'assets/images/store/enirman_2.png',
       ],
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman&hl=en_AU',
@@ -134,14 +156,14 @@ abstract final class PortfolioData {
       features: [
         'Construction progress and daily site updates',
         'Visibility into financial milestones and material deliveries',
-        'Feedback and collaboration between project stakeholders'
+        'Feedback and collaboration between project stakeholders',
       ],
     ),
     PortfolioProject(
       name: 'Krishi Connect',
       screenshots: [
         'assets/images/store/krishi_connect_1.png',
-        'assets/images/store/krishi_connect_2.png'
+        'assets/images/store/krishi_connect_2.png',
       ],
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=com.theyetilabs.krishiconnect&hl=en_AU',
@@ -150,19 +172,33 @@ abstract final class PortfolioData {
       features: [
         'Farmer and business profiles',
         'Agricultural product marketplace',
-        'Location-based discovery of nearby farms'
+        'Location-based discovery of nearby farms',
       ],
       verifiedTechnologies: ['Google Maps'],
     ),
     PortfolioProject(
       name: 'Rojgar',
+      caseStudy: ProjectCaseStudy(
+        focus: 'Full-stack job marketplace',
+        purpose:
+            'Connect clients and freelancers through job posting, bidding and collaboration in a web-based marketplace.',
+        contributions: [
+          'Developed the web-based job marketplace as a minor academic project.',
+          'Created job posting and bidding functionality for client–freelancer collaboration.',
+          'Integrated a payment gateway and developed ratings, reviews and profile management.',
+        ],
+        approach:
+            'The repository separates a React frontend from a Node.js / Express backend. Its dependencies include Redux and Khalti checkout on the frontend, and Mongoose for MongoDB on the backend.',
+        // Contributions above are explicitly listed in the supplied resume.
+        // TODO(Nabin): Describe one implementation challenge and outcome.
+      ),
       // Verified from the public frontend/backend package manifests.
       verifiedTechnologies: [
         'JavaScript',
         'React',
         'Node.js',
         'Express',
-        'MongoDB'
+        'MongoDB',
       ],
       engineeringNotes: [
         'The repository separates a React web frontend from a Node.js / Express backend.',
@@ -181,7 +217,7 @@ abstract final class PortfolioData {
       name: 'Nepal EDU',
       screenshots: [
         'assets/images/store/nepal_edu_1.jpg',
-        'assets/images/store/nepal_edu_2.jpg'
+        'assets/images/store/nepal_edu_2.jpg',
       ],
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=com.yetilabs.nepaledu&hl=en_AU',
@@ -190,18 +226,27 @@ abstract final class PortfolioData {
       features: [
         'Recorded lessons covering school syllabuses',
         'Textbooks and supplementary study materials',
-        'Digital access to educational resources'
+        'Digital access to educational resources',
       ],
     ),
     PortfolioProject(
       name: 'Moments',
+      caseStudy: ProjectCaseStudy(
+        focus: 'Mobile and real-time backend',
+        purpose:
+            'Bring photo and status sharing, social interaction and real-time conversations into a social networking application.',
+        approach:
+            'The repository pairs a Flutter client with a Node.js / Express backend. BLoC dependencies support client state management, while Socket.IO dependencies on both sides support real-time communication.',
+        // TODO(Nabin): Confirm which client/server features you implemented,
+        // a concrete technical challenge and any supported outcome.
+      ),
       githubUrl: 'https://github.com/NabinStha2/Moments',
       description:
           'A social networking application for sharing photos, statuses, comments, and likes.',
       features: [
         'Photo and status sharing',
         'Comments and likes',
-        'Real-time chat'
+        'Real-time chat',
       ],
       // Verified from pubspec.yaml and backend/package.json in the linked repo.
       verifiedTechnologies: [
@@ -210,7 +255,7 @@ abstract final class PortfolioData {
         'BLoC',
         'Node.js',
         'Express',
-        'Socket.IO'
+        'Socket.IO',
       ],
       engineeringNotes: [
         'The repository pairs a Flutter/Dart client with a Node.js / Express backend.',
@@ -240,7 +285,7 @@ abstract final class PortfolioData {
       name: 'Bhumi Sewa',
       screenshots: [
         'assets/images/store/bhumi_sewa_1.png',
-        'assets/images/store/bhumi_sewa_2.png'
+        'assets/images/store/bhumi_sewa_2.png',
       ],
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=com.theyetilabs.bhumiSewa&hl=en_AU',
@@ -249,7 +294,7 @@ abstract final class PortfolioData {
       features: [
         'Estimate emissions from travel, food, energy, and waste',
         'Explore environmental offset initiatives',
-        'Set emissions-reduction goals and track progress'
+        'Set emissions-reduction goals and track progress',
       ],
       // TODO: Confirm the implementation technologies and personal contribution.
     ),
@@ -257,7 +302,7 @@ abstract final class PortfolioData {
       name: 'Enirman Engineer',
       screenshots: [
         'assets/images/store/enirman_engineer_1.jpg',
-        'assets/images/store/enirman_engineer_2.jpg'
+        'assets/images/store/enirman_engineer_2.jpg',
       ],
       playStoreUrl:
           'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman.site.engineer&hl=en_AU',
@@ -268,7 +313,7 @@ abstract final class PortfolioData {
         'Milestone and task management',
         'Team attendance and department chat',
         'Petty cash, receipts, and material orders',
-        'Daily progress reports'
+        'Daily progress reports',
       ],
       // TODO: Confirm the implementation technologies and personal contribution.
     ),

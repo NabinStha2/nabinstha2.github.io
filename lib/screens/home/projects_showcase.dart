@@ -51,9 +51,11 @@ class ProjectsShowcase extends StatelessWidget {
           ),
           const SizedBox(height: 50),
           for (var index = 0; index < Data.featuredProjects.length; index++)
-            _ShowcaseRow(
-              project: Data.featuredProjects[index],
-              number: index + 1,
+            RepaintBoundary(
+              child: _ShowcaseRow(
+                project: Data.featuredProjects[index],
+                number: index + 1,
+              ),
             ),
           const SizedBox(height: 44),
           Center(
@@ -83,10 +85,10 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
   bool _hovered = false;
 
   void _open() => Navigator.pushNamed(
-        context,
-        Routes.projectDetails,
-        arguments: widget.project,
-      );
+    context,
+    Routes.projectDetails,
+    arguments: widget.project,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -142,11 +144,14 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                           ),
                         ),
                         const SizedBox(height: 14),
-                        Text(widget.project.subtitle,
-                            style: const TextStyle(
-                                fontSize: 15,
-                                height: 1.7,
-                                color: AppColors.grey700)),
+                        Text(
+                          widget.project.subtitle,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            height: 1.7,
+                            color: AppColors.grey700,
+                          ),
+                        ),
                         const SizedBox(height: 14),
                         Text(
                           widget.project.category.toUpperCase(),
@@ -157,6 +162,17 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                             height: 1.7,
                           ),
                         ),
+                        if (widget.project.verifiedTechnologies.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Text(
+                            widget.project.verifiedTechnologies.join(' · '),
+                            style: const TextStyle(
+                              fontSize: 13,
+                              height: 1.7,
+                              color: AppColors.grey700,
+                            ),
+                          ),
+                        ],
                         if (widget.project.playStoreUrl.isNotEmpty ||
                             widget.project.gitHubUrl.isNotEmpty) ...[
                           const SizedBox(height: 18),
@@ -173,14 +189,21 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                       child: Column(
                         children: [
                           ProjectScreenshots(
-                              project: widget.project, height: 230),
+                            project: widget.project,
+                            height: 230,
+                          ),
                           const SizedBox(height: 16),
                           TextButton.icon(
                             onPressed: _open,
                             icon: const Icon(Icons.arrow_forward),
-                            label: const Text('View project'),
+                            label: Text(
+                              widget.project.caseStudy != null
+                                  ? 'Read walkthrough'
+                                  : 'View project',
+                            ),
                             style: TextButton.styleFrom(
-                                foregroundColor: AppColors.kBlack),
+                              foregroundColor: AppColors.kBlack,
+                            ),
                           ),
                         ],
                       ),
@@ -208,10 +231,14 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                           Align(
                             alignment: Alignment.bottomLeft,
                             child: AnimatedBubbleButton(
-                              title: 'VIEW PROJECT',
+                              title: widget.project.caseStudy != null
+                                  ? 'READ WALKTHROUGH'
+                                  : 'VIEW PROJECT',
                               color: AppColors.grey100,
                               imageColor: AppColors.kBlack,
-                              targetWidth: 190,
+                              targetWidth: widget.project.caseStudy != null
+                                  ? 220
+                                  : 190,
                               hovering: _hovered,
                               titleStyle: const TextStyle(
                                 color: AppColors.kBlack,
@@ -233,11 +260,7 @@ class _ShowcaseRowState extends State<_ShowcaseRow> {
                     )
                   : Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        heading,
-                        const SizedBox(height: 30),
-                        preview,
-                      ],
+                      children: [heading, const SizedBox(height: 30), preview],
                     );
             },
           ),

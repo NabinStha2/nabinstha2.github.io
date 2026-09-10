@@ -19,11 +19,15 @@ class _ScrollRevealState extends State<ScrollReveal>
     duration: PortfolioMotion.reveal,
   );
   final _visibilityKey = UniqueKey();
+  bool _started = false;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.disableAnimationsOf(context)) _controller.value = 1;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _started = true;
+      _controller.value = 1;
+    }
   }
 
   @override
@@ -36,11 +40,16 @@ class _ScrollRevealState extends State<ScrollReveal>
   Widget build(BuildContext context) {
     return VisibilityDetector(
       key: _visibilityKey,
-      onVisibilityChanged: (info) {
-        if (mounted && info.visibleFraction > 0 && _controller.value == 0) {
-          _controller.forward();
-        }
-      },
+      // Null detaches the detector's scroll/paint visibility tracking while
+      // preserving the revealed subtree and its one-shot animation state.
+      onVisibilityChanged: _started
+          ? null
+          : (info) {
+              if (mounted && !_started && info.visibleFraction > 0) {
+                setState(() => _started = true);
+                _controller.forward();
+              }
+            },
       child: widget.builder(context, _controller),
     );
   }

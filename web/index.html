@@ -43,7 +43,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Nabin Shrestha">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/ns-180.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
@@ -51,15 +51,18 @@
   <link rel="manifest" href="manifest.json">
   <style>
     body { margin: 0; background: #f4f4ef; }
-    #portfolio-loading { position: fixed; inset: 0; display: grid; place-content: center; gap: 24px; text-align: center; color: #171717; font: 14px monospace; }
+    #portfolio-loading { position: fixed; inset: 0; z-index: 10000; display: grid; place-content: center; gap: 24px; padding: 24px; background: #f4f4ef; text-align: center; color: #171717; font: 14px/1.6 monospace; }
     #portfolio-loading .monogram { font: 72px Georgia, serif; }
     #portfolio-loading a { color: inherit; padding: 12px; text-underline-offset: 4px; }
     #portfolio-loading a:focus-visible { outline: 2px solid currentColor; }
+    #portfolio-loading button { justify-self: center; min-height: 44px; padding: 10px 20px; background: #c6d3b6; color: #171717; border: 1px solid currentColor; font: inherit; cursor: pointer; }
+    #portfolio-loading button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    #portfolio-loading[data-delayed] .progress::after { animation: none; width: 100%; }
     #portfolio-loading .progress { width: 120px; height: 3px; margin: auto; background: #c6d3b6; overflow: hidden; }
     #portfolio-loading .progress::after { content: ''; display: block; width: 40px; height: 100%; background: #171717; animation: loading 1.4s ease-in-out infinite alternate; }
     @keyframes loading { to { transform: translateX(80px); } }
     @media (prefers-reduced-motion: reduce) { #portfolio-loading .progress::after { animation: none; width: 100%; } }
-    noscript { position: fixed; inset: 0; padding: 32px; background: #f4f4ef; font: 18px/1.7 sans-serif; }
+    noscript { position: fixed; inset: 0; z-index: 10001; overflow: auto; padding: 32px; background: #f4f4ef; font: 18px/1.7 sans-serif; }
     noscript a { color: inherit; }
   </style>
 </head>
@@ -67,20 +70,48 @@
   <div id="portfolio-loading" role="status" aria-label="Loading Nabin Shrestha's portfolio">
     <div class="monogram" aria-hidden="true">NS</div>
     <div class="progress" aria-hidden="true"></div>
-    <div>Loading portfolio…</div>
+    <div id="portfolio-loading-message">Loading portfolio…</div>
     <a href="profile.html">Read my lightweight profile</a>
+    <button id="portfolio-retry" type="button" hidden>Reload portfolio</button>
   </div>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      document.getElementById('portfolio-loading')?.remove();
-    }, { once: true });
+    (() => {
+      const loading = document.getElementById('portfolio-loading');
+      const message = document.getElementById('portfolio-loading-message');
+      const retry = document.getElementById('portfolio-retry');
+      let ready = false;
+      function showFallback(failed) {
+        if (ready) return;
+        loading.dataset.delayed = 'true';
+        loading.removeAttribute('aria-label');
+        message.textContent = failed
+          ? 'The interactive portfolio could not load. You can still read my profile below.'
+          : 'Loading is taking longer than expected. You can read my lightweight profile while it finishes.';
+        retry.hidden = false;
+      }
+      const timeout = window.setTimeout(() => showFallback(false), 20000);
+      const failed = () => showFallback(true);
+      const scriptFailed = (event) => {
+        if (event.target?.id === 'portfolio-bootstrap') failed();
+      };
+      retry.addEventListener('click', () => window.location.reload());
+      window.addEventListener('portfolio-load-error', failed);
+      window.addEventListener('error', scriptFailed, true);
+      window.addEventListener('flutter-first-frame', () => {
+        ready = true;
+        window.clearTimeout(timeout);
+        window.removeEventListener('portfolio-load-error', failed);
+        window.removeEventListener('error', scriptFailed, true);
+        loading.remove();
+      }, { once: true });
+    })();
   </script>
   <noscript>
     <h1>Nabin Shrestha</h1>
     <p>Software Engineer · Mobile &amp; Backend · Sydney, Australia</p>
-    <p><a href="profile.html">Read my complete professional profile</a> without JavaScript, or <a href="assets/pdf/Resume.pdf">read my resume</a>.</p>
+    <p><a href="profile.html">Read my complete professional profile</a> without JavaScript, or <a href="assets/pdf/Nabin_Shrestha_Resume.pdf">read my resume</a>.</p>
     <a href="mailto:nabinstha246@gmail.com">Contact me</a>
   </noscript>
-  <script src="flutter_bootstrap.js" async></script>
+  <script id="portfolio-bootstrap" src="flutter_bootstrap.js" async></script>
 </body>
 </html>

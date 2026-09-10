@@ -57,51 +57,64 @@ class AnimatedBubbleButton extends StatefulWidget {
 class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
     with SingleTickerProviderStateMixin {
   bool _isHovering = false;
-  late AnimationController _controller;
-  late Animation<Offset> _offsetAnimation;
+  bool _isFocused = false;
+  AnimationController? _ownedController;
+
+  AnimationController get _controller =>
+      widget.controller ??
+      (_ownedController ??= AnimationController(
+        vsync: this,
+        duration: widget.duration,
+      ));
+
+  bool get _active => (widget.hovering ?? _isHovering) || _isFocused;
 
   @override
-  void initState() {
-    _controller = widget.controller ??
-        AnimationController(
-          vsync: this,
-          duration: widget.duration,
-        );
-
-    _offsetAnimation = widget.offsetAnimation ??
-        Tween<Offset>(
-          begin: widget.startOffset,
-          end: widget.targetOffset,
-        ).animate(CurvedAnimation(parent: _controller, curve: widget.curve));
-    super.initState();
+  void didUpdateWidget(AnimatedBubbleButton oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _ownedController?.duration = widget.duration;
   }
 
   @override
   void dispose() {
-    if (widget.controller == null) _controller.dispose();
+    // Never dispose a controller supplied by a parent, even if it changes.
+    _ownedController?.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final buttonStyle = widget.titleStyle ??
+    final buttonStyle =
+        widget.titleStyle ??
         context.bodyMedium.copyWith(
           color: AppColors.accentColor,
           fontSize: s16,
           fontWeight: FontWeight.w500,
         );
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final offsetAnimation =
+        widget.offsetAnimation ??
+        Tween<Offset>(
+          begin: widget.startOffset,
+          end: widget.targetOffset,
+        ).chain(CurveTween(curve: widget.curve)).animate(_controller);
     return MouseRegion(
       onEnter: widget.controlsOwnAnimation ? (e) => _mouseEnter(true) : null,
       onExit: widget.controlsOwnAnimation ? (e) => _mouseEnter(false) : null,
       child: SlideTransition(
         position: reducedMotion
             ? const AlwaysStoppedAnimation(Offset.zero)
-            : _offsetAnimation,
+            : offsetAnimation,
         child: InkWell(
-          borderRadius:
-              widget.startBorderRadius.resolve(Directionality.of(context)),
+          borderRadius: widget.startBorderRadius.resolve(
+            Directionality.of(context),
+          ),
           hoverColor: Colors.transparent,
+          onFocusChange: (focused) {
+            if (!mounted || _isFocused == focused) return;
+            setState(() => _isFocused = focused);
+            _updateAnimation();
+          },
           onTap: widget.onTap,
           child: SizedBox(
             width: widget.targetWidth,
@@ -116,31 +129,38 @@ class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
                       top: 0,
                       bottom: 0,
                       child: AnimatedContainer(
-                        duration:
-                            reducedMotion ? Duration.zero : widget.duration,
-                        width: (widget.hovering ?? _isHovering)
+                        duration: reducedMotion
+                            ? Duration.zero
+                            : widget.duration,
+                        width: _active
                             ? constraints.maxWidth
                             : widget.startWidth.clamp(0, constraints.maxWidth),
                         decoration: BoxDecoration(
                           color: widget.color,
-                          borderRadius: (widget.hovering ?? _isHovering)
+                          borderRadius: _active
                               ? (widget.endBorderRadius ??
-                                  widget.startBorderRadius)
+                                    widget.startBorderRadius)
                               : widget.startBorderRadius,
                         ),
                       ),
                     ),
                     Padding(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 14),
-                      child: widget.child ??
+                        horizontal: 8,
+                        vertical: 14,
+                      ),
+                      child:
+                          widget.child ??
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Flexible(
-                                  child: Text(widget.title,
-                                      textAlign: TextAlign.center,
-                                      style: buttonStyle)),
+                                child: Text(
+                                  widget.title,
+                                  textAlign: TextAlign.center,
+                                  style: buttonStyle,
+                                ),
+                              ),
                               horizontalSpaceSmall,
                               Icon(kiArrowForward, color: widget.imageColor),
                             ],
@@ -157,16 +177,19 @@ class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
   }
 
   void _mouseEnter(bool hovering) {
-    if (hovering) {
-      setState(() {
-        _isHovering = hovering;
-        _controller.forward();
-      });
+    if (!mounted || _isHovering == hovering) return;
+    setState(() => _isHovering = hovering);
+    _updateAnimation();
+  }
+
+  void _updateAnimation() {
+    if (!widget.controlsOwnAnimation || widget.onTap == null) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = _active ? 1 : 0;
+    } else if (_active) {
+      _controller.forward();
     } else {
-      setState(() {
-        _isHovering = hovering;
-        _controller.reverse();
-      });
+      _controller.reverse();
     }
   }
 }

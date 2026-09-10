@@ -17,7 +17,9 @@ class Aboutproject extends StatelessWidget {
       children: [
         AnimatedTextSlideBoxTransition(
           controller: controller,
-          text: 'Project overview',
+          text: projectData.caseStudy == null
+              ? 'Project overview'
+              : 'Project walkthrough',
           coverColor: AppColors.kPrimary,
           textStyle: TextStyle(
             fontFamily: 'CascadiaCode',
@@ -26,18 +28,25 @@ class Aboutproject extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 30),
-        Text(projectData.portfolioDescription, style: portfolioBodyStyle),
+        if (projectData.caseStudy != null)
+          ProjectCaseStudyContent(study: projectData.caseStudy!)
+        else
+          Text(projectData.portfolioDescription, style: portfolioBodyStyle),
         if (projectData.features.isNotEmpty) ...[
           const SizedBox(height: 30),
-          const Text('Product features',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
+          const Text(
+            'Product features',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: 16),
           PortfolioBulletList(projectData.features),
         ],
         const SizedBox(height: 40),
         if (projectData.engineeringNotes.isNotEmpty) ...[
-          const Text('Implementation notes',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
+          const Text(
+            'Implementation notes',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+          ),
           const SizedBox(height: 16),
           PortfolioBulletList(projectData.engineeringNotes),
           const SizedBox(height: 40),

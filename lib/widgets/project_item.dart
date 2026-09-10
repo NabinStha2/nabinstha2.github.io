@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../app/data/model/portfolio_models.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
 import 'package:my_portfolio/widgets/responsive_builder.dart';
 
@@ -24,6 +25,8 @@ class ProjectItemData {
     this.verifiedTechnologies = const [],
     this.features = const [],
     this.engineeringNotes = const [],
+    this.caseStudy,
+    this.screenshotCaptions = const [],
     this.isPublic = false,
     this.isOnPlayStore = false,
     this.isLive = false,
@@ -62,6 +65,8 @@ class ProjectItemData {
   final List<String> verifiedTechnologies;
   final List<String> features;
   final List<String> engineeringNotes;
+  final ProjectCaseStudy? caseStudy;
+  final List<String> screenshotCaptions;
 }
 
 class ProjectData extends StatelessWidget {

@@ -29,6 +29,10 @@ article { padding: 1.5rem; border: 1px solid var(--sage); border-radius: 10px; m
 .grid article { margin: 0; }
 article h3 { margin-top: 0; }
 li { margin-block: .4rem; }
+details { margin-block: 1.5rem; border-top: 1px solid var(--sage); padding-top: 1rem; }
+summary { cursor: pointer; min-height: 44px; font-weight: 600; }
+summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+details h4 { margin-bottom: .5rem; }
 ul { padding-left: 1.2rem; }
 footer { padding-block: 2rem; }
 @media print {

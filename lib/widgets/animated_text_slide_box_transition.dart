@@ -35,14 +35,26 @@ class AnimatedTextSlideBoxTransition extends StatelessWidget {
       child: AnimatedBuilder(
         animation: controller,
         builder: (context, child) {
-          final value =
-              MediaQuery.disableAnimationsOf(context) ? 1.0 : controller.value;
-          final reveal = const Interval(0.2, 0.85, curve: Curves.easeOutCubic)
-              .transform(value);
-          final grow = const Interval(0, 0.2, curve: Curves.fastOutSlowIn)
-              .transform(value);
-          final clear = const Interval(0.2, 0.55, curve: Curves.fastOutSlowIn)
-              .transform(value);
+          final value = MediaQuery.disableAnimationsOf(context)
+              ? 1.0
+              : controller.value;
+          // Once revealed, ordinary text needs no opacity, clip or transform.
+          if (value == 1) return child!;
+          final reveal = const Interval(
+            0.2,
+            0.85,
+            curve: Curves.easeOutCubic,
+          ).transform(value);
+          final grow = const Interval(
+            0,
+            0.2,
+            curve: Curves.fastOutSlowIn,
+          ).transform(value);
+          final clear = const Interval(
+            0.2,
+            0.55,
+            curve: Curves.fastOutSlowIn,
+          ).transform(value);
           return ClipRect(
             child: Stack(
               children: [
@@ -56,19 +68,9 @@ class AnimatedTextSlideBoxTransition extends StatelessWidget {
                 if (value < 0.55)
                   Positioned.fill(
                     child: IgnorePointer(
-                      child: LayoutBuilder(
-                        builder: (context, constraints) => Stack(
-                          children: [
-                            Positioned(
-                              left: constraints.maxWidth * clear,
-                              width: constraints.maxWidth *
-                                  (grow - clear).clamp(0.0, 1.0),
-                              top: 0,
-                              bottom: 0,
-                              child: ColoredBox(color: boxColor),
-                            ),
-                          ],
-                        ),
+                      child: ClipRect(
+                        clipper: _RevealBoxClipper(grow: grow, clear: clear),
+                        child: ColoredBox(color: boxColor),
                       ),
                     ),
                   ),
@@ -92,4 +94,24 @@ class AnimatedTextSlideBoxTransition extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Move the wipe's painted edge without changing its layout every frame.
+class _RevealBoxClipper extends CustomClipper<Rect> {
+  const _RevealBoxClipper({required this.grow, required this.clear});
+
+  final double grow;
+  final double clear;
+
+  @override
+  Rect getClip(Size size) => Rect.fromLTWH(
+    size.width * clear,
+    0,
+    size.width * (grow - clear).clamp(0.0, 1.0),
+    size.height,
+  );
+
+  @override
+  bool shouldReclip(_RevealBoxClipper oldClipper) =>
+      grow != oldClipper.grow || clear != oldClipper.clear;
 }

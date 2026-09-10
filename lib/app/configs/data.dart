@@ -147,6 +147,8 @@ abstract final class Data {
           portfolioDescription: project.description,
           features: project.features,
           engineeringNotes: project.engineeringNotes,
+          caseStudy: project.caseStudy,
+          screenshotCaptions: project.screenshotCaptions,
           verifiedTechnologies: project.verifiedTechnologies,
           primaryColor: AppColors.kSecondary,
           category: _categories[project.name] ?? '',

@@ -3,13 +3,22 @@
 *.log
 *.pyc
 *.swp
+*.swo
+*~
+*.tmp
+*.bak
 .DS_Store
+._*
+Thumbs.db
+Desktop.ini
 .atom/
 .build/
 .buildlog/
+.cache/
 .history
 .svn/
 .swiftpm/
+__pycache__/
 migrate_working_dir/
 
 # IntelliJ related
@@ -18,10 +27,8 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Local editor settings
+.vscode/
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -31,7 +38,14 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-/build/
+build/
+coverage/
+test-results/
+pubspec_overrides.yaml
+.fvm/flutter_sdk/
+.fvm/versions/
+.fvm/cache/
+node_modules/
 
 # Symbolication related
 app.*.symbols
@@ -43,3 +57,66 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Local Android configuration and caches
+.gradle/
+.kotlin/
+local.properties
+
+# Packaged apps and debug output
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+
+# Local environment files (only commit sanitized examples/templates)
+.env
+.env.*
+*.env
+.envrc
+!.env.example
+!.env.*.example
+!.env.sample
+!.env.template
+!*.env.example
+
+# Credentials and service-account keys
+.secrets/
+secrets/
+.credentials/
+.aws/
+.ssh/
+.netrc
+.npmrc
+.pypirc
+.pub-credentials.json
+credentials.json
+credentials.yaml
+credentials.yml
+secrets.json
+secrets.yaml
+secrets.yml
+*.secrets.json
+*.secrets.yaml
+*.secrets.yml
+*service-account*.json
+*service_account*.json
+*firebase-adminsdk*.json
+
+# Private keys, signing credentials and provisioning profiles
+*.key
+*.pem
+*.p8
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.mobileprovision
+key.properties
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+
+# Keep .github/workflows/, pubspec.lock, .metadata, web/ and app assets tracked.
+# Ignore rules do not remove tracked files or detect secrets inside source code.

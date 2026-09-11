@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
+
 import '../../app/configs/colors.dart';
+import '../../app/configs/data.dart';
 import '../../app/configs/motion.dart';
 import '../../app/route/routes.dart';
-import '../../app/configs/data.dart';
 import '../../utils/portfolio_actions.dart';
 import '../../widgets/animated_text_slide_box_transition.dart';
-import '../../widgets/project_links.dart';
-import '../../widgets/project_screenshots.dart';
 import '../../widgets/portfolio_widgets.dart';
 import '../../widgets/project_item.dart';
+import '../../widgets/project_links.dart';
+import '../../widgets/project_screenshots.dart';
 import '../../widgets/scroll_reveal.dart';
 import 'project_case_study.dart';
 

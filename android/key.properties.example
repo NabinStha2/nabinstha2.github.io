@@ -1,0 +1,4 @@
+storePassword=<keystore-password>
+keyPassword=<key-password>
+keyAlias=<key-alias>
+storeFile=<absolute-or-project-relative-keystore-path>

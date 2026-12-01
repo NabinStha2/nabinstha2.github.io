@@ -236,14 +236,42 @@ class _ProjectItemLgState extends State<ProjectItemLg>
     with SingleTickerProviderStateMixin {
   bool _isHovering = false;
   late AnimationController _controller;
-
-  // late Animation<double> _animation;
+  late Animation<double> _animation;
 
   @override
   void initState() {
-    _controller = AnimationController(vsync: this, duration: widget.duration);
-
     super.initState();
+    _controller = AnimationController(vsync: this, duration: widget.duration);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final projectItemWidth = context.screenWidth;
+    final imageWidth = ResponsiveBuilder.getSize(
+      context: context,
+      mobileSize: projectItemWidth / 2.5,
+      tabletSize: projectItemWidth / 3,
+      desktopSize: projectItemWidth / 4,
+    );
+    _animation =
+        Tween<double>(
+          begin: ResponsiveBuilder.getSize(
+            context: context,
+            mobileSize: -imageWidth * 2.2,
+            tabletSize: -imageWidth * 2.2,
+            desktopSize: -imageWidth * 1.8,
+          ),
+          end: 0.0,
+        ).animate(
+          CurvedAnimation(parent: _controller, curve: Curves.fastOutSlowIn),
+        );
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   void _mouseEnter(bool hovering) {
@@ -293,21 +321,6 @@ class _ProjectItemLgState extends State<ProjectItemLg>
       tabletSize: projectItemWidth / 3,
       desktopSize: projectItemWidth / 4,
     );
-    Animation<double> _animation =
-        Tween<double>(
-            begin: ResponsiveBuilder.getSize(
-              context: context,
-              mobileSize: -imageWidth * 2.2,
-              tabletSize: -imageWidth * 2.2,
-              desktopSize: -imageWidth * 1.8,
-            ),
-            end: 0.0,
-          ).animate(
-            CurvedAnimation(parent: _controller, curve: Curves.fastOutSlowIn),
-          )
-          ..addListener(() {
-            setState(() {});
-          });
     double buttonWidth = ResponsiveBuilder.getSize(
       context: context,
       mobileSize: startWidthOfButtonMd,
@@ -424,16 +437,20 @@ class _ProjectItemLgState extends State<ProjectItemLg>
             ),
             Positioned(
               right: 0,
-              child: Transform(
-                origin: Offset(_animation.value, 0),
-                transform: Matrix4.identity()
-                  ..setEntry(3, 2, 0.0095)
-                  ..rotateY(0.075),
+              child: AnimatedBuilder(
+                animation: _animation,
                 child: Image.asset(
                   widget.imageUrl,
                   width: imageWidth,
                   height: containerHeight,
                   fit: BoxFit.cover,
+                ),
+                builder: (context, child) => Transform(
+                  origin: Offset(_animation.value, 0),
+                  transform: Matrix4.identity()
+                    ..setEntry(3, 2, 0.0095)
+                    ..rotateY(0.075),
+                  child: child,
                 ),
               ),
             ),
@@ -514,8 +531,14 @@ class _ProjectItemSmState extends State<ProjectItemSm>
 
   @override
   void initState() {
-    _controller = AnimationController(vsync: this, duration: widget.duration);
     super.initState();
+    _controller = AnimationController(vsync: this, duration: widget.duration);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   void _mouseEnter(bool hovering) {

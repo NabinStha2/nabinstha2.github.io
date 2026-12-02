@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double hiddenFactor = 2.0;
 
@@ -30,8 +30,9 @@ class AnimatedSlideBox extends AnimatedWidget {
   Animation<double> get visibleAnimation =>
       visibleBoxAnimation ??
       Tween<double>(
-              begin: 0, end: isVertical ? height : width - (hiddenFactor * 2))
-          .animate(
+        begin: 0,
+        end: isVertical ? height : width - (hiddenFactor * 2),
+      ).animate(
         CurvedAnimation(
           parent: controller,
           curve: Interval(0, 0.5, curve: visibleBoxCurve),

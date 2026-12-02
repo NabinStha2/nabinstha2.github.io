@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimatedPositionedWidget extends StatefulWidget {
   const AnimatedPositionedWidget({
@@ -19,7 +19,7 @@ class AnimatedPositionedWidget extends StatefulWidget {
   final Curve slideAnimationCurve;
 
   @override
-  _AnimatedPositionedWidgetState createState() =>
+  State<AnimatedPositionedWidget> createState() =>
       _AnimatedPositionedWidgetState();
 }
 
@@ -28,7 +28,8 @@ class _AnimatedPositionedWidgetState extends State<AnimatedPositionedWidget> {
 
   @override
   void initState() {
-    textPositionAnimation = widget.relativeRect ??
+    textPositionAnimation =
+        widget.relativeRect ??
         RelativeRectTween(
           begin: RelativeRect.fromSize(
             Rect.fromLTWH(0, widget.height, widget.width, widget.height),

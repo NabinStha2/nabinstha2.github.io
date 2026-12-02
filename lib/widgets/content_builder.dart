@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/configs/dimensions.dart';
 import 'package:my_portfolio/widgets/responsive_builder.dart';
 
@@ -139,7 +139,7 @@ class ContentBuilder extends StatelessWidget {
                     footer ?? const SizedBox(),
                   ],
                 ),
-              )
+              ),
             ],
           );
         },

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../configs/colors.dart';
 import '../configs/dimensions.dart';
@@ -33,9 +33,8 @@ extension ThemeEx on BuildContext {
     return AppBarTheme(
       backgroundColor: AppColors.kTransparent,
       elevation: s0,
-      titleTextStyle: Theme.of(this).textTheme.labelLarge!.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+      titleTextStyle: Theme.of(this).textTheme.labelLarge!
+          .copyWith(fontWeight: FontWeight.w700),
       foregroundColor: AppColors.kBlack,
       toolbarHeight: s100,
     );
@@ -51,59 +50,34 @@ extension ThemeEx on BuildContext {
 
   TextTheme textTheme() {
     return Theme.of(this).textTheme.copyWith(
-          headlineLarge: headlineLarge,
-          headlineMedium: headlineMedium,
-          headlineSmall: headlineSmall,
-          titleLarge: titleLarge,
-          titleMedium: titleMedium,
-          titleSmall: titleSmall,
-          labelLarge: labelLarge,
-          bodyLarge: bodyLarge,
-          bodyMedium: bodyMedium,
-          bodySmall: bodySmall,
-        );
+      headlineLarge: headlineLarge,
+      headlineMedium: headlineMedium,
+      headlineSmall: headlineSmall,
+      titleLarge: titleLarge,
+      titleMedium: titleMedium,
+      titleSmall: titleSmall,
+      labelLarge: labelLarge,
+      bodyLarge: bodyLarge,
+      bodyMedium: bodyMedium,
+      bodySmall: bodySmall,
+    );
   }
 
-  TextStyle get headlineLarge => const TextStyle(
-        fontSize: s96,
-        fontWeight: semiBold,
-      );
-  TextStyle get headlineMedium => const TextStyle(
-        fontSize: s70,
-        fontWeight: semiBold,
-      );
-  TextStyle get headlineSmall => const TextStyle(
-        fontSize: s60,
-        fontWeight: bold,
-      );
-  TextStyle get titleLarge => const TextStyle(
-        fontSize: s42,
-        fontWeight: bold,
-      );
-  TextStyle get titleMedium => const TextStyle(
-        fontSize: s38,
-        fontWeight: bold,
-      );
-  TextStyle get titleSmall => const TextStyle(
-        fontSize: s32,
-        fontWeight: bold,
-      );
-  TextStyle get labelLarge => const TextStyle(
-        fontSize: s14,
-        fontWeight: medium,
-      );
-  TextStyle get bodyLarge => const TextStyle(
-        fontSize: s18,
-        fontWeight: medium,
-      );
-  TextStyle get bodyMedium => const TextStyle(
-        fontSize: s14,
-        fontWeight: medium,
-      );
-  TextStyle get bodySmall => const TextStyle(
-        fontSize: s12,
-        fontWeight: medium,
-      );
+  TextStyle get headlineLarge =>
+      const TextStyle(fontSize: s96, fontWeight: semiBold);
+  TextStyle get headlineMedium =>
+      const TextStyle(fontSize: s70, fontWeight: semiBold);
+  TextStyle get headlineSmall =>
+      const TextStyle(fontSize: s60, fontWeight: bold);
+  TextStyle get titleLarge => const TextStyle(fontSize: s42, fontWeight: bold);
+  TextStyle get titleMedium => const TextStyle(fontSize: s38, fontWeight: bold);
+  TextStyle get titleSmall => const TextStyle(fontSize: s32, fontWeight: bold);
+  TextStyle get labelLarge =>
+      const TextStyle(fontSize: s14, fontWeight: medium);
+  TextStyle get bodyLarge => const TextStyle(fontSize: s18, fontWeight: medium);
+  TextStyle get bodyMedium =>
+      const TextStyle(fontSize: s14, fontWeight: medium);
+  TextStyle get bodySmall => const TextStyle(fontSize: s12, fontWeight: medium);
 
   TextSelectionThemeData textSelectionTheme() {
     return const TextSelectionThemeData(
@@ -114,9 +88,7 @@ extension ThemeEx on BuildContext {
   }
 
   IconThemeData iconTheme() {
-    return const IconThemeData(
-      color: AppColors.kBlack,
-    );
+    return const IconThemeData(color: AppColors.kBlack);
   }
 
   ColorScheme colorScheme() {

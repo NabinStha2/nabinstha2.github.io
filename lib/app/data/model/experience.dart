@@ -16,8 +16,4 @@ class Experience {
   });
 }
 
-enum JobType {
-  fullTime,
-  partTime,
-  remote,
-}
+enum JobType { fullTime, partTime, remote }

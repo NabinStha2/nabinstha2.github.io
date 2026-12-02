@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const double s0 = 0.0;
 const double s05 = 0.5;
@@ -97,7 +97,5 @@ const SizedBox verticalSpaceLarge = SizedBox(height: _large);
 const SizedBox verticalSpaceMassive = SizedBox(height: _massive);
 const SizedBox verticalSpaceEnormous = SizedBox(height: _enormous);
 
-SizedBox customSpace({double? w, double? h}) => SizedBox(
-      width: w ?? 0,
-      height: h ?? 0,
-    );
+SizedBox customSpace({double? w, double? h}) =>
+    SizedBox(width: w ?? 0, height: h ?? 0);

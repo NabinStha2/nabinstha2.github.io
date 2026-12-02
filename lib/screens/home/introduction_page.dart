@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../app/configs/colors.dart';
 import '../../app/configs/motion.dart';
 import '../../app/configs/portfolio_data.dart';
@@ -69,8 +70,11 @@ class _IntroductionPageState extends State<IntroductionPage>
                   ),
                 ),
                 Transform.scale(
-                  scale: const Interval(0.25, 1, curve: Curves.easeOutCubic)
-                      .transform(value),
+                  scale: const Interval(
+                    0.25,
+                    1,
+                    curve: Curves.easeOutCubic,
+                  ).transform(value),
                   alignment: Alignment.bottomRight,
                   child: Container(
                     margin: EdgeInsets.only(left: diameter * 0.2),
@@ -94,8 +98,9 @@ class _IntroductionPageState extends State<IntroductionPage>
     final desktop = size.width >= 1024;
     final padding = size.width < 768 ? 24.0 : size.width * 0.08;
     return Container(
-      constraints:
-          BoxConstraints(minHeight: desktop ? size.height.clamp(650, 900) : 0),
+      constraints: BoxConstraints(
+        minHeight: desktop ? size.height.clamp(650, 900) : 0,
+      ),
       padding: EdgeInsets.fromLTRB(padding, desktop ? 140 : 112, padding, 56),
       child: Center(
         child: ConstrainedBox(
@@ -115,18 +120,28 @@ class _IntroductionPageState extends State<IntroductionPage>
                         _line("Hi, I'm", size: 16),
                         Semantics(
                           header: true,
-                          child: _line(PortfolioData.profile.name,
-                              size: desktop ? 46 : 34, bold: true),
+                          child: _line(
+                            PortfolioData.profile.name,
+                            size: desktop ? 46 : 34,
+                            bold: true,
+                          ),
                         ),
-                        _line(PortfolioData.profile.role,
-                            size: desktop ? 26 : 22, bold: true),
+                        _line(
+                          PortfolioData.profile.role,
+                          size: desktop ? 26 : 22,
+                          bold: true,
+                        ),
                         const SizedBox(height: 8),
-                        _line(PortfolioData.profile.introduction,
-                            size: desktop ? 17 : 16),
+                        _line(
+                          PortfolioData.profile.introduction,
+                          size: desktop ? 17 : 16,
+                        ),
                         const SizedBox(height: 12),
                         _line('Sydney, Australia · Mobile & backend', size: 13),
-                        _line('Open to software engineering opportunities',
-                            size: 13),
+                        _line(
+                          'Open to software engineering opportunities',
+                          size: 13,
+                        ),
                         const SizedBox(height: 26),
                         Wrap(
                           spacing: 18,

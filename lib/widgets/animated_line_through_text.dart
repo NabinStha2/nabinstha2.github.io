@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../app/configs/colors.dart';
 import 'animated_text_slide_box_transition.dart';
@@ -27,9 +27,9 @@ class AnimatedLineThroughText extends StatefulWidget {
     this.beginOffset = const Offset(0, 0),
     this.endOffset = const Offset(0.15, 0),
     this.hasSlideBoxAnimation = false,
-  }) : assert(hasSlideBoxAnimation == true
-            ? controller != null
-            : controller == null);
+  }) : assert(
+         hasSlideBoxAnimation == true ? controller != null : controller == null,
+       );
 
   final String text;
   final Duration duration;
@@ -54,7 +54,7 @@ class AnimatedLineThroughText extends StatefulWidget {
   final double width;
 
   @override
-  _AnimatedLineThroughTextState createState() =>
+  State<AnimatedLineThroughText> createState() =>
       _AnimatedLineThroughTextState();
 }
 
@@ -74,30 +74,24 @@ class _AnimatedLineThroughTextState extends State<AnimatedLineThroughText>
   void initState() {
     textWidth = _textSize(widget.text, widget.textStyle).width;
     textHeight = _textSize(widget.text, widget.textStyle).height;
-    _forwardController = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    )..addListener(() {
-        setState(() {});
-      });
-    _backwardsController = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    )..addListener(() {
-        setState(() {});
-      });
+    _forwardController =
+        AnimationController(vsync: this, duration: widget.duration)
+          ..addListener(() {
+            setState(() {});
+          });
+    _backwardsController =
+        AnimationController(vsync: this, duration: widget.duration)
+          ..addListener(() {
+            setState(() {});
+          });
 
-    _slideTransitionController = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    )..addListener(() {
-        setState(() {});
-      });
+    _slideTransitionController =
+        AnimationController(vsync: this, duration: widget.duration)
+          ..addListener(() {
+            setState(() {});
+          });
     forwardAnimation = Tween<double>(begin: 0, end: textWidth).animate(
-      CurvedAnimation(
-        parent: _forwardController,
-        curve: Curves.fastOutSlowIn,
-      ),
+      CurvedAnimation(parent: _forwardController, curve: Curves.fastOutSlowIn),
     );
     backwardsAnimation = Tween<double>(begin: 0, end: textWidth).animate(
       CurvedAnimation(
@@ -106,15 +100,18 @@ class _AnimatedLineThroughTextState extends State<AnimatedLineThroughText>
       ),
     );
 
-    _offsetAnimation = Tween<Offset>(
-      begin: widget.beginOffset,
-      end: widget.hasOffsetAnimation ? widget.endOffset : widget.beginOffset,
-    ).animate(
-      CurvedAnimation(
-        parent: _slideTransitionController,
-        curve: Curves.fastOutSlowIn,
-      ),
-    );
+    _offsetAnimation =
+        Tween<Offset>(
+          begin: widget.beginOffset,
+          end: widget.hasOffsetAnimation
+              ? widget.endOffset
+              : widget.beginOffset,
+        ).animate(
+          CurvedAnimation(
+            parent: _slideTransitionController,
+            curve: Curves.fastOutSlowIn,
+          ),
+        );
 
     _backwardsController.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
@@ -211,10 +208,10 @@ class _AnimatedLineThroughTextState extends State<AnimatedLineThroughText>
 
   Size _textSize(String text, TextStyle? style) {
     final TextPainter textPainter = TextPainter(
-        text: TextSpan(text: text, style: style),
-        maxLines: 1,
-        textDirection: TextDirection.ltr)
-      ..layout(minWidth: 0, maxWidth: double.infinity);
+      text: TextSpan(text: text, style: style),
+      maxLines: 1,
+      textDirection: TextDirection.ltr,
+    )..layout(minWidth: 0, maxWidth: double.infinity);
     return textPainter.size;
   }
 

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ContentArea extends StatelessWidget {
   final double? width;
@@ -10,15 +10,13 @@ class ContentArea extends StatelessWidget {
   final Widget? child;
 
   const ContentArea({
-    Key? key,
+    super.key,
     this.width,
     this.height,
     this.backgroundColor,
     this.padding,
     this.decoration,
-    this.borderRadius = const BorderRadius.all(
-      Radius.circular(0),
-    ),
+    this.borderRadius = const BorderRadius.all(Radius.circular(0)),
     this.child,
   });
 
@@ -28,11 +26,9 @@ class ContentArea extends StatelessWidget {
       padding: padding,
       width: width,
       height: height,
-      decoration: decoration ??
-          BoxDecoration(
-            color: backgroundColor,
-            borderRadius: borderRadius,
-          ),
+      decoration:
+          decoration ??
+          BoxDecoration(color: backgroundColor, borderRadius: borderRadius),
       child: child,
     );
   }

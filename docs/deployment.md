@@ -1,15 +1,13 @@
 # Web release and deployment
 
-The app can be built before a domain is purchased. `tool/site.json` records
-`https://nabinshre.com.np/` as `plannedUrl`, not as a live canonical URL.
-The `url` field remains `null`; a release can be hosted on a provider's address
-without making false domain claims. This repository does not provision hosting,
-buy domains, change DNS or publish automatically.
+The canonical site is https://nabinstha2.github.io/. The separate planned domain is reserved for a future migration. Pushing main triggers the GitHub Pages workflow.
+
+GitHub Pages serves HSTS but does not consume the bundled Netlify/Cloudflare Pages `_headers` file. The shell therefore also sets a document CSP and referrer policy. The script policy allows same-origin scripts and Wasm compilation for CanvasKit. JSON-LD supplies structured data. Framing restrictions, MIME sniffing protection and device permissions require response headers on a configurable host or proxy. Only the static profile uses a default-deny resource policy. Validate renderer/font loading when changing these policies.
 
 ## Build
 
-Use Flutter 3.47.2 / Dart 3.13.2 to match the release environment. The dependency
-minimum is Flutter 3.44 / Dart 3.12. Keep `pubspec.lock` committed.
+Use Flutter 3.50.1 / Dart 3.14.0 to match the release environment. The dependency
+minimum is Flutter 3.50.1 / Dart 3.14.0. Keep `pubspec.lock` committed.
 
 ```sh
 flutter pub get

@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimatedPositionedText extends StatefulWidget {
   const AnimatedPositionedText({
-    Key? key,
+    super.key,
     required this.controller,
     required this.text,
     required this.textStyle,
@@ -12,7 +12,7 @@ class AnimatedPositionedText extends StatefulWidget {
     this.textAlign,
     this.relativeRect,
     this.slideAnimationcurve = Curves.fastOutSlowIn,
-  }) : super(key: key);
+  });
 
   final CurvedAnimation controller;
   final String text;
@@ -25,7 +25,7 @@ class AnimatedPositionedText extends StatefulWidget {
   final int maxLines;
 
   @override
-  _AnimatedPositionedTextState createState() => _AnimatedPositionedTextState();
+  State<AnimatedPositionedText> createState() => _AnimatedPositionedTextState();
 }
 
 class _AnimatedPositionedTextState extends State<AnimatedPositionedText> {
@@ -38,7 +38,8 @@ class _AnimatedPositionedTextState extends State<AnimatedPositionedText> {
   void initState() {
     setTextWidthAndHeight();
 
-    textPositionAnimation = widget.relativeRect ??
+    textPositionAnimation =
+        widget.relativeRect ??
         RelativeRectTween(
           begin: RelativeRect.fromSize(
             Rect.fromLTWH(0, textHeight, textWidth, textHeight),
@@ -82,10 +83,10 @@ class _AnimatedPositionedTextState extends State<AnimatedPositionedText> {
 
   Size _textSize(String text, TextStyle? style) {
     final TextPainter textPainter = TextPainter(
-        text: TextSpan(text: text, style: style),
-        maxLines: widget.maxLines,
-        textDirection: TextDirection.ltr)
-      ..layout(minWidth: 0, maxWidth: widget.width);
+      text: TextSpan(text: text, style: style),
+      maxLines: widget.maxLines,
+      textDirection: TextDirection.ltr,
+    )..layout(minWidth: 0, maxWidth: widget.width);
     return textPainter.size;
   }
 }

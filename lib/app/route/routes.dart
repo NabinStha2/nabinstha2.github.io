@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/configs/data.dart';
 import 'package:my_portfolio/app/configs/portfolio_metadata.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
@@ -49,9 +49,7 @@ class RouteGenerator {
           return _buildRoute(const ErrorView(), settings: settings);
         }
         return _buildRoute(
-          ProjectDetailsScreen(
-            project: arguments,
-          ),
+          ProjectDetailsScreen(project: arguments),
           settings: RouteSettings(
             name: '${settings.name}/${Uri.encodeComponent(arguments.title)}',
           ),
@@ -75,9 +73,10 @@ class RouteGenerator {
     return SlideRouteTransition(
       settings: settings,
       enterWidget: Title(
-          title: PortfolioMetadata.pageTitle(settings?.name),
-          color: Colors.black,
-          child: child),
+        title: PortfolioMetadata.pageTitle(settings?.name),
+        color: Colors.black,
+        child: child,
+      ),
     );
   }
 }
@@ -99,17 +98,18 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Page not found'),
-      ),
+      appBar: AppBar(title: const Text('Page not found')),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('This page could not be found.',
-                  style: context.titleLarge, textAlign: TextAlign.center),
+              Text(
+                'This page could not be found.',
+                style: context.titleLarge,
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 24),
               OutlinedButton(
                 onPressed: () =>

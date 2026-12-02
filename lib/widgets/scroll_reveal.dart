@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app/configs/motion.dart';
+
 import 'package:visibility_detector/visibility_detector.dart';
 
 /// Starts a finite reveal when content enters the viewport.

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/configs/colors.dart';
 
 import '../app/configs/dimensions.dart';
@@ -13,12 +13,10 @@ class AnimatedVerticalStick extends AnimatedWidget {
   final Animation<double> controller;
   final double width;
 
-  Animation<double> get height => Tween<double>(begin: s0, end: s100).animate(
-        CurvedAnimation(
-          parent: controller,
-          curve: Curves.easeInOut,
-        ),
-      );
+  Animation<double> get height => Tween<double>(
+    begin: s0,
+    end: s100,
+  ).animate(CurvedAnimation(parent: controller, curve: Curves.easeInOut));
 
   @override
   Widget build(BuildContext context) {

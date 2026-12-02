@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The original black-box text reveal, sized by Flutter's text layout so it
 /// also reflows when the window or accessibility text scale changes.

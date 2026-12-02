@@ -1,45 +1,25 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 extension WidgetEx on Widget {
   Padding addPadding({required EdgeInsetsGeometry edgeInsets}) {
-    return Padding(
-      padding: edgeInsets,
-      child: this,
-    );
+    return Padding(padding: edgeInsets, child: this);
   }
 
   Widget addCenter() {
-    return Center(
-      child: this,
-    );
+    return Center(child: this);
   }
 
   Widget addExpanded({int? flex}) {
-    return Expanded(
-      flex: flex ?? 1,
-      child: this,
-    );
+    return Expanded(flex: flex ?? 1, child: this);
   }
 
-  Widget addAlign({
-    required AlignmentGeometry alignment,
-  }) {
-    return Align(
-      alignment: alignment,
-      child: this,
-    );
+  Widget addAlign({required AlignmentGeometry alignment}) {
+    return Align(alignment: alignment, child: this);
   }
 
-  Widget addSizedBox({
-    double? width,
-    double? height,
-  }) {
-    return SizedBox(
-      width: width,
-      height: height,
-      child: this,
-    );
+  Widget addSizedBox({double? width, double? height}) {
+    return SizedBox(width: width, height: height, child: this);
   }
 
   Widget addContainer({
@@ -62,31 +42,19 @@ extension WidgetEx on Widget {
   }
 
   Widget addHero({required Object tag}) {
-    return Hero(
-      tag: tag,
-      child: this,
-    );
+    return Hero(tag: tag, child: this);
   }
 
   Widget addOpacity({required double opacity}) {
-    return Opacity(
-      opacity: opacity,
-      child: this,
-    );
+    return Opacity(opacity: opacity, child: this);
   }
 
   Widget addInkWell({required VoidCallback onTap}) {
-    return InkWell(
-      onTap: onTap,
-      child: this,
-    );
+    return InkWell(onTap: onTap, child: this);
   }
 
   Widget addScrollView({ScrollPhysics? physics}) {
-    return SingleChildScrollView(
-      physics: physics,
-      child: this,
-    );
+    return SingleChildScrollView(physics: physics, child: this);
   }
 
   Widget addVisibilityDetector({

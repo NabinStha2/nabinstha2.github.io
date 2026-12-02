@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/configs/dimensions.dart';
 
 class AnimatedAppBar extends PreferredSize {
@@ -6,10 +6,7 @@ class AnimatedAppBar extends PreferredSize {
     super.key,
     required this.appBar,
     required this.animation,
-  }) : super(
-          child: appBar,
-          preferredSize: const Size.fromHeight(s100),
-        );
+  }) : super(child: appBar, preferredSize: const Size.fromHeight(s100));
 
   final Widget appBar;
   final Animation<double> animation;
@@ -17,15 +14,10 @@ class AnimatedAppBar extends PreferredSize {
   @override
   Widget build(BuildContext context) {
     return SlideTransition(
-      position: Tween<Offset>(
-        begin: Offset.zero,
-        end: const Offset(0, -1),
-      ).animate(
-        CurvedAnimation(
-          parent: animation,
-          curve: Curves.fastOutSlowIn,
-        ),
-      ),
+      position: Tween<Offset>(begin: Offset.zero, end: const Offset(0, -1))
+          .animate(
+            CurvedAnimation(parent: animation, curve: Curves.fastOutSlowIn),
+          ),
       child: appBar,
     );
   }

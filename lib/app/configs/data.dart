@@ -1,6 +1,8 @@
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:my_portfolio/app/configs/colors.dart';
+
 import 'portfolio_data.dart';
+
 import 'package:my_portfolio/screens/home/socials.dart';
 import 'package:my_portfolio/widgets/project_item.dart';
 

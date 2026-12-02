@@ -11,10 +11,11 @@ const _end = '<!-- portfolio:head:end -->';
 const _escape = HtmlEscape(HtmlEscapeMode.element);
 String html(String value) =>
     _escape.convert(value).replaceAll('"', '&quot;').replaceAll("'", '&#39;');
-String jsonForScript(Object value) => jsonEncode(value)
-    .replaceAll('<', r'\u003c')
-    .replaceAll('>', r'\u003e')
-    .replaceAll('&', r'\u0026');
+String jsonForScript(Object value) =>
+    jsonEncode(value)
+        .replaceAll('<', r'\u003c')
+        .replaceAll('>', r'\u003e')
+        .replaceAll('&', r'\u0026');
 String cleanLines(String value) =>
     value.replaceAll(RegExp(r'[ \t]+$', multiLine: true), '');
 String link(String label, String url, {bool external = false}) =>
@@ -45,9 +46,9 @@ Uri? liveSiteUrl(Map<String, dynamic> config) {
 }
 
 void main() {
-  final config =
-      jsonDecode(File('tool/site.json').readAsStringSync())
-          as Map<String, dynamic>;
+  final config = jsonDecode(
+    File('tool/site.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
   final site = liveSiteUrl(config);
   if (site == null && File('web/sitemap.xml').existsSync()) {
     // Validate before writing any generated output.
@@ -134,6 +135,8 @@ void main() {
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F4F4EF">
   ${head('${profile.name} — Professional profile | Software Engineer', PortfolioMetadata.description, site?.resolve('profile.html'))}

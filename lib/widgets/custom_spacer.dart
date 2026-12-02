@@ -1,12 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/extensions/extensions.dart';
 
 class CustomSpacer extends StatelessWidget {
-  const CustomSpacer({
-    super.key,
-    this.widthFactor,
-    this.heightFactor,
-  });
+  const CustomSpacer({super.key, this.widthFactor, this.heightFactor});
 
   final double? widthFactor;
   final double? heightFactor;

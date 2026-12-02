@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
 import '../../app/configs/portfolio_data.dart';
 import '../../app/data/model/portfolio_models.dart';
 import '../../utils/portfolio_actions.dart';
@@ -126,8 +127,7 @@ class ContactSection extends StatelessWidget {
     return PortfolioSectionFrame(
       eyebrow: 'Contact',
       title: "Let's work together.",
-      description:
-          'I am exploring software engineering opportunities across Flutter, native Android, and Java backend development. Send me an email to discuss a role or my work.',
+      description: 'I am exploring software engineering opportunities across Flutter, native Android, and Java backend development. Send me an email to discuss a role or my work.',
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

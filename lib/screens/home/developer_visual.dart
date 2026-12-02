@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../app/configs/colors.dart';
 
@@ -85,12 +85,18 @@ class DeveloperVisual extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 12),
-                    Text('// Mobile to backend',
-                        style: TextStyle(color: AppColors.kSecondary)),
+                    Text(
+                      '// Mobile to backend',
+                      style: TextStyle(color: AppColors.kSecondary),
+                    ),
                     SizedBox(height: 16),
-                    Text('Software engineering',
-                        style: TextStyle(
-                            fontSize: 22, fontWeight: FontWeight.w600)),
+                    Text(
+                      'Software engineering',
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                     SizedBox(height: 8),
                     Text('From mobile interfaces to backend APIs.'),
                     SizedBox(height: 24),
@@ -134,9 +140,14 @@ class _StackArea extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label,
-              style: const TextStyle(
-                  color: AppColors.kSecondary, fontSize: 10, letterSpacing: 1)),
+          Text(
+            label,
+            style: const TextStyle(
+              color: AppColors.kSecondary,
+              fontSize: 10,
+              letterSpacing: 1,
+            ),
+          ),
           const SizedBox(height: 4),
           Text(technologies),
         ],

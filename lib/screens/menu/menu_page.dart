@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../app/configs/colors.dart';
 import '../../app/configs/text.dart';
 import '../../widgets/menu_item.dart';
@@ -28,8 +29,10 @@ class _MenuPageState extends State<MenuPage> {
     final rowHeight = ((size.height - 160) / ksMenu.length).clamp(54.0, 94.0);
     return SlideTransition(
       position: widget.animation.drive(
-        Tween(begin: const Offset(0, -1), end: Offset.zero)
-            .chain(CurveTween(curve: Curves.easeOutQuad)),
+        Tween(
+          begin: const Offset(0, -1),
+          end: Offset.zero,
+        ).chain(CurveTween(curve: Curves.easeOutQuad)),
       ),
       child: ColoredBox(
         color: AppColors.kPrimary,

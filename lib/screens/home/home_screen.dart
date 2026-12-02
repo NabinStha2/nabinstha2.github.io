@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../app/configs/motion.dart';
 import '../wrapper.dart';
 import 'animated_footer.dart';

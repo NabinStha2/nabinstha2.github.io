@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app/configs/colors.dart';
 import '../app/configs/motion.dart';
 import 'animated_slide_box.dart';

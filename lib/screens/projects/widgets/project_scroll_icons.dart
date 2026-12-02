@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import '../../../app/configs/motion.dart';
 
 /// Arrow keys work while the controls have focus, without stealing keys from
@@ -58,13 +59,18 @@ class _ProjectScrollIconsState extends State<ProjectScrollIcons> {
   void _move(double direction) {
     if (!widget.scrollController.hasClients) return;
     final position = widget.scrollController.position;
-    final target = (position.pixels + widget.cardWidth * direction)
-        .clamp(position.minScrollExtent, position.maxScrollExtent);
+    final target = (position.pixels + widget.cardWidth * direction).clamp(
+      position.minScrollExtent,
+      position.maxScrollExtent,
+    );
     if (MediaQuery.disableAnimationsOf(context)) {
       widget.scrollController.jumpTo(target);
     } else {
-      widget.scrollController.animateTo(target,
-          duration: PortfolioMotion.navigation, curve: Curves.easeOutCubic);
+      widget.scrollController.animateTo(
+        target,
+        duration: PortfolioMotion.navigation,
+        curve: Curves.easeOutCubic,
+      );
     }
   }
 

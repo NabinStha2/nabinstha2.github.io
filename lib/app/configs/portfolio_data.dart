@@ -11,10 +11,8 @@ abstract final class PortfolioData {
     phone: '+61 452 227 584',
     linkedInUrl: 'https://linkedin.com/in/nabin-shrestha-80016022a',
     githubUrl: 'https://github.com/NabinStha2',
-    introduction:
-        'I build cross-platform applications with Flutter, native Android interfaces with Kotlin and Jetpack Compose, and backend APIs with Java and Spring Boot.',
-    about:
-        'I am a Sydney-based software engineer with professional experience building and deploying Flutter applications for iOS and Android. My work has included REST API and payment integrations, push notifications, real-time functionality, BLoC architecture, reusable widgets, debugging, and performance optimisation. Beyond Flutter, I work with Kotlin and Jetpack Compose for native Android, and Java and Spring Boot for backend development. My postgraduate study in information technology and cybersecurity broadens how I think about software and the systems around it.',
+    introduction: 'I build cross-platform applications with Flutter, native Android interfaces with Kotlin and Jetpack Compose, and backend APIs with Java and Spring Boot.',
+    about: 'I am a Sydney-based software engineer with professional experience building and deploying Flutter applications for iOS and Android. My work has included REST API and payment integrations, push notifications, real-time functionality, BLoC architecture, reusable widgets, debugging, and performance optimisation. Beyond Flutter, I work with Kotlin and Jetpack Compose for native Android, and Java and Spring Boot for backend development. My postgraduate study in information technology and cybersecurity broadens how I think about software and the systems around it.',
   );
 
   static const highlights = <String>[
@@ -85,8 +83,7 @@ abstract final class PortfolioData {
     ),
     PortfolioEducation(
       degree: "Bachelor's Degree in Computer Engineering",
-      institution:
-          'Tribhuvan University — Institute of Engineering, Paschimanchal Campus',
+      institution: 'Tribhuvan University — Institute of Engineering, Paschimanchal Campus',
       period: '2018 – 2023',
     ),
   ];
@@ -96,10 +93,8 @@ abstract final class PortfolioData {
       name: 'Mero Padhai',
       caseStudy: ProjectCaseStudy(
         focus: 'Cross-platform learning',
-        purpose:
-            'Give students in Nepal access to curriculum-based lessons, study notes and examination preparation resources in one learning platform.',
-        approach:
-            'The Flutter application brings together video lessons, chapter-wise resources and quizzes for school and college study.',
+        purpose: 'Give students in Nepal access to curriculum-based lessons, study notes and examination preparation resources in one learning platform.',
+        approach: 'The Flutter application brings together video lessons, chapter-wise resources and quizzes for school and college study.',
         // TODO(Nabin): Confirm personal contributions, a technical challenge
         // and an evidenced outcome before publishing those sections.
       ),
@@ -111,10 +106,8 @@ abstract final class PortfolioData {
         'assets/images/store/meropadhai_1.jpg',
         'assets/images/store/meropadhai_2.jpg',
       ],
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.meropadhai.clinchtech&hl=en_AU&pli=1',
-      description:
-          'A digital learning platform bringing curriculum-based study resources to school and college students in Nepal.',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.meropadhai.clinchtech&hl=en_AU&pli=1',
+      description: 'A digital learning platform bringing curriculum-based study resources to school and college students in Nepal.',
       features: [
         'Video lessons and multimedia presentations',
         'Chapter-wise notes, questions, and quizzes',
@@ -124,8 +117,7 @@ abstract final class PortfolioData {
     ),
     PortfolioProject(
       name: '1Sys',
-      description:
-          'A laundry management platform that connects users with nearby laundry services.',
+      description: 'A laundry management platform that connects users with nearby laundry services.',
       features: [
         'Find nearby laundries and compare services and prices',
         'Place orders, track laundry progress, and receive delivery',
@@ -135,10 +127,8 @@ abstract final class PortfolioData {
       name: 'Enirman',
       caseStudy: ProjectCaseStudy(
         focus: 'Construction coordination',
-        purpose:
-            'Give clients, architects and builders a shared view of home-construction progress and project information.',
-        approach:
-            'The product groups milestones, daily site updates, documents and project communication. Its published dashboard preview shows milestone progress and daily construction updates.',
+        purpose: 'Give clients, architects and builders a shared view of home-construction progress and project information.',
+        approach: 'The product groups milestones, daily site updates, documents and project communication. Its published dashboard preview shows milestone progress and daily construction updates.',
         // TODO(Nabin): Add your role, implementation decisions and outcome.
       ),
       screenshotCaptions: [
@@ -149,10 +139,8 @@ abstract final class PortfolioData {
         'assets/images/store/enirman_1.png',
         'assets/images/store/enirman_2.png',
       ],
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman&hl=en_AU',
-      description:
-          'A home-construction platform connecting clients, architects, and builders through shared project updates and communication.',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman&hl=en_AU',
+      description: 'A home-construction platform connecting clients, architects, and builders through shared project updates and communication.',
       features: [
         'Construction progress and daily site updates',
         'Visibility into financial milestones and material deliveries',
@@ -165,10 +153,8 @@ abstract final class PortfolioData {
         'assets/images/store/krishi_connect_1.png',
         'assets/images/store/krishi_connect_2.png',
       ],
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.theyetilabs.krishiconnect&hl=en_AU',
-      description:
-          'An agricultural platform connecting farmers, agrovet businesses, and consumers with nearby farms, resources, and markets.',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.theyetilabs.krishiconnect&hl=en_AU',
+      description: 'An agricultural platform connecting farmers, agrovet businesses, and consumers with nearby farms, resources, and markets.',
       features: [
         'Farmer and business profiles',
         'Agricultural product marketplace',
@@ -180,15 +166,13 @@ abstract final class PortfolioData {
       name: 'Rojgar',
       caseStudy: ProjectCaseStudy(
         focus: 'Full-stack job marketplace',
-        purpose:
-            'Connect clients and freelancers through job posting, bidding and collaboration in a web-based marketplace.',
+        purpose: 'Connect clients and freelancers through job posting, bidding and collaboration in a web-based marketplace.',
         contributions: [
           'Developed the web-based job marketplace as a minor academic project.',
           'Created job posting and bidding functionality for client–freelancer collaboration.',
           'Integrated a payment gateway and developed ratings, reviews and profile management.',
         ],
-        approach:
-            'The repository separates a React frontend from a Node.js / Express backend. Its dependencies include Redux and Khalti checkout on the frontend, and Mongoose for MongoDB on the backend.',
+        approach: 'The repository separates a React frontend from a Node.js / Express backend. Its dependencies include Redux and Khalti checkout on the frontend, and Mongoose for MongoDB on the backend.',
         // Contributions above are explicitly listed in the supplied resume.
         // TODO(Nabin): Describe one implementation challenge and outcome.
       ),
@@ -219,10 +203,8 @@ abstract final class PortfolioData {
         'assets/images/store/nepal_edu_1.jpg',
         'assets/images/store/nepal_edu_2.jpg',
       ],
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.yetilabs.nepaledu&hl=en_AU',
-      description:
-          'An online learning platform providing educational resources, including videos and textbooks.',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.yetilabs.nepaledu&hl=en_AU',
+      description: 'An online learning platform providing educational resources, including videos and textbooks.',
       features: [
         'Recorded lessons covering school syllabuses',
         'Textbooks and supplementary study materials',
@@ -233,16 +215,13 @@ abstract final class PortfolioData {
       name: 'Moments',
       caseStudy: ProjectCaseStudy(
         focus: 'Mobile and real-time backend',
-        purpose:
-            'Bring photo and status sharing, social interaction and real-time conversations into a social networking application.',
-        approach:
-            'The repository pairs a Flutter client with a Node.js / Express backend. BLoC dependencies support client state management, while Socket.IO dependencies on both sides support real-time communication.',
+        purpose: 'Bring photo and status sharing, social interaction and real-time conversations into a social networking application.',
+        approach: 'The repository pairs a Flutter client with a Node.js / Express backend. BLoC dependencies support client state management, while Socket.IO dependencies on both sides support real-time communication.',
         // TODO(Nabin): Confirm which client/server features you implemented,
         // a concrete technical challenge and any supported outcome.
       ),
       githubUrl: 'https://github.com/NabinStha2/Moments',
-      description:
-          'A social networking application for sharing photos, statuses, comments, and likes.',
+      description: 'A social networking application for sharing photos, statuses, comments, and likes.',
       features: [
         'Photo and status sharing',
         'Comments and likes',
@@ -264,20 +243,17 @@ abstract final class PortfolioData {
     ),
     PortfolioProject(
       name: 'GIS-Based Land Registration System',
-      description:
-          'A major academic project for representing land areas and supporting land-transfer functionality.',
+      description: 'A major academic project for representing land areas and supporting land-transfer functionality.',
       features: ['Mapping', 'Polygon and geospatial functionality'],
     ),
     PortfolioProject(
       name: 'Everest Gateway',
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.clinchtech.everestbuzz&hl=en_GB',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.clinchtech.everestbuzz&hl=en_GB',
       screenshots: [
         'assets/images/store/everest_gateway_1.png',
         'assets/images/store/everest_gateway_2.png',
       ],
-      description:
-          'Travel and tourism software for Everest-region treks, tours, and itineraries.',
+      description: 'Travel and tourism software for Everest-region treks, tours, and itineraries.',
     ),
     // Additional projects confirmed by Nabin; product features come from the
     // linked Google Play listings, not claims of sole feature ownership.
@@ -287,10 +263,8 @@ abstract final class PortfolioData {
         'assets/images/store/bhumi_sewa_1.png',
         'assets/images/store/bhumi_sewa_2.png',
       ],
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.theyetilabs.bhumiSewa&hl=en_AU',
-      description:
-          'A sustainability app helping people understand their carbon footprint and support environmental offset projects.',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.theyetilabs.bhumiSewa&hl=en_AU',
+      description: 'A sustainability app helping people understand their carbon footprint and support environmental offset projects.',
       features: [
         'Estimate emissions from travel, food, energy, and waste',
         'Explore environmental offset initiatives',
@@ -304,10 +278,8 @@ abstract final class PortfolioData {
         'assets/images/store/enirman_engineer_1.jpg',
         'assets/images/store/enirman_engineer_2.jpg',
       ],
-      playStoreUrl:
-          'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman.site.engineer&hl=en_AU',
-      description:
-          'A construction-management app for engineers to coordinate site activities, project milestones, materials, and reporting.',
+      playStoreUrl: 'https://play.google.com/store/apps/details?id=com.theyetilabs.enirman.site.engineer&hl=en_AU',
+      description: 'A construction-management app for engineers to coordinate site activities, project milestones, materials, and reporting.',
       features: [
         'Site switching and architectural plan viewing',
         'Milestone and task management',

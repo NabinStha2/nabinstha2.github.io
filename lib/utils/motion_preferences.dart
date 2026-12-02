@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import 'motion_preference_stub.dart'
     if (dart.library.js_interop) 'motion_preference_web.dart';
 
@@ -13,7 +14,10 @@ class MotionPreferences extends StatefulWidget {
   static bool get platformDisablesAnimations =>
       prefersReducedMotion ||
       WidgetsBinding
-          .instance.platformDispatcher.accessibilityFeatures.disableAnimations;
+          .instance
+          .platformDispatcher
+          .accessibilityFeatures
+          .disableAnimations;
 
   @override
   State<MotionPreferences> createState() => _MotionPreferencesState();
@@ -41,8 +45,9 @@ class _MotionPreferencesState extends State<MotionPreferences> {
   Widget build(BuildContext context) {
     final data = MediaQuery.of(context);
     return MediaQuery(
-      data:
-          data.copyWith(disableAnimations: data.disableAnimations || _reduced),
+      data: data.copyWith(
+        disableAnimations: data.disableAnimations || _reduced,
+      ),
       child: widget.child,
     );
   }

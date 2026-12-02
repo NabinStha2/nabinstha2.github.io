@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+
 import 'seo_stub.dart' if (dart.library.js_interop) 'seo_web.dart';
 
 /// Keeps metadata in sync on navigation and browser back. Dialogs and image

@@ -24,9 +24,9 @@ Future<void> main(List<String> arguments) async {
         arguments.any((argument) => !argument.startsWith('--base-href='))) {
       throw const FormatException('Use --help for supported arguments.');
     }
-    final config =
-        jsonDecode(File('tool/site.json').readAsStringSync())
-            as Map<String, dynamic>;
+    final config = jsonDecode(
+      File('tool/site.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
     final site = metadata.liveSiteUrl(config);
     final baseHref = arguments.isEmpty
         ? site?.path ?? '/'
@@ -53,8 +53,7 @@ Future<void> main(List<String> arguments) async {
     }
     for (final args in [
       ['pub', 'get', '--enforce-lockfile'],
-      // Existing style notices remain visible; errors and warnings fail.
-      ['analyze', '--no-pub', '--no-fatal-infos'],
+      ['analyze', '--no-pub'],
       [
         'build',
         'web',
@@ -78,6 +77,12 @@ Future<void> main(List<String> arguments) async {
         return;
       }
     }
+    // Browser source maps are useful locally but unnecessary in public releases.
+    for (final file in Directory(
+      'build/web',
+    ).listSync(recursive: true, followLinks: false)) {
+      if (file is File && file.path.endsWith('.map')) file.deleteSync();
+    }
     // Sanity-check required release outputs, not application behaviour.
     final requiredFiles = [
       'index.html',
@@ -87,6 +92,8 @@ Future<void> main(List<String> arguments) async {
       'profile.css',
       'portfolio-metadata.js',
       'seo.js',
+      'loading.js',
+      '_headers',
       'robots.txt',
       '404.html',
       'manifest.json',

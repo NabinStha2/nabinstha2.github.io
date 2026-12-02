@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app/configs/colors.dart';
 import 'animated_text_slide_box_transition.dart';
 import 'scroll_reveal.dart';
@@ -165,11 +166,7 @@ class PortfolioEntry extends StatelessWidget {
                   )
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      meta,
-                      const SizedBox(height: 22),
-                      content,
-                    ],
+                    children: [meta, const SizedBox(height: 22), content],
                   ),
           );
         },

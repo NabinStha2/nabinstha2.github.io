@@ -13,18 +13,18 @@ class Contact {
   });
 
   factory Contact.fromJson(Map<String, dynamic> json) => Contact(
-        date: json['date'],
-        name: json['name'],
-        job: json['job'],
-        email: json['email'],
-        message: json['message'],
-      );
+    date: json['date'],
+    name: json['name'],
+    job: json['job'],
+    email: json['email'],
+    message: json['message'],
+  );
 
   Map<String, dynamic> toJson() => {
-        "date": date,
-        "name": name,
-        "job": job,
-        "email": email,
-        "message": message,
-      };
+    "date": date,
+    "name": name,
+    "job": job,
+    "email": email,
+    "message": message,
+  };
 }

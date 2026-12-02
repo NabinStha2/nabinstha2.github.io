@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/link.dart';
 
 import '../app/configs/colors.dart';
@@ -18,7 +18,7 @@ class ProjectLinks extends StatelessWidget {
         (
           label: 'Google Play',
           url: project.playStoreUrl,
-          icon: Icons.shop_outlined
+          icon: Icons.shop_outlined,
         ),
       if (project.gitHubUrl.isNotEmpty)
         (label: 'GitHub', url: project.gitHubUrl, icon: Icons.code),
@@ -31,27 +31,36 @@ class ProjectLinks extends StatelessWidget {
       runSpacing: 8,
       children: [
         for (final link in links)
-          Link(
-            uri: Uri.parse(link.url),
-            target: LinkTarget.blank,
-            builder: (context, followLink) => OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(
-                foregroundColor:
-                    onDark ? AppColors.kSecondary : AppColors.kBlack,
-                side: BorderSide(
-                  color: onDark ? AppColors.grey600 : AppColors.grey700,
+          if (Uri.tryParse(link.url) case final uri?
+              when uri.scheme == 'https' &&
+                  uri.host.isNotEmpty &&
+                  uri.userInfo.isEmpty)
+            Link(
+              uri: uri,
+              target: LinkTarget.blank,
+              builder: (context, followLink) => OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: onDark
+                      ? AppColors.kSecondary
+                      : AppColors.kBlack,
+                  side: BorderSide(
+                    color: onDark ? AppColors.grey600 : AppColors.grey700,
+                  ),
+                  minimumSize: const Size(0, 44),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 10,
+                  ),
+                  textStyle: const TextStyle(
+                    fontFamily: 'CascadiaCode',
+                    fontSize: 12,
+                  ),
                 ),
-                minimumSize: const Size(0, 44),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                textStyle:
-                    const TextStyle(fontFamily: 'CascadiaCode', fontSize: 12),
+                onPressed: followLink,
+                icon: Icon(link.icon, size: 16),
+                label: Text(link.label),
               ),
-              onPressed: followLink,
-              icon: Icon(link.icon, size: 16),
-              label: Text(link.label),
             ),
-          ),
       ],
     );
   }

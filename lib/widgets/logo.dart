@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:my_portfolio/widgets/responsive_builder.dart';
 
@@ -6,10 +6,7 @@ import '../app/configs/dimensions.dart';
 import '../app/configs/medias.dart';
 
 class Logo extends StatelessWidget {
-  const Logo({
-    super.key,
-    required this.onTap,
-  });
+  const Logo({super.key, required this.onTap});
   final VoidCallback onTap;
 
   @override

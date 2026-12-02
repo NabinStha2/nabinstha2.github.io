@@ -1,5 +1,5 @@
-import 'package:atlas_icons/atlas_icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app/configs/colors.dart';
 
 class MenuButton extends StatelessWidget {
@@ -24,7 +24,9 @@ class MenuButton extends StatelessWidget {
         color: AppColors.kBlack,
         iconSize: MediaQuery.sizeOf(context).width < 768 ? 28 : 40,
         icon: Icon(
-          hasMenuTapped ? Atlas.xmark_circle : Atlas.two_line_bold,
+          hasMenuTapped
+              ? const IconData(0xe9d9, fontFamily: 'AtlasMenu')
+              : const IconData(0xea37, fontFamily: 'AtlasMenu'),
         ),
       ),
     );

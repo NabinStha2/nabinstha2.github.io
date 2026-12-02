@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/configs/colors.dart';
 
 import '../../../app/configs/dimensions.dart';
@@ -9,9 +9,7 @@ class AnimatedBackgroundCircle extends AnimatedWidget {
     required this.animation,
     required this.targetWidth,
     required this.targetHeight,
-  }) : super(
-          listenable: animation,
-        );
+  }) : super(listenable: animation);
   final double targetWidth;
   final double targetHeight;
   final Animation<double> animation;
@@ -25,9 +23,10 @@ class AnimatedBackgroundCircle extends AnimatedWidget {
   Animation<double> get heightAnimation =>
       Tween<double>(begin: s150, end: largerSide).animate(curvedAnimation);
 
-  Animation<double> get radiusAnimation =>
-      Tween<double>(begin: widthAnimation.value * 0.5, end: 0)
-          .animate(curvedAnimation);
+  Animation<double> get radiusAnimation => Tween<double>(
+    begin: widthAnimation.value * 0.5,
+    end: 0,
+  ).animate(curvedAnimation);
 
   Animation<double> get delayedAnimation =>
       CurvedAnimation(parent: animation, curve: Curves.fastLinearToSlowEaseIn);

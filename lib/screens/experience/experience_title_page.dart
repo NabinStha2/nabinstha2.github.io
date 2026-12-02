@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../../widgets/animated_page_title.dart';
 
 class ExperienceTitlePage extends StatelessWidget {

@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:my_portfolio/app/configs/dimensions.dart';
-import 'package:my_portfolio/app/configs/icons.dart';
+
 import 'package:my_portfolio/app/extensions/extensions.dart';
 
 import '../app/configs/colors.dart';
@@ -162,7 +162,10 @@ class _AnimatedBubbleButtonState extends State<AnimatedBubbleButton>
                                 ),
                               ),
                               horizontalSpaceSmall,
-                              Icon(kiArrowForward, color: widget.imageColor),
+                              Icon(
+                                Icons.arrow_right_alt,
+                                color: widget.imageColor,
+                              ),
                             ],
                           ),
                     ),

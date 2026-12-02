@@ -20,16 +20,17 @@ public placeholders. Featured work links directly to these detail pages.
 
 ## Run in a browser
 
-Use Flutter 3.44+ / Dart 3.12+. The current release environment is
-Flutter 3.47.2 / Dart 3.13.2; use that version for reproducible builds.
+Use Flutter 3.50.1 stable with Dart 3.14.0 to reproduce the audited release.
 
 ```sh
 flutter pub get
-flutter run -d chrome
+flutter run -d chrome --release --no-web-resources-cdn
 ```
 
-Chrome must be installed. Alternatively, run
-`flutter run -d web-server --web-port 8080` and open the printed URL.
+Chrome must be installed. The preview serves CanvasKit locally so that its
+scripts satisfy the page's same-origin security policy. Alternatively, run
+`flutter run -d web-server --release --no-web-resources-cdn --web-port 8080`
+and open the printed URL.
 Android SDK, Android licenses, Xcode, and CocoaPods are not needed for web.
 
 ## Validate and build
@@ -51,7 +52,7 @@ cache/security headers, subdirectory hosting, rollback and domain activation.
 
 `nabinshre.com.np` is recorded as the planned domain, not an active deployment.
 No domain purchase or DNS changes are required to produce the release artifact.
-The `url` in `tool/site.json` remains `null` until the live URL is confirmed.
+The canonical URL in `tool/site.json` points to the GitHub Pages site.
 
 ### Current release validation — 10 September 2026
 
@@ -105,16 +106,15 @@ footer. Its content, ProfilePage/Person structured data, and runtime route
 metadata are generated from `PortfolioData` / `PortfolioMetadata`:
 
 ```sh
-dart run tool/generate_web_metadata.dart
-flutter build web
+dart run tool/build_web_release.dart
 ```
 
-Run the generator after changing portfolio content or metadata and before a
-release build; do not hand-edit `web/profile.html`, `web/portfolio-metadata.js`,
+The release script runs the generator before building. Edit the source data
+instead of hand-editing `web/profile.html`, `web/portfolio-metadata.js`,
 `web/robots.txt` or the marked metadata block in `web/index.html`.
 
 Set `url` in `tool/site.json` to your **real HTTPS public URL**, ending with `/`
-(include the subdirectory, if any). It is intentionally `null` until confirmed.
+(include the subdirectory, if any). The current value is the GitHub Pages URL.
 The generator then adds canonical URLs, Open Graph URLs and `web/sitemap.xml`.
 Do not publish a preview/staging URL as the canonical deployment. On subdirectory
 hosting, the host-level `/robots.txt` must reference that sitemap.

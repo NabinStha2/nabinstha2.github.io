@@ -1,5 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../app/data/model/portfolio_models.dart';
+
 import 'package:my_portfolio/app/extensions/extensions.dart';
 import 'package:my_portfolio/widgets/responsive_builder.dart';
 
@@ -71,7 +73,7 @@ class ProjectItemData {
 
 class ProjectData extends StatelessWidget {
   const ProjectData({
-    Key? key,
+    super.key,
     required this.projectNumber,
     required this.title,
     required this.subtitle,
@@ -85,7 +87,7 @@ class ProjectData extends StatelessWidget {
     this.indicatorWidth = s150,
     this.indicatorMargin,
     this.leadingMargin,
-  }) : super(key: key);
+  });
 
   final String projectNumber;
   final String title;
@@ -229,7 +231,7 @@ class ProjectItemLg extends StatefulWidget {
   final GestureTapCallback? onTap;
 
   @override
-  _ProjectItemLgState createState() => _ProjectItemLgState();
+  State<ProjectItemLg> createState() => _ProjectItemLgState();
 }
 
 class _ProjectItemLgState extends State<ProjectItemLg>
@@ -521,7 +523,7 @@ class ProjectItemSm extends StatefulWidget {
   final GestureTapCallback? onTap;
 
   @override
-  _ProjectItemSmState createState() => _ProjectItemSmState();
+  State<ProjectItemSm> createState() => _ProjectItemSmState();
 }
 
 class _ProjectItemSmState extends State<ProjectItemSm>
